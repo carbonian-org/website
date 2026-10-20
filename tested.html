@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="carbonian-crystal.svg" type="image/svg+xml">
+<title>Where Carbonian runs</title>
+<meta name="description" content="The machines Carbonian has been tested on, what works on each, and how to help test it on yours, without telemetry.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt="">Carbon<span>ian</span></a>
+  <div class="links">
+    <a href="./">The experience</a><a href="#machines">Machines</a><a href="#help">Test it</a><a href="#privacy">Privacy</a>
+    <a href="pi.html">Raspberry Pi 2</a><a href="tested.html" aria-current="page">Where it runs</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="intro">
+    <p class="kicker">Where Carbonian runs</p>
+    <h1>Tested on a few machines. <em>Yours could be next.</em></h1>
+    <p class="lead">Carbonian is young, and it has only run on the machines its developers own. Every machine
+      it meets finds something: a GPU driver that refuses a gamma table, a firmware that holds the screen,
+      a monitor that sleeps and wakes. Here is where it has run so far, and how to help it run on more.</p>
+    <div class="cta">
+      <a class="btn primary" href="#help">Test it on your machine</a>
+      <a class="btn" href="#machines">See the machines</a>
+    </div>
+  </div>
+</div></header>
+
+<section id="machines"><div class="wrap">
+  <h2>Machines it has run on</h2>
+  <p class="sub">What was tried on each, and what was found. Updated as reports come in.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Machine</th><th>Graphics</th><th>What works</th><th>Known limits</th></tr></thead>
+    <tbody>
+      <tr><td>Dell Inspiron 15 7567 (2017)</td><td>Intel HD 630 + NVIDIA GTX 1050 Ti</td>
+        <td>Installed from the live stick; boot to shutdown with no text; two screens; scaling; lock and idle;
+          input methods; night light; NVIDIA's driver 580 with CUDA and the HDMI port</td>
+        <td>NVIDIA 550 (Debian's) cannot show the HDMI port: use 580 or nouveau</td></tr>
+      <tr><td>Raspberry Pi 2 Model B</td><td>Broadcom VideoCore IV (vc4)</td>
+        <td>The whole experience on a base rebuilt for its CPU</td>
+        <td>No Vulkan, HDR or explicit sync; the newest shell is still coming to it</td></tr>
+      <tr><td>QEMU (UEFI)</td><td>virtio-gpu</td><td>Live system, installer, the installed system</td><td>—</td></tr>
+      <tr><td>VirtualBox (UEFI)</td><td>VMSVGA, VBoxSVGA</td><td>Live system to the login screen</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next on the bench: a notebook with an NVIDIA RTX 3050, and one with an Intel Core Ultra.
+    Not covered at all yet: AMD graphics, and ARM laptops.</p>
+</div></section>
+
+<section id="help"><div class="wrap">
+  <h2>Test it on yours</h2>
+  <p class="sub">It takes a USB stick and a few minutes, and changes nothing on your disk.</p>
+  <ul class="clean">
+    <li><b>Write the live image to a USB stick</b> and start the machine from it (UEFI, Secure Boot on or off).</li>
+    <li><b>Look around.</b> The boot, the login (user <code>carbonian</code>, password <code>live</code>), two screens if you
+      have them, the quick settings, a browser.</li>
+    <li><b>If you want to tell us how it went,</b> run <code>carbonian-survey</code>. It shows you the whole report first,
+      and sends it only if you say yes.</li>
+    <li><b>Found something broken?</b> Open an issue on GitHub with what you saw. A photo of the screen helps.</li>
+  </ul>
+  <p class="note">If you liked what you saw, a star on <a href="https://github.com/carbonian-org">GitHub</a> helps more
+    people find it. Thank you.</p>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+  <h2>Nothing is collected without you</h2>
+  <p class="sub">Carbonian has no telemetry. It never reports anything on its own, and nothing runs in the background to do it.</p>
+  <ul class="clean">
+    <li><b>What a survey report holds:</b>
+      <ul>
+        <li>the machine's model as its maker names it;</li>
+        <li>CPU, RAM rounded to a size, the GPUs and their drivers;</li>
+        <li>the screens' sizes and scales, and which renderer ran;</li>
+        <li>whether there is a touchpad or a pen.</li>
+      </ul></li>
+    <li><b>What it never holds:</b>
+      <ul>
+        <li>your name, user or host name;</li>
+        <li>IP or MAC addresses, serial numbers;</li>
+        <li>files, location, or anything you typed.</li>
+      </ul></li>
+    <li><b>What the server keeps:</b> the report and the month it arrived. No IP address, no exact time,
+      no access log.</li>
+    <li><b>Changing your mind:</b> you get a code when you send. <code>carbonian-survey --delete CODE</code> removes your report.</li>
+    <li><b>Seeing the totals:</b> everyone can see the same aggregate figures we see.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Carbonian 13 · based on Debian 13 (trixie) · <a href="pi.html">Raspberry Pi 2</a> · <a href="tested.html">Where it runs</a></span>
+  <span><a href="https://github.com/carbonian-org">GitHub</a> · <a href="https://deb.carbonian.org/">Repository</a></span>
+</div></footer>
+</body>
+</html>
