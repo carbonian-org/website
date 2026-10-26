@@ -5,37 +5,448 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="carbonian-crystal.svg" type="image/svg+xml">
 <title>Carbonian</title>
-<meta name="description" content="Carbonian: a Debian-based distribution whose desktop is the terminal. A Wayland compositor built around tmux, one palette for everything, every moment from boot to shutdown designed.">
+<meta name="description" content="Carbonian: a Debian 13 distribution whose desktop is the terminal. A Wayland compositor built around tmux, one palette for every program, and every panel, colour, animation and screen effect changed in plain-text files you own.">
+<meta name="theme-color" content="#0c1310">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="style.css">
+<script src="slots.js"></script>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt="">Carbon<span>ian</span></a>
+  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt=""><span>carbon<i>ian</i></span></a>
   <div class="links">
-    <a href="#seamless">Boot to shutdown</a><a href="#see">See it</a><a href="#shell">Shell</a><a href="#palettes">Palettes</a><a href="#install">Install</a>
-    <a href="pi.html">Raspberry Pi 2</a><a href="tested.html">Where it runs</a>
+    <a href="#principles">principles</a><a href="#shell">shell</a><a href="#yours">make it yours</a><a href="#screen">palette &amp; screen</a><a href="#rice">rice</a><a href="#notebook">notebook</a><a href="#tools">tools</a><a href="#seamless">boot</a><a href="#install">install</a>
+    <span class="sep">│</span><a href="pi.html">pi 2</a><a href="tested.html">where it runs</a>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="intro">
-    <h1>The terminal is <em>the desktop</em>.</h1>
-    <p class="lead">Carbonian is a Debian-based distribution built around the command line. Its desktop is a
-      Wayland compositor made of tmux: panes are windows, sessions are panels, graphical programs dock into the pane
-      that started them. One palette colours everything, and every moment from boot to shutdown is designed.</p>
+    <p class="kicker">carbonian 13 · debian 13 (trixie) · wayland</p>
+    <h1>The terminal is <em>the desktop</em>.<br>And all of it is <em>yours to change</em>.</h1>
+    <p class="lead">Carbonian is a Debian-based distribution built around the command line. Its desktop is a Wayland
+      compositor made of tmux; one palette colours every program, down to the patched ones; and the panels, the hot
+      corners, the animations and even the look of the screen are plain-text files you can read, copy and edit.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install on a PC</a>
-      <a class="btn" href="#see">See it move</a>
+      <a class="btn" href="#yours">See what you can change</a>
     </div>
   </div>
-  <picture>
-    <source srcset="carbonian-desktop.webp" type="image/webp">
-    <img class="shot" src="carbonian-desktop.jpg" width="1920" height="1080"
-         alt="A Carbonian session in the Oliva palette: fastfetch, btop and neovim in tmux panes, quick settings open over them">
-  </picture>
-  <p class="shot-note">A session in Oliva: fastfetch, btop and neovim in tmux panes, quick settings open. Carbonian 13 on a PC.</p>
+  <figure class="slot hero-shot">
+    <div class="frame" data-shot="shot-desktop.webp" data-want="a session in Forest">
+      <img src="shot-desktop.webp" data-fallback="carbonian-desktop.webp" width="1600" height="900" onerror="shotMiss(this)"
+           alt="A Carbonian session on a Raspberry Pi 2: fastfetch, and a terminal window with a matplotlib plot drawn in the Forest palette">
+    </div>
+    <figcaption><b>session</b>a Raspberry Pi 2 in Forest: a plot drawn in the terminal, in the palette's colours, over fastfetch. <span class="fbnote">(An older picture, in the Oliva palette.)</span></figcaption>
+  </figure>
 </div></header>
+
+<section id="principles"><div class="wrap">
+  <h2>Principles</h2>
+  <p class="sub">What every part of Carbonian is held to. They come from the project's vision, and each one has
+    decided something concrete in the code.</p>
+  <ol class="principles">
+    <li><b>The terminal is home; graphics are guests.</b> You live in text. A graphical program, a browser mostly, is
+      called from a pane, docks into it, and goes away when closed. There is no desktop to decorate.</li>
+    <li><b>Yours to change, in plain text.</b> Everything of the rice is meant to be edited by whoever uses it: one
+      convention for every file, defaults written in it as comments, a manual page for each.</li>
+    <li><b>One palette, everywhere.</b> One file is the source for the console, the boot, the login, the compositor,
+      the terminals and every curated program. Change it once and it changes everywhere.</li>
+    <li><b>Every moment is designed.</b> Boot, login, a wrong password, logout and shutdown each have their own motion,
+      and they belong together.</li>
+    <li><b>Built, not only configured.</b> The factory rebuilds what ships, so when a setting is not enough the fix or
+      the look goes into the program itself: a colour scheme in htop, a filter in wlroots.</li>
+    <li><b>Beautiful in 16 colours first.</b> If it looks right on the Linux console, 16 colours and a bitmap font, it
+      looks right anywhere; modern terminals only add.</li>
+    <li><b>Curation over quantity.</b> One program per job, themed and tested in the terminal.</li>
+    <li><b>Fast is part of beautiful.</b> Animations never hold the system back. The Raspberry Pi 2 is the benchmark:
+      smooth on a Cortex-A7 means smooth everywhere.</li>
+    <li><b>The shell speaks protocols.</b> The compositor implements standard Wayland protocols and has no code for any
+      particular application. A misfit is fixed where the app is configured; patching an app is the last resort, and
+      the essentials (tmux, Neovim, the browser) follow upstream.</li>
+    <li><b>Wayland only.</b> Every guest is a Wayland client. No X server, no XWayland. An X11-only program gets in only
+      after it has been weighed on its own and the reason written down.</li>
+    <li><b>Nothing is collected without you.</b> No telemetry, no background reports, no identifiers. A hardware report
+      exists only when you run <code>carbonian-survey</code>, read it and say yes.</li>
+    <li><b>One build, every machine.</b> One build per architecture; what a machine can do is found when the session
+      starts, and features turn on or stay off. The Pi 2 is the floor, kept even when the newest parts cannot run there.</li>
+  </ol>
+</div></section>
+
+<section id="shell"><div class="wrap">
+  <h2>The shell</h2>
+  <p class="sub">carbonian-shell (0.24.61, on wlroots 0.20) is a Wayland compositor built around tmux. Panes, windows
+    and floating panes are tmux's; the compositor frames them, gives their edges handles, docks a graphical program
+    into the pane it was started from, and slides the panels in around them. Every panel is a terminal program on a
+    tmux session of its own.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">tmux · control mode</span><h3>tmux is the window manager</h3>
+      <p>Split a pane, drag a border, zoom, float. A browser or an editor started in a pane lives in it and follows
+        it through splits, zoom and window switches. A program that goes full screen gets a space of its own.</p></div>
+    <div class="card"><span class="tag">spaces · overview</span><h3>Spaces and the overview</h3>
+      <p>Spaces are tmux windows: <kbd>Super</kbd>+arrows or three fingers slide between them. <kbd>Super</kbd>+<kbd>Up</kbd>
+        shows every space live, behind a wallpaper the palette colours; typing finds a program by name.</p></div>
+    <div class="card"><span class="tag">widgets · drawer · quick · launcher</span><h3>Panels are tmux sessions</h3>
+      <p>The widgets (calendar, clock, weather, notes, TODO, a bonsai), the drawer (notifications and calcurse),
+        quick settings, and an fzf launcher that also does sums: terminal programs, from a key, a click or the touchpad.</p></div>
+    <div class="card"><span class="tag">corners.conf · hotspot.conf</span><h3>Hot zones</h3>
+      <p>Eight zones, the corners and the middle of each edge, each with an action: the hot spot, a panel, the
+        launcher, the hardware monitor or the overview. A zone glows faintly as the pointer nears it.</p></div>
+    <div class="card"><span class="tag">monitor · status line</span><h3>Monitor and status line</h3>
+      <p>A click on the figures in the status line opens the hardware monitor, btop or htop in the palette. The status
+        line is tmux's, top or bottom, with the tray drawn in Nerd Font glyphs.</p></div>
+    <div class="card"><span class="tag">display · scale · night</span><h3>Screens</h3>
+      <p>Extended, mirrored, laptop only or external only, remembered per set of monitors; fractional scales; night
+        light by the clock; idle, lock and screen-off; screenshots with an area picker on the <kbd>Print</kbd> key.</p></div>
+  </div>
+  <h3 class="part">The panels</h3>
+  <p class="note" style="margin-top:0">On a Raspberry Pi 2, in Forest: the same panels as on a PC.</p>
+  <div class="shots four">
+    <figure class="slot"><div class="frame" data-shot="shot-widgets.webp" data-want="the widgets panel, open, in Forest">
+      <img src="shot-widgets.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The widgets panel: calendar, clock, weather, notes, TODO and a bonsai in tmux panes"></div>
+      <figcaption><b>widgets</b><kbd>Super</kbd>+<kbd>W</kbd>, three fingers down</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-drawer.webp" data-want="the drawer: notifications and the calendar">
+      <img src="shot-drawer.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The drawer: notifications above, calcurse below"></div>
+      <figcaption><b>drawer</b><kbd>Super</kbd>+<kbd>N</kbd>, a click on the clock</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-quick.webp" data-want="quick settings over the status line">
+      <img src="shot-quick.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="Quick settings: tiles for Wi-Fi, Bluetooth, sound, palette, filter, style, night light"></div>
+      <figcaption><b>quick settings</b><kbd>Super</kbd>+<kbd>A</kbd></figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-launcher.webp" data-want="the fzf launcher with a search typed">
+      <img src="shot-launcher.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The launcher: fzf over the programs, with Nerd Font glyphs"></div>
+      <figcaption><b>launcher</b>programs, sums and web searches, in fzf</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-overview.webp" data-want="the overview: every space live, the wallpaper behind">
+      <img src="shot-overview.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The overview: every space as a live picture over a palette-coloured pattern"></div>
+      <figcaption><b>overview</b><kbd>Super</kbd>+<kbd>Up</kbd>, three fingers up</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-monitor.webp" data-want="the hardware monitor panel">
+      <img src="shot-monitor.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The hardware monitor: htop in the palette, over the session"></div>
+      <figcaption><b>monitor</b>a click on the figures in the status line</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-hotspot.webp" data-want="the hot spot panel open">
+      <img src="shot-hotspot.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The hot spot: a panel running cbonsai, opened from a corner"></div>
+      <figcaption><b>hot spot</b>rest the pointer in a corner</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-guest.webp" data-want="a browser docked in a tmux pane beside terminals">
+      <img src="shot-guest.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="A graphical program docked into a tmux pane, next to terminal panes"></div>
+      <figcaption><b>guest</b>a graphical program docked in its pane</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="yours"><div class="wrap">
+  <h2>Make it <em>yours</em></h2>
+  <p class="sub">Every part of the rice is meant to be edited by whoever uses it, so every setting follows one
+    convention: learn one file and you can read them all. Nothing is provisioned in your home: the system's files
+    are the defaults, and yours only override.</p>
+  <div class="cards two">
+    <div class="card"><span class="tag">where</span><h3>/etc/carbonian, then yours</h3>
+      <p><code>/etc/carbonian/&lt;thing&gt;.conf</code> is the system's default; <code>~/.config/carbonian/&lt;thing&gt;.conf</code>
+        is yours, and wins. The name is the thing it configures: <code>widgets.conf</code> configures the widgets.</p></div>
+    <div class="card"><span class="tag">syntax</span><h3>One <code>key value</code> per line</h3>
+      <p>Units in the value: <code>80%</code>, <code>280ms</code>, <code>1.5s</code>. <code>#</code> starts a comment. A bad
+        value is ignored, never fatal. What runs is always <code>program</code>.</p></div>
+    <div class="card"><span class="tag">order</span><h3>When, what, how it looks</h3>
+      <p>Inside every file the trigger comes first (which corner, which key), then what it shows or runs, then its looks
+        (size, glow, colours), so two files read alike.</p></div>
+    <div class="card"><span class="tag">documented in place</span><h3>The file is the manual</h3>
+      <p>Every setting is in the shipped file with its default as a comment (<code>#size 80%</code>), and every file has its
+        page: <code>man corners.conf</code>, <code>man style.conf</code>; <code>man carbonian</code> is the overview.</p></div>
+  </div>
+
+  <h3 class="part">Real files, as shipped</h3>
+  <p class="note" style="margin-top:0">Excerpts from <code>carbonian-theme</code>'s <code>/etc/carbonian</code>, unedited.
+    Copy one to <code>~/.config/carbonian/</code>, change a line, and reload it as its header says.</p>
+  <div class="panes">
+    <figure class="pane"><div class="title"><b>/etc/carbonian/corners.conf</b><span>carbonian-ctl hotspot reload</span></div>
+<pre><span class="c"># when and what: ZONE ACTION
+#   ZONE:   bottom-left, bottom-right, top-left, top-right, top-center, bottom-center, left-center,
+#           right-center
+#   ACTION: hotspot (the panel of hotspot.conf), widgets, drawer, quick, launcher, monitor, overview,
+#           none
+# The hot spot is on bottom-left unless hotspot.conf's `corner` or a line here says otherwise.</span>
+<span class="k">#bottom-left</span> <span class="v">hotspot</span>
+<span class="k">#top-left</span> <span class="v">widgets</span>
+<span class="k">#top-center</span> <span class="v">launcher</span>
+<span class="k">#right-center</span> <span class="v">drawer</span>
+<span class="c">#
+# when: how long the pointer rests (100ms to 3000ms)</span>
+<span class="k">#dwell</span> <span class="v">280ms</span>
+<span class="c">#
+# how it looks: the faint glow that grows in a zone as the pointer nears it</span>
+<span class="k">#glow</span> <span class="v">on</span></pre></figure>
+    <figure class="pane"><div class="title"><b>/etc/carbonian/widgets.conf</b><span>tmux kill-session -t widgets</span></div>
+<pre><span class="c">#   column   width                 a column, left to right (its share of the width)
+#   name     height   command      a widget in it, top to bottom (the last takes what is left)
+# The command is a terminal app, or a graphical one (it docks into its pane).</span>
+
+<span class="k">column</span> <span class="v">33%</span>
+<span class="k">time</span>       <span class="v">20%</span>    /usr/lib/carbonian/widget-clock
+<span class="k">weather</span>    <span class="v">38%</span>    /usr/lib/carbonian/widget-weather
+<span class="k">todo</span>       <span class="v">42%</span>    /usr/lib/carbonian/widget-todo
+
+<span class="k">column</span> <span class="v">33%</span>
+<span class="k">bonsai</span>     <span class="v">62%</span>    cbonsai -l -i -w 2 -L 36
+<span class="k">carbonian</span>  <span class="v">38%</span>    /usr/lib/carbonian/widget-about
+<span class="c"># clock    30%    tty-clock -c -C 5
+# pipes    40%    pipes.sh
+# matrix   40%    cmatrix -b</span></pre></figure>
+    <figure class="pane"><div class="title"><b>/etc/carbonian/hotspot.conf</b><span>carbonian-ctl hotspot reload</span></div>
+<pre><span class="c"># when: the corner (bottom-left, bottom-right, top-left, top-right, none) and how long the pointer rests</span>
+<span class="k">#corner</span> <span class="v">bottom-left</span>
+<span class="k">#dwell</span> <span class="v">280ms</span>
+<span class="c">#
+# what: the program it runs, a terminal app (a graphical one docks into the panel). It starts again
+# if it exits.</span>
+<span class="k">program</span> <span class="v">cbonsai -l -i -w 2 -L 36</span>
+<span class="c">#
+# how it looks: its share of the screen (50% to 100%, also for the hardware monitor) and the faint
+# glow that grows in the corner as the pointer nears it</span>
+<span class="k">#size</span> <span class="v">80%</span>
+<span class="k">#glow</span> <span class="v">on</span></pre></figure>
+    <figure class="pane"><div class="title"><b>/etc/carbonian/layout.conf</b><span>read when the session starts</span></div>
+<pre><span class="c"># how it looks: guest-padding keeps a docked app (a browser, an editor) that far inside its pane, all round.
+# 0px: it fills the pane to its edge.</span>
+<span class="k">#guest-padding</span> <span class="v">0px</span>
+<span class="c">#
+# how it looks: title-bar is a fixed strip with the title and the controls (close, maximize...) over every app that
+# does not draw a bar of its own; floating has no strip: the title and the controls fade in over the app's top
+# edge when the pointer nears it (they can cover its menus).</span>
+<span class="k">#title-bar</span> <span class="v">fixed</span>
+<span class="c">#
+# how it looks: panel-padding keeps the content of a panel with dividers between its panes (the widgets, the
+# drawer) that far from the panel's left and right sides, so the dividers do not touch the screen's edges.</span>
+<span class="k">#panel-padding</span> <span class="v">16px</span></pre></figure>
+  </div>
+
+  <h3 class="part">Every file</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Configures</th><th>Keys</th></tr></thead>
+    <tbody>
+      <tr><td><code>widgets.conf</code></td><td>the widgets screen</td><td><code>column 34%</code>, then slots <code>name height command</code></td></tr>
+      <tr><td><code>drawer.conf</code></td><td>the drawer</td><td>slots <code>name height command</code>, <code>width 31%</code></td></tr>
+      <tr><td><code>hotspot.conf</code></td><td>the hot spot panel</td><td><code>corner</code>, <code>dwell</code>, <code>program</code>, <code>size</code>, <code>glow</code></td></tr>
+      <tr><td><code>corners.conf</code></td><td>eight hot zones, an action each</td><td><code>ZONE ACTION</code>, <code>dwell</code>, <code>glow</code></td></tr>
+      <tr><td><code>layout.conf</code></td><td>where the terminal and docked apps sit</td><td><code>margin-bottom</code>, <code>guest-padding</code>, <code>panel-padding</code>, <code>title-bar</code></td></tr>
+      <tr><td><code>rules.conf</code></td><td>what an app's window does when it opens</td><td><code>rule PATTERN space|fullscreen|console|keys</code></td></tr>
+      <tr><td><code>animations.conf</code></td><td>the curve of every animation</td><td><code>curve ease-out|ease-in-out|snappy|soft|linear|bezier X1 Y1 X2 Y2</code></td></tr>
+      <tr><td><code>filters.conf</code></td><td>colour filters, yours too</td><td><code>filter NAME m11 .. m33 [s1 s2 s3]</code></td></tr>
+      <tr><td><code>style.conf</code></td><td>scanlines, tube mask, vignette, glow, curve, shaders</td><td><code>style NAME scan 35% period 3 mask 25% …</code></td></tr>
+      <tr><td><code>wallpaper.conf</code></td><td>the pattern behind the overview</td><td><code>image hexes</code></td></tr>
+      <tr><td><code>terminal.conf</code></td><td>the session terminal's font size</td><td><code>font-size 12</code></td></tr>
+      <tr><td><code>prompt.conf</code></td><td>the zsh prompt</td><td><code>duration</code>, <code>host</code>, <code>time</code>, <code>glyphs</code>, <code>symbol</code></td></tr>
+      <tr><td><code>sysmon.conf</code></td><td>the hardware monitor</td><td><code>program auto|btop|htop|top</code></td></tr>
+      <tr><td><code>cmatrix.conf</code></td><td>the patched cmatrix's rain</td><td><code>speed</code>, <code>characters</code>, <code>color accent</code>, <code>bold</code></td></tr>
+      <tr><td><code>power.conf</code>, <code>sleep.conf</code></td><td>the dedicated GPU; what wakes the machine</td><td><code>dgpu auto|always|never</code>; <code>wake-lid</code>, <code>wake-pointer</code></td></tr>
+      <tr><td><code>view.conf</code></td><td>carbonian-view and images on the web</td><td><code>remote ask|never|always</code>, <code>allow HOST</code>, <code>size-limit 10MB</code></td></tr>
+      <tr><td><code>palette.d/*</code></td><td>programs that do not follow the palette by themselves</td><td>executables, run with the palette's name at each change</td></tr>
+      <tr><td><code>palettes/*.toml</code></td><td>the colours of everything</td><td>16 ANSI colours and a few tones; <code>carbonian-palette</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>carbonian-tweaks</b>, the quick settings' <i>more</i> screen, shows these settings in one place and
+    writes the one line it changes, keeping the comments; a value equal to the default goes back to the commented line.
+    State you flip from the quick settings (do not disturb, the filter, the animations) is one word in
+    <code>~/.config/carbonian/&lt;name&gt;</code>. The widgets themselves are programs in <code>/usr/lib/carbonian/</code>:
+    copy one, edit the copy, point <code>widgets.conf</code> at it.</p>
+</div></section>
+
+<section id="screen"><div class="wrap">
+  <h2>The palette, and the screen itself</h2>
+  <p class="sub">Colours are not a theme per program. One palette file feeds everything, and on top of it the
+    compositor can change the look of the whole screen: colour filters, night light, and styles down to a curved
+    tube, with shaders of your own. All of it from the quick settings, <code>carbonian-ctl</code>, or a conf file.</p>
+
+  <h3 class="part" style="margin-top:0">Eight palettes, one switch</h3>
+  <p class="body">A palette is a TOML file: the sixteen ANSI colours, slot 5 the accent whatever its hue, and a few tones.
+    <code>carbonian-palette set forest</code>, or the Palette tile in quick settings, repaints what is running and every boot
+    after it. This site wears <b>Forest</b>, a dark green night with jade for the accent; the swatches below are made from
+    the same files the system reads.</p>
+  <div class="palettes">
+    <div class="pal pal-forest on"><b>forest</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>this page</small></div>
+    <div class="pal pal-oliva"><b>oliva</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>carbonado green</small></div>
+    <div class="pal pal-amber"><b>amber</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>amber phosphor</small></div>
+    <div class="pal pal-grey"><b>grey</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>no hue at all</small></div>
+    <div class="pal pal-lilac"><b>lilac</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>the first one</small></div>
+    <div class="pal pal-ocean"><b>ocean</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>blue</small></div>
+    <div class="pal pal-solarized"><b>solarized</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>violet accent</small></div>
+    <div class="pal pal-wine"><b>wine</b><div class="row"><i style="background:var(--p0)"></i><i style="background:var(--p1)"></i><i style="background:var(--p2)"></i><i style="background:var(--p3)"></i><i style="background:var(--p4)"></i><i style="background:var(--p5)"></i><i style="background:var(--p6)"></i><i style="background:var(--p7)"></i></div><div class="row"><i style="background:var(--p8)"></i><i style="background:var(--p9)"></i><i style="background:var(--p10)"></i><i style="background:var(--p11)"></i><i style="background:var(--p12)"></i><i style="background:var(--p13)"></i><i style="background:var(--p14)"></i><i style="background:var(--p15)"></i></div><small>rose wine</small></div>
+  </div>
+  <pre class="cmd prompt"><span class="m">❯</span> carbonian-palette set forest      <span class="d"># or the Palette tile; Enter takes the next one</span>
+<span class="m">❯</span> carbonian-ctl filter sepia         <span class="d"># off, grayscale, eink, sepia, invert, or your own</span>
+<span class="m">❯</span> carbonian-ctl style tube           <span class="d"># scanlines, soft, crt, aperture, phosphor, tube, or your own</span>
+<span class="m">❯</span> carbonian-ctl night on 3200        <span class="d"># the night light, 1500 to 6500 K; auto follows the clock</span></pre>
+
+  <h3 class="part">Filters, night light and styles</h3>
+  <p class="body">Carbonian carries two patches to wlroots' GLES2 renderer. The first adds a colour filter: a 3×3 matrix and a
+    shift applied to every pixel the screens show. The second adds a CRT look in the same shaders (scanlines, a tube's
+    colour mask, darker corners, glow) and a curved screen drawn in one more pass, with the pointer mapped to what the
+    curved picture shows. The compositor finds both at run time, so it still runs on a stock wlroots, where the
+    filter answers "unavailable". Night light sets the screen's gamma table with each frame.</p>
+  <div class="panes">
+    <figure class="pane"><div class="title"><b>/etc/carbonian/style.conf</b><span>carbonian-ctl style NAME</span></div>
+<pre><span class="c">#   style NAME  scan 30%  period 3  mask 0%  vignette 0%  boost 100%  glow 0%
+# ...
+# The built-in ones, as they are written here (off cannot be redefined):
+#</span>
+<span class="k">#style</span> scanlines  <span class="v">scan 30%  period 3</span>
+<span class="k">#style</span> soft       <span class="v">scan 15%  period 2  vignette 20%</span>
+<span class="k">#style</span> crt        <span class="v">scan 35%  period 3  mask 25%  vignette 45%</span>
+<span class="k">#style</span> aperture   <span class="v">period 3  mask 55%  vignette 25%</span>
+<span class="k">#style</span> phosphor   <span class="v">scan 35%  period 4  mask 12%  vignette 40%  boost 118%  glow 30%</span>
+<span class="k">#style</span> tube       <span class="v">scan 35%  period 4  mask 12%  vignette 40%  boost 118%  glow 30%  curve 4%</span></pre></figure>
+    <figure class="pane"><div class="title"><b>/etc/carbonian/filters.conf</b><span>carbonian-ctl filter reload</span></div>
+<pre><span class="c">#   filter NAME  m11 m12 m13  m21 m22 m23  m31 m32 m33  [s1 s2 s3]
+#
+# The colour of every pixel becomes  rgb' = M * rgb + S * alpha</span>
+<span class="k">#filter</span> grayscale  <span class="v">0.2126 0.7152 0.0722  0.2126 0.7152 0.0722  0.2126 0.7152 0.0722</span>
+<span class="k">#filter</span> sepia      <span class="v">0.291 0.569 0.140  0.258 0.508 0.124  0.201 0.395 0.097</span>
+<span class="k">#filter</span> invert     <span class="v">-1 0 0  0 -1 0  0 0 -1  1 1 1</span>
+<span class="c">#
+# An example: a dimmer screen, a quarter of the light taken away</span>
+<span class="k">#filter</span> dim        <span class="v">0.75 0 0  0 0.75 0  0 0 0.75</span></pre></figure>
+  </div>
+  <p class="note">Your own fragment shader goes in <code>~/.config/carbonian/shaders/NAME.frag</code> and is named by
+    <code>shader NAME</code> in a style; seven examples ship in <code>/usr/share/carbonian/shaders</code> (chromatic, bloom,
+    vhs, pixelate, daltonize, crt and a template). A shader that fails is logged and the built-in look is used.</p>
+  <div class="shots two" style="margin-top:20px">
+    <figure class="slot"><div class="frame" data-shot="shot-filter.webp" data-want="a session under a colour filter (eink or sepia)">
+      <img src="shot-filter.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="A session under the grayscale colour filter"></div>
+      <figcaption><b>filter grayscale</b>the whole screen through one matrix</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-crt.webp" data-want="a CRT style: scanlines, mask">
+      <img src="shot-crt.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="A session under a CRT style: scanlines over everything the screen shows"></div>
+      <figcaption><b>style</b>scanlines over the whole screen</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="rice"><div class="wrap">
+  <h2>The rice comes first</h2>
+  <p class="sub">A palette that stops at the terminal's edge is a theme, not a rice. Carbonian would rather carry a patch
+    or write a hook than ship a program that ignores the colours: the programs used most follow the palette, most of
+    them the moment it changes.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Program</th><th>How it follows the palette</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Linux console, boot splash</td><td>the console's 16 colours (vtrgb); the boot shards lit in the accent</td><td><span class="live">at once</span></td></tr>
+      <tr><td>Login screen, compositor, wallpapers</td><td>the palette file, read again on <code>carbonian-ctl palette</code>; the grey wallpaper patterns take its tones</td><td><span class="live">at once</span></td></tr>
+      <tr><td>foot</td><td>every terminal on a tmux session gets the new colours by escape codes</td><td><span class="live">at once</span></td></tr>
+      <tr><td>tmux</td><td>every tmux server sources its generated colours again</td><td><span class="live">at once</span></td></tr>
+      <tr><td>btop</td><td>a generated theme, re-read on <code>SIGUSR2</code></td><td><span class="live">at once</span></td></tr>
+      <tr><td>vim, Neovim</td><td>a generated scheme, taken again on <code>SIGUSR1</code></td><td><span class="live">at once</span></td></tr>
+      <tr><td>htop, cbonsai, cmatrix</td><td>patched so their accent is the palette's (ANSI magenta in every palette)</td><td><span class="live">at once</span></td></tr>
+      <tr><td>zsh, ls, grep, fzf, bat, eza, git, apt, man</td><td>colours by ANSI index, so they are whatever the terminal shows</td><td><span class="live">at once</span></td></tr>
+      <tr><td>Chromium</td><td>a managed policy written by <code>carbonian-palette</code>: the theme colour is the background with 12% of the accent, dark scheme</td><td><span class="live">at once</span></td></tr>
+      <tr><td>GTK 3</td><td>Carbonian's GTK theme in the terminal's look (square, flat, monospace) imports the palette's colours</td><td><span class="start">next start</span></td></tr>
+      <tr><td>Firefox</td><td>a <code>palette.d</code> hook links each profile's <code>userChrome.css</code> to the palette's; <code>carbonian.js</code> lets the shell draw its frame</td><td><span class="start">next start</span></td></tr>
+      <tr><td>swaylock</td><td>the lock is drawn in the palette's colours</td><td><span class="start">next lock</span></td></tr>
+      <tr><td>matplotlib</td><td><code>carbonian_mplstyle</code>: background, text, grid and colour cycle from the palette, and a colormap</td><td><span class="start">next run</span></td></tr>
+      <tr><td>R, ggplot2</td><td><code>theme_carbonian()</code>; the <code>palette.d/50-ggplot</code> hook writes <code>ggplot.R</code> again at each change</td><td><span class="start">next run</span></td></tr>
+      <tr><td>VS Code</td><td>a colour theme generated per palette and a <code>palette.d</code> hook, in the repository; not packaged yet</td><td><span class="start">next start</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A program that cannot follow by itself gets a hook: every executable in <code>/etc/carbonian/palette.d</code>
+    and <code>~/.config/carbonian/palette.d</code> runs with the palette's name when it changes, yours winning over the
+    system's of the same name.</p>
+
+  <h3 class="part">What Carbonian patches, and why</h3>
+  <p class="body">Debian packages Carbonian changes are kept few, as quilt patches the factory applies when it rebuilds them;
+    a patch lives until upstream or Debian has the change, and the patched sources are published next to the binaries.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Package</th><th>The patch</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>wlroots 0.20</td><td>a colour filter in the GLES2 renderer (grey, e-ink, sepia, invert, yours); a CRT look in the same shaders: scanlines, colour mask, vignette, curve, a post shader</td><td>PC, Pi 2</td></tr>
+      <tr><td>foot</td><td>programming ligatures: runs of operator characters shaped together with HarfBuzz, kept on the cell grid</td><td>PC, Pi 2</td></tr>
+      <tr><td>tmux 3.8</td><td>sixel pictures kept in the history and drawn in copy mode, so plots scroll back with the text</td><td>PC, Pi 2</td></tr>
+      <tr><td>htop</td><td>a "Carbonian" colour scheme, the default: headers, meters, bars and selection in the accent</td><td>PC, Pi 2</td></tr>
+      <tr><td>cbonsai</td><td>the leaves in the accent; no window leak in infinite mode (it had reached 186 MB after 20 hours on the Pi)</td><td>PC, Pi 2</td></tr>
+      <tr><td>cmatrix</td><td>the accent by default; <code>cmatrix.conf</code> with character sets from katakana to braille; wide-character ncurses</td><td>PC, Pi 2</td></tr>
+      <tr><td>calcurse</td><td>a status bar that fits the drawer's narrow pane; labels on compact panels</td><td>PC, Pi 2</td></tr>
+      <tr><td>GTK 3</td><td>Wayland only: no X11 or Broadway backend, no CUPS, no colord</td><td>Pi 2</td></tr>
+      <tr><td>Mesa</td><td>lean: VideoCore IV only, EGL, GLES2 and GBM on Wayland; no GLX, LLVM or Vulkan</td><td>Pi 2</td></tr>
+      <tr><td>Neovim</td><td>not patched, kept current: upstream 0.12 built as one package, its few dependencies bundled offline</td><td>PC, Pi 2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="shots two" style="margin-top:18px">
+    <figure class="slot"><div class="frame" data-shot="shot-history.webp" data-want="tmux copy mode scrolled back over sixel plots">
+      <img src="shot-history.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="tmux copy mode scrolled back through a notebook, the plots still there"></div>
+      <figcaption><b>tmux, patched</b>copy mode scrolled back: the plots are still in the history</figcaption></figure>
+  </div>
+  <p class="note">The essentials follow upstream. tmux's one patch is small and carried until upstream keeps sixel pictures
+    in its history; everything else on this list is a look or a fix that a setting could not give.</p>
+
+  <h3 class="part">Curated, not collected</h3>
+  <p class="body"><code>carbonian-rice</code> is the set of terminal programs every Carbonian gets, the same on every
+    platform, each one themed by the palette and tested in a small pane:</p>
+  <ul class="chips">
+    <li>zsh</li><li>neovim</li><li>tmux</li><li>git</li><li>btop</li><li>htop</li><li>fzf</li><li>ripgrep</li><li>fd</li><li>eza</li><li>bat</li><li>ncdu</li>
+    <li>fastfetch</li><li>calcurse</li><li>qalc</li><li>cmatrix</li><li>tty-clock</li><li>cbonsai</li><li>pipes.sh</li><li>carbonian-notify</li><li>carbonian-tray</li><li>carbonian-wallpapers</li>
+  </ul>
+  <p class="note"><code>carbonian-zsh</code> adds the prompt (git branch, exit status, command time), syntax highlighting,
+    suggestions from history and fzf key bindings with bat previews. The next programs are being chosen from a written
+    list, one per job, judged by how they look in each palette and style, how they behave in the Pi's small panes, and
+    the same rules as the rest: Wayland only, no telemetry.</p>
+</div></section>
+
+<section id="notebook"><div class="wrap">
+  <h2>Plots in the terminal, in the palette</h2>
+  <p class="sub">foot draws sixel pictures and tmux 3.8 carries them, so a plot can be a picture in the pane, next to the
+    text, in the palette's exact colours. Carbonian builds a notebook on that.</p>
+  <div class="cards two">
+    <div class="card"><span class="tag">carbonian-notebook</span><h3>Python with plots in the pane</h3>
+      <p>IPython with a matplotlib backend that sends each figure as a sixel picture sized to the pane, re-rendered rather
+        than resampled, its flat colours kept exact. <code>%figs</code> pages through the figures; notebooks open from
+        <code>.ipynb</code> files. A ggplot2 theme for R comes with it.</p></div>
+    <div class="card"><span class="tag">carbonian-view</span><h3>Images, Markdown, and 3D you can turn</h3>
+      <p>Images and Markdown in the terminal, fitted to the window. A 3D plot from the notebook turns live: arrows or a
+        mouse drag rotate it, the wheel zooms, <kbd>a</kbd> spins it. A picture on the web is fetched only after you say so
+        (<code>view.conf</code>).</p></div>
+    <div class="card"><span class="tag">carbonian-galleries</span><h3>124 plots to copy from</h3>
+      <p>Four notebooks, one plot of each kind: ggplot2 (36), matplotlib (26), matplotlib 3D (41) and 3D in R (21).
+        <code>carbonian-gallery 3d</code> opens one, a page per figure.</p></div>
+    <div class="card"><span class="tag">carbonian-nvim</span><h3>A modern Neovim, in its own space</h3>
+      <p>lazy.nvim, the built-in LSP, treesitter, blink.cmp, snacks.nvim, which-key, gitsigns. A <code>.ipynb</code> opens as
+        <code># %%</code> cells, saves back with its outputs, and runs cells in a tmux pane with the figures as sixel.
+        It never touches <code>~/.config/nvim</code>.</p></div>
+  </div>
+  <div class="shots" style="margin-top:20px">
+    <figure class="slot"><div class="frame" data-shot="shot-notebook.webp" data-want="carbonian-notebook with a plot in the pane">
+      <img src="shot-notebook.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="carbonian-notebook: IPython with a matplotlib plot drawn in the terminal"></div>
+      <figcaption><b>notebook</b>text and figures in order, where the cells ran</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-nvim.webp" data-want="carbonian-nvim with a notebook and its REPL pane">
+      <img src="shot-nvim.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="carbonian-nvim editing a notebook, cells running in a tmux pane beside it"></div>
+      <figcaption><b>carbonian-nvim</b>cells in the editor, plots beside</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-gallery.webp" data-want="a page of carbonian-gallery">
+      <img src="shot-gallery.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="carbonian-gallery showing a plot from the gallery in the palette"></div>
+      <figcaption><b>gallery</b>ggplot2's facets, in the palette</figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-3d.webp" data-want="a 3D surface being turned in carbonian-view">
+      <img src="shot-3d.webp" width="1600" height="900" loading="lazy" onerror="shotMiss(this)" alt="carbonian-view turning a 3D surface plot"></div>
+      <figcaption><b>live 3D</b>turned with the arrows or the mouse</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <h2>The utilities</h2>
+  <p class="sub">Small programs, each with a manual page, each doing one job the rest of the system relies on.
+    The compositor answers on a socket, so the status line, the quick settings and your scripts all speak the same verbs.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Command</th><th>Package</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>carbonian-ctl</code></td><td>carbonian-shell</td><td>talks to the running compositor: open a panel, set the filter, style, night light, screens and scale; <code>state</code>, <code>caps</code>, <code>lock</code>, <code>rules reload</code></td></tr>
+      <tr><td><code>carbonian-palette</code></td><td>carbonian-theme</td><td>lists and sets the palette, makes every colour file from it, refreshes what runs and calls the hooks</td></tr>
+      <tr><td><code>carbonian-tweaks</code></td><td>carbonian-theme</td><td>the settings of the conf files in one terminal screen</td></tr>
+      <tr><td><code>carbonian-sysmon</code></td><td>carbonian-theme</td><td>the hardware monitor: btop, or htop on a small machine (<code>sysmon.conf</code>)</td></tr>
+      <tr><td><code>carbonian-shot</code></td><td>carbonian-shell</td><td>a screenshot of an area or every screen, saved, copied to the clipboard and announced</td></tr>
+      <tr><td><code>carbonian-hwcheck</code></td><td>carbonian-survey</td><td>a test battery inside a session (screens, panels at each animation speed, scaling, lock, idle, night light), with a report and screenshots; it sends nothing</td></tr>
+      <tr><td><code>carbonian-survey</code></td><td>carbonian-survey</td><td>an opt-in hardware report: shows it all first, sends it only on a yes, and a code deletes it later</td></tr>
+      <tr><td><code>carbonian-sync</code></td><td>carbonian-sync</td><td>every 15 minutes, installs what the Carbonian archive published; nothing is removed, Debian's updates keep their timers</td></tr>
+      <tr><td><code>carbonian-notebook</code>, <code>carbonian-view</code></td><td>carbonian-notebook</td><td>Python and plots in the terminal; images, Markdown and live 3D</td></tr>
+      <tr><td><code>carbonian-gallery</code></td><td>carbonian-galleries</td><td>opens a gallery of plots in the palette</td></tr>
+      <tr><td><code>carbonian-nvim</code></td><td>carbonian-nvim</td><td>Neovim with a modern setup, notebooks included, under its own name</td></tr>
+      <tr><td><code>carbonian-gpu-driver</code>, <code>carbonian-dgpu</code></td><td>carbonian-shell</td><td>pick a laptop GPU's driver per boot; run a program on the dedicated GPU (<code>power.conf</code>)</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="cmd prompt" style="margin-top:16px"><span class="m">❯</span> carbonian-ctl state
+ok session drawer=0 widgets=0 quick=0 launcher=0 overview=0 hotspot=0 monitor=0
+<span class="m">❯</span> carbonian-ctl widgets
+ok open</pre>
+  <p class="note"><code>carbonian-dev-tools</code> pulls in everything used to test a machine at once, and
+    <code>man carbonian</code> lists every piece, key and file.</p>
+</div></section>
 
 <section id="seamless"><div class="wrap">
   <h2>Nothing in between</h2>
@@ -45,24 +456,60 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Moment</th><th>Usually</th><th>In Carbonian</th></tr></thead>
     <tbody>
-      <tr><td>Boot menu</td><td>GRUB menu, countdown</td><td>hidden; Shift or Esc brings it back</td></tr>
+      <tr><td>Boot menu</td><td>GRUB menu, countdown</td><td>hidden; <kbd>Shift</kbd> or <kbd>Esc</kbd> brings it back</td></tr>
       <tr><td>Kernel and services</td><td>scrolling messages, a blinking cursor</td><td>quiet, no cursor: the console stays in the palette</td></tr>
       <tr><td>Splash</td><td>Plymouth, a separate theme</td><td>the shards: one per CPU core, lit by real boot progress</td></tr>
       <tr><td>Login</td><td>a display manager (GDM, SDDM, LightDM) with its own toolkit</td><td>greetd and carbonian-greet, drawn by the same compositor as the desktop</td></tr>
-      <tr><td>Into the session</td><td>a black flash while the display is handed over</td><td>the login screen becomes the session, no flash</td></tr>
+      <tr><td>Into the session</td><td>a black flash while the display is handed over</td><td>the login screen gives way to the session in the same background colour, no flash</td></tr>
       <tr><td>Logout, shutdown</td><td>the screen cuts to text</td><td>the session dissolves, the shards go out one by one</td></tr>
     </tbody>
   </table></div>
   <p class="note">Each piece can still be had the usual way: the GRUB menu on a key, the console with <code>carbonian-theme</code> removed.</p>
+  <div class="shots" style="margin-top:22px">
+    <figure class="slot"><div class="frame" data-shot="shot-boot.webp" data-want="the boot shards, mid-progress">
+      <img src="shot-boot.webp" data-fallback="moment-boot.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The boot: shards in the middle of a dark screen, one per CPU core"></div>
+      <figcaption><b>boot</b>one shard per core, lit by real progress <span class="fbnote">(Oliva)</span></figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-login.webp" data-want="the login screen with the banner">
+      <img src="shot-login.webp" data-fallback="moment-login.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The login: the fastfetch banner and the login prompt"></div>
+      <figcaption><b>login</b>the banner, then the prompt, in place <span class="fbnote">(Oliva)</span></figcaption></figure>
+    <figure class="slot"><div class="frame" data-shot="shot-session.webp" data-want="the session right after login">
+      <img src="shot-session.webp" data-fallback="moment-session.webp" width="960" height="540" loading="lazy" onerror="shotMiss(this)" alt="The session: tmux panes with terminal programs"></div>
+      <figcaption><b>session</b>the same colours, no flash in between <span class="fbnote">(Oliva)</span></figcaption></figure>
+  </div>
 </div></section>
 
 <section id="see"><div class="wrap">
   <h2>From power-on to a session</h2>
-  <p class="sub">The shards light up with the boot, the login prints and checks in place, the session lays itself out, quick settings slide in. A PC, real time.</p>
-  <video class="demo" poster="palette-oliva.jpg" controls muted playsinline preload="metadata" width="960" height="540">
-    <source src="palette-oliva.webm" type="video/webm">
-    <source src="palette-oliva.mp4" type="video/mp4">
+  <p class="sub">The shards light up with the boot, the login prints and checks in place, the session lays itself out,
+    quick settings slide in. A PC, real time. The same tour in another palette:</p>
+  <div class="palpick" role="group" aria-label="Palette of the recording">
+    <button type="button" class="pal-forest" data-pal="forest" aria-pressed="true"><i></i>forest</button>
+    <button type="button" class="pal-oliva" data-pal="oliva" aria-pressed="false"><i></i>oliva</button>
+    <button type="button" class="pal-ocean" data-pal="ocean" aria-pressed="false"><i></i>ocean</button>
+    <button type="button" class="pal-wine" data-pal="wine" aria-pressed="false"><i></i>wine</button>
+    <button type="button" class="pal-lilac" data-pal="lilac" aria-pressed="false"><i></i>lilac</button>
+    <button type="button" class="pal-solarized" data-pal="solarized" aria-pressed="false"><i></i>solarized</button>
+  </div>
+  <video id="palvideo" class="demo" poster="palette-forest.jpg" controls muted playsinline preload="metadata" width="960" height="540">
+    <source src="palette-forest.webm" type="video/webm">
+    <source src="palette-forest.mp4" type="video/mp4">
   </video>
+  <script>
+  (function () {
+    var v = document.getElementById('palvideo');
+    var bs = document.querySelectorAll('.palpick button');
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.pal;
+        bs.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+        v.poster = 'palette-' + k + '.jpg';
+        v.children[0].src = 'palette-' + k + '.webm';
+        v.children[1].src = 'palette-' + k + '.mp4';
+        v.load(); v.play().catch(function () {});
+      });
+    });
+  })();
+  </script>
   <ul class="looklist">
     <li>Boot: the logo starts dim, one shard per core lights up with real progress</li>
     <li>Login: greetd with carbonian-greet, the logo pulses while the password is checked, ACCESS DENIED / ACCESS GRANTED</li>
@@ -71,79 +518,28 @@
   </ul>
 </div></section>
 
-<section id="shell"><div class="wrap">
-  <h2>The shell</h2>
-  <p class="sub">carbonian-shell is a Wayland compositor built around tmux. Panes, windows and floating panes are tmux's; the compositor frames them, gives their edges handles, docks a graphical program into the pane it was started from, and adds the panels around them.</p>
+<section id="ports"><div class="wrap">
+  <h2>One build per architecture</h2>
+  <p class="sub">The factory builds every port from the same recipes and publishes each as its own signed suite, with
+    the sources next to the binaries. The session finds out what the machine has (<code>carbonian-ctl caps</code>) and
+    turns features on or leaves them off.</p>
   <div class="cards">
-    <div class="card"><span class="tag">tmux · control mode</span><h3>tmux is the window manager</h3>
-      <p>Split a pane from the pill at its edge, drag a border and it snaps to 1/2, 1/3 or 1/4, float a pane as a card with its own title. A browser or a game started in a pane lives in it, and follows it.</p></div>
-    <div class="card"><span class="tag">spaces · overview</span><h3>Spaces and the overview</h3>
-      <p>Spaces are tmux windows: Super+arrows or three fingers slide between them, and a program that goes full screen gets a space of its own. Super+Up shows every space live, and typing finds a program by name.</p></div>
-    <div class="card"><span class="tag">drawer · widgets · quick</span><h3>Panels are tmux sessions</h3>
-      <p>Notifications and the calendar, the widgets (btop, the clock, the weather, a bonsai), quick settings and an fzf launcher that also does sums and web searches: terminal programs, from the keyboard, a click or the touchpad.</p></div>
-    <div class="card"><span class="tag">carbonian-palette</span><h3>One palette for everything</h3>
-      <p>The console, the boot shards, the login screen, the compositor, the terminals, tmux, btop, neovim and GTK read one file. Switched live from quick settings.</p></div>
-    <div class="card"><span class="tag">carbonian-ctl</span><h3>Scriptable</h3>
-      <p>The compositor answers on a socket: <code>carbonian-ctl widgets</code>, <code>overview</code>, <code>palette</code>, <code>state</code>. The status line and the scripts use it; so can yours.</p></div>
-    <div class="card"><span class="tag">curated</span><h3>Terminal apps, themed</h3>
-      <p>zsh, neovim, tmux and the tools around them, kept recent and dressed in the same colours: fzf, bat, eza, btop, calcurse, fastfetch. Graphical apps are guests, not the point.</p></div>
+    <div class="card"><span class="tag">carbonian-x86 · amd64</span><h3>PC</h3>
+      <p>A layer over stock Debian 13: Carbonian's own packages and the few patched ones, pinned above Debian. wlroots 0.20,
+        GLES2 by default, Vulkan built in.</p></div>
+    <div class="card"><span class="tag">carbonian-pi2 · armhf</span><h3>Raspberry Pi 2</h3>
+      <p>The whole archive rebuilt for the Cortex-A7 with NEON. The floor: what runs here runs everywhere.
+        <a href="pi.html">More on the Pi 2</a>.</p></div>
+    <div class="card"><span class="tag">carbonian-arm64 · carbonian-riscv64</span><h3>arm64 and RISC-V</h3>
+      <p>The newest ports, over Debian 13, built and published by the same factory sync. Neither is among the
+        <a href="tested.html">machines tested</a> yet.</p></div>
   </div>
-</div></section>
-
-<section id="palettes"><div class="wrap">
-  <h2>Palettes</h2>
-  <p class="sub">One file holds the colours of everything: the boot shards, the login screen, the compositor, the terminals, tmux, btop, neovim and GTK. Carbonian ships with <b>Oliva</b>, carbonado green: a green diamond on black. <code>carbonian-palette set forest</code>, or the Palette tile in quick settings, repaints what is running and every boot after it.</p>
-  <div class="palpick" role="group" aria-label="Palette">
-    <button type="button" data-pal="oliva" data-bg="#121511" aria-pressed="true"><i style="background:#9cc48a"></i>Oliva</button>
-    <button type="button" data-pal="forest" data-bg="#0c1310" aria-pressed="false"><i style="background:#4fbf8a"></i>Forest</button>
-    <button type="button" data-pal="ocean" data-bg="#0b111d" aria-pressed="false"><i style="background:#4f9dff"></i>Ocean</button>
-    <button type="button" data-pal="wine" data-bg="#160b10" aria-pressed="false"><i style="background:#d4567f"></i>Wine</button>
-    <button type="button" data-pal="lilac" data-bg="#120e18" aria-pressed="false"><i style="background:#b07cff"></i>Lilac</button>
-    <button type="button" data-pal="solarized" data-bg="#002b36" aria-pressed="false"><i style="background:#6c71c4"></i>Solarized</button>
-  </div>
-  <video id="palvideo" class="demo" poster="palette-oliva.jpg" controls muted playsinline preload="metadata" width="960" height="540">
-    <source src="palette-oliva.webm" type="video/webm">
-    <source src="palette-oliva.mp4" type="video/mp4">
-  </video>
-  <script>
-  (function () {
-    var v = document.getElementById('palvideo');
-    document.querySelectorAll('.palpick button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.dataset.pal;
-        document.querySelectorAll('.palpick button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-        v.poster = 'palette-' + k + '.jpg';
-        v.style.background = b.dataset.bg;
-        v.children[0].src = 'palette-' + k + '.webm';
-        v.children[1].src = 'palette-' + k + '.mp4';
-        v.load(); v.play().catch(function () {});
-      });
-    });
-  })();
-  </script>
-  <h3 class="demo-title">Look and feel</h3>
-  <div class="moments">
-    <figure><picture><source srcset="moment-boot.webp" type="image/webp"><img src="moment-boot.jpg" width="960" height="540" alt="The boot: four shards in the middle of a dark screen, one per CPU core"></picture>
-      <figcaption><b>Boot</b> one shard per core, lit by real progress</figcaption></figure>
-    <figure><picture><source srcset="moment-login.webp" type="image/webp"><img src="moment-login.jpg" width="960" height="540" alt="The login: the fastfetch banner and the login prompt, in Oliva"></picture>
-      <figcaption><b>Login</b> the banner, then the prompt, in place</figcaption></figure>
-    <figure><picture><source srcset="moment-session.webp" type="image/webp"><img src="moment-session.jpg" width="960" height="540" alt="The session: tmux panes with fastfetch, btop and neovim, quick settings open"></picture>
-      <figcaption><b>Session</b> the same colours, no flash in between</figcaption></figure>
-  </div>
-  <pre class="cmd prompt"><span class="m">you</span><span class="d">@</span><span class="m">carbonian</span> ~/src/project <span class="d">on</span> <span class="p">main</span> <span class="m">❯</span> make
-<span class="m">you</span><span class="d">@</span><span class="m">carbonian</span> ~/src/project <span class="d">on</span> <span class="p">main</span> <span class="r">2 ❯</span></pre>
-  <ul class="looklist">
-    <li>Quiet boot, one shard per core, straight to the login banner</li>
-    <li>16-colour console palette and Terminus Bold font</li>
-    <li>Prompt with git branch and exit status, no forks</li>
-    <li>ls, grep, nano, tmux and btop in the same colours</li>
-    <li>fastfetch at login, small logo on narrow terminals</li>
-  </ul>
 </div></section>
 
 <section id="install"><div class="wrap">
   <h2>Install on a PC</h2>
-  <p class="sub">On a PC Carbonian is a layer over stock Debian 13 (trixie, amd64): its own packages and a few patched ones, pinned above Debian. Start from a minimal Debian 13 install, add the source, install <code>carbonian-desktop</code>, reboot. A live ISO to try it without installing is on the way.</p>
+  <p class="sub">Start from a minimal Debian 13 (trixie, amd64) install, add the source, install <code>carbonian-desktop</code>,
+    reboot. A live image for trying it from a USB stick exists, and is not public yet.</p>
   <div class="steps">
     <div class="step"><h3>Trust the archive key</h3>
 <pre class="cmd">curl -fsSL https://deb.carbonian.org/carbonian.gpg | sudo tee /usr/share/keyrings/carbonian-archive-keyring.gpg &gt;/dev/null</pre></div>
@@ -158,12 +554,13 @@ EOF</pre></div>
     <div class="step"><h3>Install the desktop and reboot</h3>
 <pre class="cmd">sudo apt update &amp;&amp; sudo apt install carbonian-desktop &amp;&amp; sudo reboot</pre></div>
   </div>
-  <p class="note">Have a Raspberry Pi 2? The same experience, on a base rebuilt for its CPU: <a href="pi.html">Carbonian on the Raspberry Pi 2</a>.</p>
+  <p class="note">Then, if you like: <code>sudo apt install carbonian-notebook carbonian-galleries carbonian-nvim</code>.
+    Have a Raspberry Pi 2? The same experience on a base rebuilt for its CPU: <a href="pi.html">Carbonian on the Raspberry Pi 2</a>.</p>
 </div></section>
 
 <footer><div class="wrap">
-  <span>Carbonian 13 · based on Debian 13 (trixie) · amd64 · <a href="pi.html">Raspberry Pi 2</a></span>
-  <span><a href="https://github.com/carbonian-org">GitHub</a> · <a href="https://deb.carbonian.org/">Repository</a></span>
+  <span>carbonian 13 · debian 13 (trixie) · carbonian-shell 0.24 · amd64 · armhf · arm64 · riscv64</span>
+  <span><a href="pi.html">pi 2</a> · <a href="tested.html">where it runs</a> · <a href="https://github.com/carbonian-org">github</a> · <a href="https://deb.carbonian.org/">repository</a></span>
 </div></footer>
 </body>
 </html>
