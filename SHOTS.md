@@ -5,7 +5,7 @@ shows; no HTML change is needed. A slot whose file is missing shows a labelled b
 show), never a broken image; the slots marked *fallback* show an older picture instead, with a note in the caption.
 
 How to make one: the **Forest** palette (`carbonian-palette set forest`, restore yours after), full resolution with
-`grim`, no personal or work data on screen, no LAN addresses (fastfetch's `IP` line, the about widget's address: cover
+`grim`, no personal or work data on screen, no usernames other than the test user, no LAN addresses (fastfetch's `IP` line, the about widget's address: cover
 them). Convert to WebP, at most 1600 px wide (`960x540` is fine for the panel tours), quality about 84:
 
     python3 -c "from PIL import Image; im=Image.open('in.png').convert('RGB'); im.thumbnail((1600,900)); im.save('shot-x.webp', quality=84, method=6)"

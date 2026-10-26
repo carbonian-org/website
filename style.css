@@ -118,7 +118,7 @@ figure.slot { margin: 0; }
 .slot .frame.missing::after { content: attr(data-shot) "\A" attr(data-want); white-space: pre-line; text-align: center; font: 12.5px/1.5 var(--mono); color: var(--muted);
   background: var(--bg-deep); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; max-width: 90%; }
 .slot figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
-.slot figcaption b { color: var(--accent); font-weight: 600; margin-right: 6px; font-family: var(--mono); font-size: 13px; }
+.slot figcaption b { color: var(--accent); font-weight: 600; margin-right: 2px; font-family: var(--mono); font-size: 13px; }
 .slot .fbnote { display: none; color: var(--dim); }
 .slot.fallback .fbnote { display: inline; }
 
