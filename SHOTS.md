@@ -20,7 +20,7 @@ Raw shots arrive on the branch `shots-forest`, folder `incoming/` (never merged 
 | `shot-quick.webp` | index, shell | quick settings over the status line | Pi 2 tour, `tour-03-quick` (IP covered) |
 | `shot-launcher.webp` | index, shell | the fzf launcher, ideally with a search or a sum typed | Pi 2 tour, `tour-04-launcher` (IP covered) |
 | `shot-overview.webp` | index, shell | the overview: spaces live over the wallpaper | Pi 2 tour, `tour-07-overview` |
-| `shot-monitor.webp` | index, shell | the hardware monitor panel | Pi 2 tour, `tour-06-monitor` |
+| `shot-monitor.webp` | index, shell | the hardware monitor panel | Pi 2 tour, `tour-06-monitor` (usernames in htop's list covered) |
 | `shot-hotspot.webp` | index, shell | the hot spot panel | Pi 2 tour, `tour-05-hotspot` |
 | `shot-guest.webp` | index, shell | a browser (or another graphical program) docked in a tmux pane beside terminals | **missing** |
 | `shot-filter.webp` | index, palette & screen | a colour filter on a busy screen (eink or sepia show best) | Pi 2, `p-filter` (grayscale; IP covered). A screen with more colour would show it better |
