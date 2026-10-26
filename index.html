@@ -337,13 +337,14 @@
       <tr><td>matplotlib</td><td><code>carbonian_mplstyle</code>: background, text, grid and colour cycle from the palette, and a colormap</td><td><span class="start">next run</span></td></tr>
       <tr><td>R, ggplot2</td><td><code>theme_carbonian()</code>; the <code>palette.d/50-ggplot</code> hook writes <code>ggplot.R</code> again at each change</td><td><span class="start">next run</span></td></tr>
       <tr><td>Julia, Makie</td><td><code>theme_carbonian()</code> for Makie; the <code>palette.d/60-makie</code> hook writes <code>makie.jl</code> again at each change</td><td><span class="start">next run</span></td></tr>
-      <tr><td>VS Code</td><td>a colour theme generated per palette and a <code>palette.d</code> hook, in the repository; not packaged yet</td><td><span class="start">next start</span></td></tr>
+      <tr><td>VS Code</td><td><code>carbonian-vscode</code>: a colour theme per palette; the <code>palette.d/50-vscode</code> hook moves every profile that already uses a Carbonian theme to the new one</td><td><span class="start">next start</span></td></tr>
+      <tr><td>DBeaver</td><td><code>carbonian-dbeaver</code> starts it with a theme made from the palette (panels, data grid, SQL editor); the <code>palette.d/70-dbeaver</code> hook makes it again at each change</td><td><span class="start">next start</span></td></tr>
     </tbody>
   </table></div>
   <p class="note">A program that cannot follow by itself gets a hook: every executable in <code>/etc/carbonian/palette.d</code>
     and <code>~/.config/carbonian/palette.d</code> runs with the palette's name when it changes, yours winning over the
-    system's of the same name. Firefox (<code>40-firefox</code>), ggplot2 (<code>50-ggplot</code>) and Makie
-    (<code>60-makie</code>) follow this way.</p>
+    system's of the same name. Firefox (<code>40-firefox</code>), ggplot2 (<code>50-ggplot</code>), VS Code
+    (<code>50-vscode</code>), Makie (<code>60-makie</code>) and DBeaver (<code>70-dbeaver</code>) follow this way.</p>
 
   <h3 class="part">What Carbonian patches, and why</h3>
   <p class="body">Debian packages Carbonian changes are kept few, as quilt patches the factory applies when it rebuilds them;
@@ -441,6 +442,8 @@
       <tr><td><code>carbonian-view</code></td><td>carbonian-notebook</td><td>images, Markdown and live 3D in the terminal</td></tr>
       <tr><td><code>carbonian-gallery</code></td><td>carbonian-galleries</td><td>opens a gallery of plots in the palette</td></tr>
       <tr><td><code>carbonian-nvim</code></td><td>carbonian-nvim</td><td>Neovim with a modern setup, notebooks included, under its own name</td></tr>
+      <tr><td><code>carbonian-vscode</code></td><td>carbonian-vscode</td><td>puts the current palette's colour theme in VS Code's settings, and if asked a preset that removes most of the chrome</td></tr>
+      <tr><td><code>carbonian-dbeaver</code></td><td>carbonian-dbeaver</td><td>starts DBeaver with a theme in the current palette's colours (DBeaver itself is installed apart)</td></tr>
       <tr><td><code>carbonian-gpu-driver</code>, <code>carbonian-dgpu</code></td><td>carbonian-shell</td><td>pick a laptop GPU's driver per boot; run a program on the dedicated GPU (<code>power.conf</code>)</td></tr>
     </tbody>
   </table></div>
@@ -559,7 +562,7 @@ EOF</pre></div>
     <div class="step"><h3>Install the desktop and reboot</h3>
 <pre class="cmd">sudo apt update &amp;&amp; sudo apt install carbonian-desktop &amp;&amp; sudo reboot</pre></div>
   </div>
-  <p class="note">Then, if you like: <code>sudo apt install carbonian-notebook carbonian-galleries carbonian-nvim</code>.
+  <p class="note">Then, if you like: <code>sudo apt install carbonian-notebook carbonian-galleries carbonian-nvim carbonian-vscode carbonian-dbeaver</code>.
     Have a Raspberry Pi 2? The same experience on a base rebuilt for its CPU: <a href="pi.html">Carbonian on the Raspberry Pi 2</a>.</p>
 </div></section>
 
