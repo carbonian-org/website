@@ -560,9 +560,10 @@ Components: main
 Signed-By: /usr/share/keyrings/carbonian-archive-keyring.gpg
 EOF</pre></div>
     <div class="step"><h3>Install the desktop and reboot</h3>
-<pre class="cmd">sudo apt update &amp;&amp; sudo apt install carbonian-desktop &amp;&amp; sudo reboot</pre></div>
+<pre class="cmd">sudo apt update &amp;&amp; sudo apt install --no-install-recommends carbonian-desktop &amp;&amp; sudo reboot</pre></div>
   </div>
-  <p class="note">Then, if you like: <code>sudo apt install carbonian-notebook carbonian-galleries carbonian-nvim carbonian-vscode carbonian-dbeaver</code>.
+  <p class="note"><code>--no-install-recommends</code> counts on this first install only: Carbonian's lean apt settings come with the
+    desktop, and without it apt would add what the packages merely recommend (R's compilers, Java, TeX: 1.8 GB instead of about 600 MB).
     Have a Raspberry Pi 2? The same experience on a base rebuilt for its CPU: <a href="pi.html">Carbonian on the Raspberry Pi 2</a>.</p>
 </div></section>
 

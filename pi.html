@@ -120,7 +120,7 @@ EOF</pre></div>
 <pre class="cmd">printf 'Package: *\nPin: release o=Carbonian\nPin-Priority: 700\n' | sudo tee /etc/apt/preferences.d/carbonian.pref
 sudo apt update &amp;&amp; sudo apt full-upgrade</pre></div>
     <div class="step"><h3>Install the desktop and reboot</h3>
-<pre class="cmd">sudo apt install carbonian-desktop &amp;&amp; sudo reboot</pre></div>
+<pre class="cmd">sudo apt install --no-install-recommends carbonian-desktop &amp;&amp; sudo reboot</pre></div>
   </div>
   <p class="note">Until the release the archive asks for a login: ask for one. The Pi takes packages only from <code>carbonian-pi2</code>: anything new is built by the factory for it first.</p>
 </div></section>
