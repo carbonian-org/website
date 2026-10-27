@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>carbonian-home: sign-in code</title>
+<!-- Where a maker sends the browser back after "carbonian-home login MAKER" (SmartThings refuses a localhost
+     callback). Each maker has its own address, /home/callback/MAKER/, a copy of this file: the page reads the maker
+     from it, says what happens next and shows CODE:STATE to copy into the terminal that asked. It loads nothing
+     from elsewhere and sends nothing anywhere: no redirect, no request, textContent only. The makers are named,
+     not drawn: no maker's logo, so the page never looks like the maker's own. -->
+<style>
+  :root { --bg: #0d0f0d; --bg-2: #161a15; --bg-3: #1f241e; --line: #2f372d; --fg: #eef3ec; --muted: #a9b3a5;
+          --dim: #6f786c; --accent: #9cc48a; --warn: #e8c46a; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 42rem; padding: 2rem; }
+  .flow { display: flex; align-items: center; justify-content: center; gap: 1.2rem; margin: 0 0 2rem; }
+  .party { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 9rem; }
+  .party span { color: var(--muted); font-size: .9rem; text-align: center; }
+  .badge { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; background: var(--bg-3);
+           border: 1px solid var(--line); font: 600 1.4rem/1 ui-monospace, monospace; color: var(--fg); }
+  .party img { width: 52px; height: 64px; }
+  .arrow { color: var(--accent); font-size: 2rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 1rem; text-align: center; }
+  ol { color: var(--muted); padding-left: 1.4rem; }
+  ol b { color: var(--fg); font-weight: 600; }
+  code { font-family: ui-monospace, "JetBrains Mono", monospace; color: var(--accent); }
+  pre { background: var(--bg-2); border: 1px solid var(--line); padding: 1rem; border-radius: 8px; margin: 1.2rem 0 .8rem;
+        white-space: pre-wrap; word-break: break-all; user-select: all; font: 1.05rem/1.4 ui-monospace, monospace; }
+  button { font: inherit; background: var(--accent); color: var(--bg); border: 0; border-radius: 8px;
+           padding: .45rem 1.2rem; cursor: pointer; font-weight: 600; }
+  .small { color: var(--dim); font-size: .85rem; margin-top: 1.5rem; }
+  .bad { color: var(--warn); }
+</style>
+<main>
+  <div class="flow">
+    <div class="party"><div class="badge" id="glyph">?</div><span id="maker">the maker</span></div>
+    <div class="arrow">&rarr;</div>
+    <div class="party"><img src="/carbonian-crystal.svg" alt=""><span>Carbonian</span></div>
+  </div>
+  <div id="ok" hidden>
+    <h1><span class="who"></span> allowed carbonian-home</h1>
+    <p>What happens next:</p>
+    <ol>
+      <li><b>Copy the code</b> below.</li>
+      <li><b>Paste it</b> in the terminal where <code class="login"></code> is waiting.</li>
+      <li>carbonian-home trades it, once, for a sign-in kept on that computer (<code class="keeps"></code>) and
+        renewed by itself; from then on it can <span class="what"></span>.</li>
+    </ol>
+    <pre id="code"></pre>
+    <button id="copy" type="button">Copy</button>
+  </div>
+  <div id="err" hidden>
+    <h1 class="bad"><span class="who"></span> did not allow carbonian-home</h1>
+    <p>It says: <span id="why"></span>. Nothing was kept; run <code class="login"></code> again.</p>
+  </div>
+  <div id="none" hidden>
+    <h1>carbonian-home</h1>
+    <p>This page shows the code a maker sends back after <code class="login"></code>. There is none in this address.</p>
+  </div>
+  <p class="small">This page only shows what is in its address and sends nothing anywhere. A code works once, for a
+    few minutes.</p>
+</main>
+<script>
+  // The makers with a sign-in through this page: what carbonian-home says of each, in its own words.
+  const MAKERS = {
+    samsung: { name: "Samsung SmartThings", glyph: "S", login: "carbonian-home login samsung",
+               keeps: "~/.local/state/carbonian/smartthings-session",
+               what: "read and control the devices of this SmartThings account (the TV, the appliances)" },
+  };
+  const parts = location.pathname.split("/").filter(Boolean);
+  const m = MAKERS[parts[parts.indexOf("callback") + 1]] ||
+            { name: "The maker", glyph: "?", login: "carbonian-home login", keeps: "~/.local/state/carbonian",
+              what: "read and control the devices of the account" };
+  const $ = id => document.getElementById(id);
+  const fill = (cls, text) => document.querySelectorAll("." + cls).forEach(e => { e.textContent = text; });
+  $("glyph").textContent = m.glyph;
+  $("maker").textContent = m.name;
+  fill("who", m.name); fill("login", m.login); fill("keeps", m.keeps); fill("what", m.what);
+  document.title = "carbonian-home: " + m.name;
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), state = q.get("state"), error = q.get("error");
+  if (code) {
+    $("code").textContent = state ? code + ":" + state : code;   // the one line carbonian-home reads, state and all
+    $("ok").hidden = false;
+    $("copy").onclick = () => navigator.clipboard.writeText($("code").textContent)
+      .then(() => { $("copy").textContent = "Copied"; }, () => { $("copy").textContent = "Select it and copy"; });
+  } else if (error) {
+    $("why").textContent = q.get("error_description") || error;
+    $("err").hidden = false;
+  } else {
+    $("none").hidden = false;
+  }
+</script>
+</html>
