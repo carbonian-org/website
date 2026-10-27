@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>carbonian-home: sign-in code</title>
+<!-- Where SmartThings sends the browser back after "carbonian-home login samsung" (SmartThings refuses a localhost
+     callback). It only shows what the address carries, to be copied into the terminal that asked: nothing is
+     loaded from elsewhere and nothing is sent anywhere. -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1b1b1b; color: #d8d8d8;
+         font: 16px/1.5 "JetBrains Mono", monospace; }
+  main { max-width: 40rem; padding: 2rem; }
+  h1 { font-size: 1.1rem; color: #b48ead; margin: 0 0 1rem; }
+  pre { background: #262626; padding: 1rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all;
+        user-select: all; font-size: 1.05rem; }
+  button { font: inherit; background: #b48ead; color: #1b1b1b; border: 0; border-radius: 6px; padding: .4rem 1rem;
+           cursor: pointer; }
+  code { color: #e0c48f; }
+  .small { color: #8a8a8a; font-size: .85rem; }
+</style>
+<main>
+  <h1>carbonian-home</h1>
+  <div id="ok" hidden>
+    <p>Copy this code and paste it in the terminal where <code>carbonian-home login samsung</code> is waiting:</p>
+    <pre id="code"></pre>
+    <button id="copy" type="button">Copy</button>
+    <p class="small">It works once, for a few minutes. This page only shows what is in its address; it sends
+      nothing anywhere.</p>
+  </div>
+  <div id="err" hidden>
+    <p>SmartThings did not allow it: <span id="why"></span>.</p>
+    <p>Run <code>carbonian-home login samsung</code> again.</p>
+  </div>
+  <div id="none" hidden>
+    <p>This page shows the code SmartThings sends back after <code>carbonian-home login samsung</code>.
+      There is none in this address.</p>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), state = q.get("state"), error = q.get("error");
+  const $ = id => document.getElementById(id);
+  if (code) {
+    $("code").textContent = state ? code + ":" + state : code;   // the one line carbonian-home reads, state and all
+    $("ok").hidden = false;
+    $("copy").onclick = () => navigator.clipboard.writeText($("code").textContent)
+      .then(() => { $("copy").textContent = "Copied"; }, () => { $("copy").textContent = "Select it and copy"; });
+  } else if (error) {
+    $("why").textContent = q.get("error_description") || error;
+    $("err").hidden = false;
+  } else {
+    $("none").hidden = false;
+  }
+</script>
+</html>
