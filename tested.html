@@ -6,21 +6,23 @@
 <link rel="icon" href="carbonian-crystal.svg" type="image/svg+xml">
 <title>Where Carbonian runs</title>
 <meta name="description" content="The machines Carbonian has been tested on, what works on each, and how to help test it on yours, without telemetry.">
+<meta name="theme-color" content="#0c1310">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt="">Carbon<span>ian</span></a>
+  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt=""><span>carbon<i>ian</i></span></a>
   <div class="links">
-    <a href="./">The experience</a><a href="#machines">Machines</a><a href="#help">Test it</a><a href="#privacy">Privacy</a>
-    <a href="pi.html">Raspberry Pi 2</a><a href="tested.html" aria-current="page">Where it runs</a>
+    <a href="./">the experience</a><a href="#machines">machines</a><a href="#help">test it</a><a href="#privacy">privacy</a>
+    <span class="sep">│</span><a href="pi.html">pi 2</a><a href="tested.html" aria-current="page">where it runs</a>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="intro">
-    <p class="kicker">Where Carbonian runs</p>
+    <p class="kicker">where carbonian runs</p>
     <h1>Tested on a few machines. <em>Yours could be next.</em></h1>
     <p class="lead">Carbonian is young, and it has only run on the machines its developers own. Every machine
       it meets finds something: a GPU driver that refuses a gamma table, a firmware that holds the screen,
@@ -40,17 +42,22 @@
     <tbody>
       <tr><td>Dell Inspiron 15 7567 (2017)</td><td>Intel HD 630 + NVIDIA GTX 1050 Ti</td>
         <td>Installed from the live stick; boot to shutdown with no text; two screens; scaling; lock and idle;
-          input methods; night light; NVIDIA's driver 580 with CUDA and the HDMI port</td>
+          input methods; night light; colour filters and styles; NVIDIA's driver 580 with CUDA and the HDMI port</td>
         <td>NVIDIA 550 (Debian's) cannot show the HDMI port: use 580 or nouveau</td></tr>
+      <tr><td>Dell G15 5530</td><td>Intel + NVIDIA RTX 3050 Laptop</td>
+        <td>From a USB stick with persistence: <code>carbonian-hwcheck</code> 11 of 11 on nouveau, a 5-minute stress run
+          with no crash; NVIDIA's 615 open driver with programs offloaded to the RTX 3050; the notebook, galleries and live 3D</td>
+        <td>The compositor itself on the NVIDIA failed: programs use it by offload. NVIDIA 580 (closed) froze the machine</td></tr>
       <tr><td>Raspberry Pi 2 Model B</td><td>Broadcom VideoCore IV (vc4)</td>
-        <td>The whole experience on a base rebuilt for its CPU</td>
-        <td>No Vulkan, HDR or explicit sync; the newest shell is still coming to it</td></tr>
+        <td>The whole experience on a base rebuilt for its CPU: carbonian-shell 0.24 on wlroots 0.20, every panel,
+          the palettes, colour filters and styles (curve included); <code>carbonian-hwcheck</code> 11 of 11</td>
+        <td>No Vulkan, HDR or explicit sync; a 1920×1080 picture is costly to read back, so the shell avoids it</td></tr>
       <tr><td>QEMU (UEFI)</td><td>virtio-gpu</td><td>Live system, installer, the installed system</td><td>—</td></tr>
       <tr><td>VirtualBox (UEFI)</td><td>VMSVGA, VBoxSVGA</td><td>Live system to the login screen</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Next on the bench: a notebook with an NVIDIA RTX 3050, and one with an Intel Core Ultra.
-    Not covered at all yet: AMD graphics, and ARM laptops.</p>
+  <p class="note">Next on the bench: a notebook with an Intel Core Ultra. Not covered at all yet: AMD graphics, ARM laptops,
+    and any machine for the newest ports (arm64, riscv64), which the factory builds and publishes but which have not been tried on a machine yet.</p>
 </div></section>
 
 <section id="help"><div class="wrap">
@@ -60,6 +67,8 @@
     <li><b>Write the live image to a USB stick</b> and start the machine from it (UEFI, Secure Boot on or off).</li>
     <li><b>Look around.</b> The boot, the login (user <code>carbonian</code>, password <code>live</code>), two screens if you
       have them, the quick settings, a browser.</li>
+    <li><b>Run the test battery,</b> <code>carbonian-hwcheck</code>, if you want to know more: it tries the screens, the
+      panels, scaling, the lock, idle and night light, writes a report with screenshots, and sends nothing.</li>
     <li><b>If you want to tell us how it went,</b> run <code>carbonian-survey</code>. It shows you the whole report first,
       and sends it only if you say yes.</li>
     <li><b>Found something broken?</b> Open an issue on GitHub with what you saw. A photo of the screen helps.</li>
@@ -93,8 +102,8 @@
 </div></section>
 
 <footer><div class="wrap">
-  <span>Carbonian 13 · based on Debian 13 (trixie) · <a href="pi.html">Raspberry Pi 2</a> · <a href="tested.html">Where it runs</a></span>
-  <span><a href="https://github.com/carbonian-org">GitHub</a> · <a href="https://deb.carbonian.org/">Repository</a></span>
+  <span>carbonian 13 · debian 13 (trixie) · <a href="pi.html">raspberry pi 2</a> · <a href="tested.html">where it runs</a></span>
+  <span><a href="https://github.com/carbonian-org">github</a> · <a href="https://deb.carbonian.org/">repository</a></span>
 </div></footer>
 </body>
 </html>

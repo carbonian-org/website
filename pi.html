@@ -6,36 +6,47 @@
 <link rel="icon" href="carbonian-crystal.svg" type="image/svg+xml">
 <title>Carbonian on the Raspberry Pi 2</title>
 <meta name="description" content="The Carbonian experience on the Raspberry Pi 2, over a base rebuilt for its Cortex-A7 (ARMv7, NEON-VFPv4): the same desktop, a faster system.">
+<meta name="theme-color" content="#0c1310">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="style.css">
+<script src="slots.js"></script>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt="">Carbon<span>ian</span></a>
+  <a class="brand" href="./"><img src="carbonian-crystal.svg" alt=""><span>carbon<i>ian</i></span></a>
   <div class="links">
-    <a href="./">The experience</a><a href="#see">See it</a><a href="#built">Built for the CPU</a><a href="#bench">Numbers</a>
-    <a href="#install">Install</a><a href="#micro">Micro</a><a href="pi.html" aria-current="page">Raspberry Pi 2</a><a href="tested.html">Where it runs</a>
+    <a href="./">the experience</a><a href="#see">see it</a><a href="#built">built for the cpu</a><a href="#bench">numbers</a>
+    <a href="#install">install</a><a href="#micro">micro</a><span class="sep">│</span><a href="pi.html" aria-current="page">pi 2</a><a href="tested.html">where it runs</a>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="intro">
-    <p class="kicker">Carbonian on the Raspberry Pi 2</p>
+    <p class="kicker">carbonian on the raspberry pi 2</p>
     <h1>The same experience, <em>built for the Pi 2</em>.</h1>
-    <p class="lead">On the Raspberry Pi 2 Carbonian brings the <a href="./">same desktop</a>, the same palette and the
-      same designed moments, over its own base: Raspberry Pi OS Lite (trixie) recompiled for the Pi 2's Cortex-A7
-      with <code>-mcpu=cortex-a7 -mfpu=neon-vfpv4</code> instead of the ARMv6 baseline. From a key or a click to a
-      panel moving takes 5 to 60 ms on a 1 GHz board.</p>
+    <p class="lead">On the Raspberry Pi 2 Carbonian brings the <a href="./">same desktop</a>, the same palettes, panels and
+      conf files, over its own base: Raspberry Pi OS Lite (trixie) recompiled for the Pi 2's Cortex-A7 with
+      <code>-mcpu=cortex-a7 -mfpu=neon-vfpv4</code> instead of the ARMv6 baseline. From a key or a click to a panel
+      moving takes 5 to 60 ms on a 1 GHz board. The Pi 2 is Carbonian's floor: what runs here runs everywhere.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Put Carbonian on a Pi 2</a>
       <a class="btn" href="#bench">See the numbers</a>
     </div>
   </div>
+  <figure class="slot hero-shot">
+    <div class="frame" data-shot="shot-pi.webp" data-want="the Pi 2 session in Forest">
+      <img src="shot-pi.webp" width="1600" height="900" onerror="shotMiss(this)"
+           alt="A Carbonian session on the Raspberry Pi 2 in the Forest palette: fastfetch shows a Cortex-A7 / NEON-VFPv4 rebuild">
+    </div>
+    <figcaption><b>pi 2</b> fastfetch at login: Carbonian 13, the Cortex-A7 / NEON-VFPv4 rebuild, in Forest.</figcaption>
+  </figure>
 </div></header>
 
 <section id="see"><div class="wrap">
   <h2>On the Pi 2, in real time</h2>
-  <p class="sub">The console from power-on to power-off, then a session: zsh, git, a script written in neovim, btop with two cores busy, logout and a reboot. Raspberry Pi 2, KMS display driver, real time.</p>
+  <p class="sub">The console from power-on to power-off, then a session: zsh, git, a script written in neovim, btop with two
+    cores busy, logout and a reboot. Raspberry Pi 2, KMS display driver, real time. (Recorded before the site moved to Forest.)</p>
   <video class="demo" poster="carbonian-console.jpg" controls muted playsinline preload="metadata" width="960" height="540">
     <source src="carbonian-console.webm" type="video/webm">
     <source src="carbonian-console.mp4" type="video/mp4">
@@ -63,6 +74,14 @@
       <p>glibc, systemd, OpenSSL, zlib, OpenSSH, PAM, coreutils, bash, apt, Python 3.13 and PostgreSQL 17, all rebuilt; packages Raspberry Pi patches keep their patches.</p></div>
     <div class="card"><span class="tag">gpiod · i2c · spi</span><h3>Hardware ready, lean</h3>
       <p>gpiomem, I2C, SPI and PWM in the kernel; libgpiod, gpiozero, lgpio and smbus2 in the archive. No cloud-init or NetworkManager: 17 s to the login.</p></div>
+    <div class="card"><span class="tag">mesa · vc4 · gles2</span><h3>A lean graphics stack</h3>
+      <p>Carbonian's own Mesa for the VideoCore IV only: EGL, GLES2 and GBM on Wayland, no GLX, LLVM or Vulkan. wlroots 0.20 on top,
+        with Carbonian's colour filter and CRT patches: the filters and styles work on the Pi too.</p></div>
+    <div class="card"><span class="tag">gtk 3 · wayland only</span><h3>GTK without X</h3>
+      <p>GTK 3 rebuilt for the Pi with no X11 or Broadway backend, no CUPS and no colord. A GTK app runs as a Wayland guest and takes the palette.</p></div>
+    <div class="card"><span class="tag">measured</span><h3>Tuned where it costs</h3>
+      <p>On a Pi, reading a full-screen picture back from the GPU costs tens of milliseconds, so the overview's pictures stay on the GPU
+        and the status line asks the compositor through its socket instead of searching <code>/proc</code>.</p></div>
   </div>
 </div></section>
 
@@ -101,8 +120,9 @@ EOF</pre></div>
 <pre class="cmd">printf 'Package: *\nPin: release o=Carbonian\nPin-Priority: 700\n' | sudo tee /etc/apt/preferences.d/carbonian.pref
 sudo apt update &amp;&amp; sudo apt full-upgrade</pre></div>
     <div class="step"><h3>Install the desktop and reboot</h3>
-<pre class="cmd">sudo apt install carbonian-desktop &amp;&amp; sudo reboot</pre></div>
+<pre class="cmd">sudo apt install --no-install-recommends carbonian-desktop &amp;&amp; sudo reboot</pre></div>
   </div>
+  <p class="note">Until the release the archive asks for a login: ask for one. The Pi takes packages only from <code>carbonian-pi2</code>: anything new is built by the factory for it first.</p>
 </div></section>
 
 <section id="micro"><div class="wrap micro">
@@ -122,7 +142,8 @@ sudo apt update &amp;&amp; sudo apt full-upgrade</pre></div>
 
 <section id="factory"><div class="wrap">
   <h2>The factory</h2>
-  <p class="sub">Every package is built by scripts in git, signed with the Carbonian key and published with its sources.</p>
+  <p class="sub">Every package is built by scripts in git, signed with the Carbonian key and published with its sources.
+    The same factory builds the other ports (amd64, arm64, riscv64).</p>
   <div class="flow">
     <div class="node"><b>Sources</b><span>Raspberry Pi OS and Debian, fetched by exact version</span></div>
     <div class="arrow">→</div>
@@ -135,8 +156,8 @@ sudo apt update &amp;&amp; sudo apt full-upgrade</pre></div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>Carbonian 13 on the Raspberry Pi 2 · armhf · Cortex-A7 · <a href="./">the experience</a></span>
-  <span><a href="https://github.com/carbonian-org">GitHub</a> · <a href="https://deb.carbonian.org/">Repository</a></span>
+  <span>carbonian 13 on the raspberry pi 2 · armhf · cortex-a7 · <a href="./">the experience</a></span>
+  <span><a href="tested.html">where it runs</a> · <a href="https://github.com/carbonian-org">github</a> · <a href="https://deb.carbonian.org/">repository</a></span>
 </div></footer>
 
 <script>
