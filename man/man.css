@@ -1,0 +1,28 @@
+/* Carbonian's manual pages on the site: mandoc's HTML in the site's palette (tools/man-pages.py) */
+@import url("../palette.css");
+html { background: var(--bg); color: var(--fg); }
+body { max-width: 52rem; margin: 2rem auto; padding: 0 1.2rem; font: 15px/1.55 ui-monospace, "JetBrains Mono", monospace; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+table.head, table.foot { width: 100%; color: var(--muted, var(--fg)); opacity: .8; border-collapse: collapse; }
+td.head-rtitle, td.foot-os { text-align: right; } td.head-vol { text-align: center; }
+h1, h2, h3, .Sh, .Ss { color: var(--accent); font-size: 1rem; margin: 1.6rem 0 .4rem; letter-spacing: .04em; }
+.Nm, b, .Cm, .Fl { color: var(--fg); font-weight: bold; } i, .Ar, .Va { color: var(--accent); font-style: italic; }
+.Bd, pre { background: var(--surface, rgba(255,255,255,.04)); padding: .5rem .8rem; border-left: 2px solid var(--line, var(--accent)); overflow-x: auto; }
+dl.Bl-tag dt, dl dt { margin-top: .6rem; } dl dd { margin-left: 2rem; }
+.carbonian-nav { margin-bottom: 1.5rem; font-size: .9rem; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.carbonian-nav .pick { margin-left: auto; opacity: .85; }
+.carbonian-nav select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: .15rem .4rem; } table.index { border-collapse: collapse; width: 100%; }
+table.index td { padding: .25rem .8rem .25rem 0; vertical-align: top; border-bottom: 1px solid var(--line, #333); }
+table.index td.pkg { color: var(--muted, var(--fg)); opacity: .75; white-space: nowrap; }
+table.index td.name { white-space: nowrap; }
+header.man { display: flex; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+header.man img { width: 42px; height: 42px; }
+header.man h1 { margin: 0; font-size: 1.4rem; color: var(--fg); letter-spacing: 0; }
+p.lead { opacity: .85; margin: .2rem 0 1.2rem; }
+input.search { width: 100%; box-sizing: border-box; padding: .65rem .9rem; font: inherit; color: var(--fg);
+  background: var(--surface, rgba(255,255,255,.05)); border: 1px solid var(--line, #444); border-radius: 8px; outline: none; }
+input.search:focus { border-color: var(--accent); }
+nav.sections { margin: .8rem 0 0; font-size: .9rem; } nav.sections a { margin-right: 1rem; }
+.count { opacity: .7; font-size: .85rem; margin-left: .4rem; } .none { opacity: .7; display: none; margin-top: 1rem; }
+mark { background: transparent; color: var(--accent); font-weight: bold; }

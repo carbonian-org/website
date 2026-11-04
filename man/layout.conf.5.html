@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>LAYOUT.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">LAYOUT.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">LAYOUT.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">layout.conf - where the terminal and the docked applications
+  sit</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line. /etc/carbonian/layout.conf is read
+    first, then ~/.config/carbonian/layout.conf, which wins. The shell reads
+    them once when the session starts. Values are in pixels, 0 to 200; a value
+    outside that range is ignored.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="margin"><a class="permalink" href="#margin"><b>margin-bottom
+    0px</b></a></dt>
+  <dd>Leave that much of the screen's bottom edge empty, under the status line
+      (the status line rises and the palette's background shows below it). 0px:
+      the terminal reaches the edge.</dd>
+  <dt id="guest"><a class="permalink" href="#guest"><b>guest-padding
+    0px</b></a></dt>
+  <dd>Keep a docked application (a browser, an editor) that far inside its pane,
+      all round. 0px: it fills the pane to its edge.</dd>
+  <dt id="panel"><a class="permalink" href="#panel"><b>panel-padding
+    16px</b></a></dt>
+  <dd>Keep the content of a panel that has dividers between its panes (the
+      widgets, the drawer) that far from the panel's left and right sides, so
+      the dividers do not touch the screen's edges. 0px: the dividers reach the
+      edges. It is read when the panel's terminal starts, so <b>tmux
+      kill-session -t widgets</b> (or drawer) starts it again with a new
+    value.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/layout.conf</i>
+  <br/>
+  <i>~/.config/carbonian/layout.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>margin-bottom 8px
+guest-padding 4px</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-tweaks</b>(1), <b>terminal.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

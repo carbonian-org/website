@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-TRAY(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-TRAY(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-TRAY(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-tray - the Carbonian system tray</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-tray</b> [<b>daemon</b>]
+  <br/>
+  <b>carbonian-tray activate</b> <i>N</i>
+  <br/>
+  <b>carbonian-tray menu</b> <i>N CLIENT PANE</i>
+  <br/>
+  <b>carbonian-tray item</b> <i>N ID</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The tray lives in tmux's status line. With no argument (or
+    <b>daemon</b>) it runs the <b>org.kde.StatusNotifierWatcher</b> and its
+    host: D-Bus starts it when the first application registers an icon. It keeps
+    the items and writes them, as glyphs, into the tmux option
+    <b>@carbonian-tray</b>. The glyphs come from <b>tray-glyphs.conf</b>(5).</p>
+<p class="Pp">The other forms are called from the tmux key bindings, and talk to
+    the running tray:</p>
+<dl class="Bl-tag">
+  <dt id="activate"><a class="permalink" href="#activate"><b>activate</b><i>
+    N</i></a></dt>
+  <dd>A left click on the Nth icon: the application's Activate.</dd>
+  <dt id="menu"><a class="permalink" href="#menu"><b>menu</b><i> N CLIENT
+    PANE</i></a></dt>
+  <dd>A right click: the application's menu, shown as a tmux menu on the tmux
+      client <i>CLIENT</i> over the pane <i>PANE</i>.</dd>
+  <dt id="item"><a class="permalink" href="#item"><b>item</b><i> N
+    ID</i></a></dt>
+  <dd>A menu entry chosen.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">2 for an unknown form.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>tray-glyphs.conf</b>(5), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

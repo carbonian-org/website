@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-MONITOR(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-MONITOR(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-MONITOR(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-monitor - the hardware monitor panel</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-monitor</b>
+    [<b>toggle</b>|<b>ensure</b>|<b>terminal</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-monitor</b> manages the tmux session <b>monitor</b>,
+    which runs <b>carbonian-sysmon</b>(1) (btop, or htop on a small machine)
+    with a configuration of its own. <b>carbonian-shell</b>(1) shows it as a
+    panel like the hot spot's when the system figures in the status line (cpu,
+    mem, temp, net) are clicked. The program only runs while the panel shows it,
+    on the screen or in the VR home: carbonian-pause-hidden (carbonian-theme)
+    stops it otherwise. Without carbonian-pause-hidden, it is stopped when its
+    pane loses the focus and continued when it gets it back.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="toggle"><a class="permalink" href="#toggle"><b>toggle</b></a></dt>
+  <dd>Open or close the panel (the default). It asks <b>carbonian-shell</b>(1)
+      through <b>carbonian-ctl monitor</b>.</dd>
+  <dt id="ensure"><a class="permalink" href="#ensure"><b>ensure</b></a></dt>
+  <dd>Start the tmux session <b>monitor</b> if it is not running.</dd>
+  <dt id="terminal"><a class="permalink" href="#terminal"><b>terminal</b></a></dt>
+  <dd>Run <b>ensure</b>, then a foot window attached to the session, with the
+      app id <b>carbonian-monitor</b>. This is what the compositor starts; it is
+      not meant to be run by hand.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/monitor/btop/btop.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/carbonian/monitor/htop/htoprc</i></dt>
+  <dd>The monitor's own settings, copied from /etc/carbonian/monitor/btop.conf
+      and /etc/carbonian/monitor/htoprc the first time. They are the user's from
+      then on (btop and htop rewrite them). The size of the panel is the
+      <b>size</b> key of <b>hotspot.conf</b>(5).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-sysmon</b>(1), <b>sysmon.conf</b>(5),
+    <b>hotspot.conf</b>(5), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

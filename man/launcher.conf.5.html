@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>LAUNCHER.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">LAUNCHER.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">LAUNCHER.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">launcher.conf - the commands the launcher leaves out</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The launcher (<b>carbonian-launch</b>(1), Super+Space) lists the
+    applications of the .desktop files and the commands of the PATH: the
+    executable files of its directories, never a directory (such as
+    /usr/bin/X11) nor what is in an sbin directory (daemons such as
+    NetworkManager and ModemManager). This file leaves more commands out.</p>
+<p class="Pp">/etc/carbonian/launcher.conf is read first, then
+    ~/.config/carbonian/launcher.conf, whose lines are added to the system's.
+    One <b>key value</b> per line; <b>#</b> starts a comment. Both are read each
+    time the launcher opens, so a change takes effect at the next opening.
+    Without either file no command is left out.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="hide"><a class="permalink" href="#hide"><b>hide</b><i>
+    NAME</i><b>...</b></a></dt>
+  <dd>Leave these commands out of the list. Several lines add up. A hidden
+      command still runs when typed after <b>&gt;</b>. The shipped file hides
+      <b>GET</b>, <b>HEAD</b> and <b>POST</b>, libwww-perl's aliases of
+      <b>lwp-request</b>(1).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/launcher.conf</i>
+  <br/>
+  <i>~/.config/carbonian/launcher.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">Leave out two helpers of a toolkit:</p>
+<p class="Pp"></p>
+<pre>hide gtk4-update-icon-cache gtk4-encode-symbolic-svg
+</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-launch</b>(1), <b>carbonian-launcher</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

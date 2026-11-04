@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-IDLE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-IDLE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-IDLE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-idle - what happens when nobody touches the machine</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-idle</b>
+  <br/>
+  <b>carbonian-idle --screensaver</b> <b>start</b>|<b>stop</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Started by <b>carbonian-shell</b>(1) with the session, it runs
+    <b>swayidle</b>(1) on the compositor's idle notification (ext-idle-notify).
+    A playing video, or &quot;stay awake&quot; (<b>carbonian-ctl idle off</b>,
+    the quick settings), hold it back. After the configured minutes of
+    inactivity it</p>
+<ul class="Bl-bullet">
+  <li>runs the screensaver, if one is set;</li>
+  <li>locks the session (<b>carbonian-ctl lock</b>);</li>
+  <li>turns the screens off (<b>carbonian-ctl power off</b>); a key or a move
+      turns them on.</li>
+</ul>
+<p class="Pp">The session is also locked before the machine sleeps (the lid, the
+    power menu), and the screens are turned on after the wake.</p>
+<p class="Pp">A screensaver comes before the lock: a screensaver value that is
+    not less than <b>lock</b> or than <b>screens</b> (when those are not 0) is
+    ignored.</p>
+<p class="Pp"><b>--screensaver start</b> and <b>stop</b> are what swayidle runs;
+    they start the screensaver in a full screen foot window with the app id
+    <b>carbonian-screensaver</b> (through <b>carbonian-foot</b>(1)) and end
+  it.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/idle.conf</i></dt>
+  <dd>See <b>idle.conf</b>(5).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_IDLE_DRY"><a class="permalink" href="#CARBONIAN_IDLE_DRY"><b>CARBONIAN_IDLE_DRY</b></a></dt>
+  <dd>If set, print the swayidle command line instead of running it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>idle.conf</b>(5), <b>carbonian-lock</b>(1),
+    <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

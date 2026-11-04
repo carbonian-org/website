@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DGPU(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DGPU(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-DGPU(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-dgpu - run a program on a laptop's dedicated GPU</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-dgpu</b> <i>COMMAND</i> [<i>ARGUMENT</i> ...]
+  <br/>
+  <b>carbonian-dgpu auto</b> <i>LINE</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The compositor stays on the GPU that shows the boot; a program
+    started with <b>carbonian-dgpu</b> runs on the other one. With NVIDIA's own
+    driver it uses PRIME render offload (OpenGL, EGL and Vulkan: it sets
+    <b>__NV_PRIME_RENDER_OFFLOAD</b>, <b>__GLX_VENDOR_LIBRARY_NAME</b>,
+    <b>__VK_LAYER_NV_optimus</b> and the EGL vendor file); with a Mesa driver
+    (nouveau, amdgpu, i915) it sets <b>DRI_PRIME=1</b>. CUDA needs none of
+  this.</p>
+<p class="Pp"><b>carbonian-dgpu auto <i>LINE</i></b> runs the shell line
+    <i>LINE</i> on the dedicated GPU or not, depending on the GPU tile of the
+    quick settings:</p>
+<dl class="Bl-tag">
+  <dt id="auto"><a class="permalink" href="#auto"><b>auto</b></a></dt>
+  <dd>only while the power mode is performance (as <b>powerprofilesctl</b>(1)
+      says);</dd>
+  <dt id="always"><a class="permalink" href="#always"><b>always</b></a></dt>
+  <dd>always;</dd>
+  <dt id="never"><a class="permalink" href="#never"><b>never</b></a></dt>
+  <dd>never.</dd>
+</dl>
+<p class="Pp">The launcher uses it for every application it starts. Nothing
+    changes on a machine with one GPU (no /dev/dri/other-gpu).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/dgpu</i></dt>
+  <dd>The tile's choice: one word. It wins.</dd>
+  <dt><i>/etc/carbonian/power.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/carbonian/power.conf</i></dt>
+  <dd>The default, <b>dgpu</b> (see <b>power.conf</b>(5)).</dd>
+  <dt><i>/dev/dri/boot-gpu, /dev/dri/other-gpu</i></dt>
+  <dd>Links made by the udev rule 70-carbonian-gpu.rules.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">2 when no command is given; otherwise that of the command.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-dgpu glxinfo -B
+carbonian-dgpu vkcube</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-gpu-driver</b>(1), <b>power.conf</b>(5),
+    <b>display.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

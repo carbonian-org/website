@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-PALETTES(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-PALETTES(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-PALETTES(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-palettes - the format of Carbonian palettes</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">A palette is a TOML file named <i>NAME</i>.toml (the name is
+    lower-case letters, digits and hyphens) in /usr/share/carbonian/palettes, or
+    in /etc/carbonian/palettes for your own; a palette of the same name in /etc
+    wins. <b>carbonian-palette</b>(1) lists and applies them. The one in use is
+    named in the single line of /etc/carbonian/palette. The palettes that ship
+    are amber, forest, grey, lilac, ocean, oliva, solarized and wine.</p>
+<section class="Ss">
+<h2 class="Ss" id="Keys"><a class="permalink" href="#Keys">Keys</a></h2>
+<dl class="Bl-tag">
+  <dt id="name"><a class="permalink" href="#name"><b>name</b></a></dt>
+  <dd>The palette's name; the file name is used if it is left out.</dd>
+  <dt id="label"><a class="permalink" href="#label"><b>label</b></a></dt>
+  <dd>Its display name; the capitalized name if left out.</dd>
+  <dt><b>[ansi]</b></dt>
+  <dd>The 16 colours, as <b>&quot;#rrggbb&quot;</b>: <b>black</b>, <b>red</b>,
+      <b>green</b>, <b>yellow</b>, <b>blue</b>, <b>magenta</b>, <b>cyan</b>,
+      <b>white</b> and the same with <b>bright_</b> before. All 16 are
+    required.</dd>
+  <dt><b>[tones]</b></dt>
+  <dd>Optional. Any left out is mixed from the others: <b>surface</b>,
+      <b>surface_2</b>, <b>line</b> (from the background towards the text and
+      the accent), <b>idle_bg</b> (the background, darker), <b>idle_fg</b> (the
+      text, towards the background), <b>ramp_1</b>, <b>ramp_2</b>, <b>ramp_3</b>
+      (the background towards the accent), <b>second_1</b>, <b>second_2</b> (the
+      background towards cyan).</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Roles"><a class="permalink" href="#Roles">Roles</a></h2>
+<p class="Pp">Everything else is written in roles taken from the ANSI colours:
+    background is <b>black</b>, text is <b>white</b>, the accent is
+    <b>magenta</b>, the highlight is <b>bright_magenta</b>, muted text is
+    <b>bright_black</b>, titles are <b>bright_white</b>. Every palette therefore
+    makes magenta its accent, whatever its hue.</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>name = &quot;mine&quot;
+label = &quot;Mine&quot;
+[ansi]
+black = &quot;#101010&quot;
+red = &quot;#c05050&quot;
+# ... all 16 ...
+[tones]
+surface = &quot;#1a1a1a&quot;</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/usr/share/carbonian/palettes/*.toml</i>
+  <br/>
+  <i>/etc/carbonian/palettes/*.toml</i>
+  <br/>
+  <i>/etc/carbonian/palette</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-palette</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>KEYBOARD.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">KEYBOARD.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">KEYBOARD.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">keyboard.conf - the colour of Carbonian's RGB keyboard</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/keyboard.conf is read first, then
+    ~/.config/carbonian/keyboard.conf, whose lines win.
+    <b>carbonian-keyboard</b>(1) reads both again within a second of a change,
+    and repaints the keyboard. A line it cannot read is reported on its standard
+    error (the user journal) and skipped.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">What:</p>
+<dl class="Bl-tag">
+  <dt id="color"><a class="permalink" href="#color"><b>color accent</b></a></dt>
+  <dd>Every key's colour: a palette colour (<b>accent</b>, <b>color1</b> ...
+      <b>color15</b>, <b>highlight</b> ...) or <b>#rrggbb</b>. A palette change
+      repaints it.</dd>
+</dl>
+<p class="Pp">How it looks:</p>
+<dl class="Bl-tag">
+  <dt id="brightness"><a class="permalink" href="#brightness"><b>brightness
+    100%</b></a></dt>
+  <dd>Where the keyboard starts before its brightness key is ever pressed:
+      <b>100%</b>, <b>66%</b>, <b>33%</b> or <b>0%</b> (another value takes the
+      nearest). The key steps through them, and the step it leaves is remembered
+      in ~/.local/state/carbonian/keyboard, which then wins over this line.</dd>
+  <dt id="lock"><a class="permalink" href="#lock"><b>lock-color
+    color1</b></a></dt>
+  <dd>The Windows key's colour while the padlock key locks it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/keyboard.conf</i>
+  <br/>
+  <i>~/.config/carbonian/keyboard.conf</i>
+  <br/>
+  <i>~/.local/state/carbonian/keyboard</i> (the brightness and the lock, kept by
+    the program)</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-keyboard</b>(1), <b>carbonian-palette</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-HOME(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-HOME(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-HOME(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-home - the house's devices from the terminal and the
+    widgets</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-home</b> [<b>-q</b>] <b>widget</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-home status</b>
+  <br/>
+  <b>carbonian-home devices</b> | <b>list</b>
+  <br/>
+  <b>carbonian-home scene</b> [<i>NAME</i> [<b>--dry-run</b>]]
+  <br/>
+  <b>carbonian-home aircon</b> [<i>NAME</i> | <i><b>all</b></i>] [<b>status</b>
+    | <b>on</b> | <b>off</b> | <b>temp</b> <i>N</i> | <b>mode</b> <i>MODE</i> |
+    <b>fan</b> <i>SPEED</i>]
+  <br/>
+  <b>carbonian-home tv</b> [<i>NAME</i> | <i><b>all</b></i>] [<b>status</b> |
+    <b>on</b> | <b>off</b> | <b>volume</b>
+    <i>N</i>|<i><b>up</b></i>|<i><b>down</b></i> | <b>mute</b> | <b>unmute</b> |
+    <b>input</b> <i>NAME</i> | <b>sound</b> <i>NAME</i> | <b>key</b>
+  <i>KEY</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-home</b> shows and controls the house's devices, each
+    maker through its own API: LG's air conditioners through ThinQ Connect (the
+    REST contract of LG's thinqconnect SDK), Samsung's TVs through SmartThings
+    (Samsung's API). Both are cloud APIs: every reading and every command goes
+    through the maker's cloud. Python's standard library only, so nothing else
+    has to be installed. Each maker has its token alone in a file, mode 600; a
+    maker whose token is not there is not asked anything, and one that fails (an
+    expired token) is said while the others go on.</p>
+<section class="Ss">
+<h2 class="Ss" id="LG"><a class="permalink" href="#LG">LG</a></h2>
+<p class="Pp">Sign in at <i>https://connect-pat.lgthinq.com</i> with the ThinQ
+    account, make a Personal Access Token and put it alone in
+    <i>~/.config/carbonian/thinq-token</i>, mode 600:</p>
+<p class="Pp"></p>
+<pre>install -m600 /dev/null ~/.config/carbonian/thinq-token
+$EDITOR ~/.config/carbonian/thinq-token</pre>
+<p class="Pp">A token file that others can read is refused. Until the file
+    exists nothing is asked of the network. A client id of its own is kept in
+    <i>~/.local/state/carbonian/thinq-client-id</i>.</p>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Samsung"><a class="permalink" href="#Samsung">Samsung</a></h2>
+<p class="Pp"><b>carbonian-home login samsung</b> signs in once, and the session
+    renews itself from then on (it lasts while it is used at least once a
+    month). The first time it registers carbonian-home in the Samsung account as
+    an OAuth app (what <b>smartthings apps:create</b> makes), with a token from
+    <i>https://account.smartthings.com/tokens</i> with the Apps, Devices and
+    Locations scopes, put alone in <i>~/.config/carbonian/smartthings-token</i>,
+    mode 600; the app's client is kept in
+    <i>~/.config/carbonian/smartthings-app</i>. The browser then opens
+    SmartThings's page to allow it, and goes back to
+    <i>http://localhost:8645/callback</i> here (a browser on another machine
+    cannot: paste the address it ends at in the terminal instead), or to the
+    https address of <b>home.conf</b>(5)'s <b>samsung-callback</b> (SmartThings
+    refuses localhost): its page shows a line, <i>CODE</i><b>:</b><i>STATE</i>,
+    to copy and paste in the terminal that asked (the address the browser ends
+    at, or the code alone, do as well; the code alone cannot be checked as this
+    sign-in's, and the command says so). The session is kept in
+    <i>~/.local/state/carbonian/smartthings-session</i>; the token is not needed
+    after that. Without signing in, the token alone also works, for the 24 hours
+    it lasts.</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="q"><a class="permalink" href="#q"><b>-q</b>, <b>--quiet</b></a></dt>
+  <dd>No progress line. Without it, while LG answers, a turning mark and what it
+      waits for (the devices, the units read one by one: <b>reading: 3/5
+      &#x22C5; Sala</b>) are drawn on standard error and wiped when done; only
+      when standard error is a terminal, so a script, a pipe or ssh without a
+      terminal get the results alone. The widget shows the same mark on its
+      status line while a call is out.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="widget"><a class="permalink" href="#widget"><b>widget</b></a></dt>
+  <dd>Every device of the house as a widget. The device selected is on top in
+      large digits (an air conditioner's target with the room, the mode and the
+      fan; a TV's volume with its input and sound mode); below it the list of
+      the devices, each air conditioner and TV with its state, the selected one
+      marked. Other kinds are listed by name. It is not in the widgets by
+      default; add a line to <b>widgets.conf</b>(5):</dd>
+</dl>
+<div class="Bd-indent">
+<p class="Pp"></p>
+<pre>aircon   62%    carbonian-home widget</pre>
+</div>
+<dl class="Bl-tag">
+  <dt></dt>
+  <dd>With the pane in focus: j and k (the up and down arrows, tab) choose the
+      device; what follows acts on that one only, and space turns it on or off.
+      An air conditioner: + and - (the left and right arrows) change its target
+      by the unit's step, in the mode it is in (sent once the keys stop, or when
+      another unit is chosen), m steps through the modes it accepts, f through
+      the fan speeds. A TV: + and - change the volume, m mutes or not, i steps
+      through the inputs, s through the sound modes. r reads them all again. The
+      scenes of <b>home.conf</b>(5) are listed under the keys: 1 runs the first,
+      2 the next, up to 9. While the widgets are hidden it reads nothing.
+      <b>--once</b> draws it once and exits.</dd>
+</dl>
+<dl class="Bl-tag">
+  <dt id="login"><a class="permalink" href="#login"><b>login
+    samsung</b></a></dt>
+  <dd>Sign in to SmartThings (see Samsung above).</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>The whole house at a glance: every device, a group per kind (aircon first,
+      as LG lists them), each with its state; an air conditioner on or off, its
+      mode, target, fan and the room's temperature, a device of a kind that has
+      no reading yet by its model. The columns line up; colour only on a
+      terminal. The exit status is 1 when a unit could not be read (offline), so
+      a script can tell.</dd>
+  <dt id="devices"><a class="permalink" href="#devices"><b>devices</b>,
+    <b>list</b></a></dt>
+  <dd>The ThinQ devices of the account: id, kind, name, model.</dd>
+  <dt id="scene"><a class="permalink" href="#scene"><b>scene</b></a></dt>
+  <dd>The scenes of <b>home.conf</b>(5) and their lines (no call to LG).</dd>
+  <dt><b>scene </b><i>NAME</i></dt>
+  <dd>Run the scene: every unit it names at once, a line for each (ok, already
+      so, or why not). With <b>--dry-run</b> the payloads it would send, and
+      nothing sent. From another machine: <b>ssh carbonian-dell carbonian-home
+      scene inverno</b></dd>
+  <dt id="aircon"><a class="permalink" href="#aircon"><b>aircon</b>
+    [<i>NAME</i>] [<b>status</b>]</a></dt>
+  <dd>A line for each air conditioner, or for the one named: on or off, the
+      mode, the target, the fan, the room.</dd>
+</dl>
+<p class="Pp">The commands below act on the unit <i>NAME</i> (its name in the
+    ThinQ app, any case, accents optional, several words allowed: <b>sala de
+    jantar</b>; a unique start of a name; or its id), on every one with
+    <b>all</b>, or without a name on the one home.conf names (or the only
+  one).</p>
+<dl class="Bl-tag">
+  <dt><b>aircon </b>[<i>NAME</i>]<b> on</b> | <b>off</b></dt>
+  <dd></dd>
+  <dt><b>aircon </b>[<i>NAME</i>]<b> temp <i>N</i></b></dt>
+  <dd>The target, in &#x00B0;C (21.5 or 21,5), for the mode the unit is in: each
+      mode keeps its own (cool, heat, auto), and fan has none. It is rounded to
+      the unit's step; a value outside its range is refused.</dd>
+  <dt><b>aircon </b>[<i>NAME</i>]<b> mode <i>MODE</i></b></dt>
+  <dd>cool, air_dry, fan, heat, auto: what the unit accepts (a wrong one lists
+      them).</dd>
+  <dt><b>aircon </b>[<i>NAME</i>]<b> fan <i>SPEED</i></b></dt>
+  <dd>low, mid, high, auto: what the unit accepts.</dd>
+  <dt id="tv"><a class="permalink" href="#tv"><b>tv</b> [<i>NAME</i>]
+    [<b>status</b>]</a></dt>
+  <dd>A line for each TV (or the one named, or the only one): on or off, the
+      input, the volume, the sound mode. A name is found as for the air
+      conditioners, or by the start of one of its words (<b>living</b>).</dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> on</b> | <b>off</b></dt>
+  <dd>An older set (the TV says so) is not turned on over the network: its
+      remote does it.</dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> volume <i>N</i></b>|<b>up</b>|<b>down</b></dt>
+  <dd></dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> mute</b> | <b>unmute</b></dt>
+  <dd></dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> input <i>NAME</i></b></dt>
+  <dd>The inputs the TV reports: <b>tv</b>, <b>hdmi1</b> (a wrong one lists
+      them).</dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> sound <i>NAME</i></b></dt>
+  <dd>The sound modes the TV reports (a wrong one lists them).</dd>
+  <dt><b>tv </b>[<i>NAME</i>]<b> key <i>KEY</i></b></dt>
+  <dd>A key of the remote: HOME, BACK, UP, DOWN, LEFT, RIGHT, OK, MENU, SOURCE,
+      0 to 9, CHUP, CHDOWN...</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/thinq-token</i>
+  <br/>
+  <i>~/.config/carbonian/smartthings-token</i>
+  <br/>
+  <i>~/.config/carbonian/smartthings-app</i>
+  <br/>
+  <i>~/.local/state/carbonian/smartthings-session</i>
+  <br/>
+  <i>/etc/carbonian/home.conf</i>
+  <br/>
+  <i>~/.config/carbonian/home.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-home status
+carbonian-home aircon suite temp 23
+carbonian-home aircon sala de jantar mode cool
+carbonian-home aircon all off
+carbonian-home tv living volume 12
+carbonian-home tv input hdmi1
+carbonian-home scene inverno --dry-run</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">0 when it was done; 1 with a line on standard error when not (no
+    token, the unit offline, a value it refuses). Ctrl+C, SIGTERM or SIGHUP
+    cancel it at any moment: it says so, puts the terminal back (the progress
+    line wiped, the cursor shown) and leaves with 128 plus the signal (130, 143,
+    129). A sign-in cancelled keeps nothing of itself: no session is written,
+    and its server is closed (carbonian-home's app, once registered in the
+    account, stays, since SmartThings shows its secret only once). Nothing
+    pasted (Ctrl+D) cancels it too.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>home.conf</b>(5), <b>widgets.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

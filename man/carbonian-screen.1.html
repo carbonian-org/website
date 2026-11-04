@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SCREEN(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SCREEN(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SCREEN(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-screen - phones and tablets on a USB cable as more
+    screens</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-screen</b>
+    <b>up</b>|<b>down</b>|<b>status</b>|<b>list</b>|<b>log</b>|<b>install</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">An Android phone or tablet becomes one more screen of the desktop.
+    Install the app once (<b>carbonian-screen install</b>, with USB debugging
+    on), turn on USB tethering on the device, open <b>Carbonian Screen</b> and
+    run <b>carbonian-screen up</b>. The daemon, <b>carbonian-screend</b>(1),
+    finds the device as the neighbour of its tethering interface, makes a
+    virtual screen of the size of its window (<b>carbonian-ctl screen add</b>,
+    placed by <b>screens.conf</b>(5)), sends the picture encoded with NVENC and
+    takes the touches back as a pointer. Several devices at once: one screen
+    each. Needs an NVIDIA GPU.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="up,"><a class="permalink" href="#up,"><b>up, down</b></a></dt>
+  <dd>Start and stop the user service.</dd>
+  <dt id="status,"><a class="permalink" href="#status,"><b>status,
+    list</b></a></dt>
+  <dd>The service, the devices on a cable and the virtual screens.</dd>
+  <dt id="log"><a class="permalink" href="#log"><b>log</b></a></dt>
+  <dd>The service's journal (extra arguments go to journalctl).</dd>
+  <dt id="install"><a class="permalink" href="#install"><b>install</b></a></dt>
+  <dd>Put the packaged app on the device with adb (a release key signs it: a
+      debug-signed copy must be uninstalled first).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-screend</b>(1), <b>screens.conf</b>(5),
+    <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

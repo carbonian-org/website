@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VR-PHONE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VR-PHONE(1)</td>
+    <td class="head-vol">Carbonian manual</td>
+    <td class="head-rtitle">CARBONIAN-VR-PHONE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-vr-phone - a phone in a cardboard holder as a VR
+  headset</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-vr-phone</b> <i>command</i> [<i>arguments</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">An Android phone becomes a head-mounted display for Carbonian's VR
+    home. The phone's sensors (the game rotation vector and the gyroscope, 500
+    Hz) give the head's orientation; the picture goes back to the phone's screen
+    over USB tethering. Monado's phone compositor target
+    (<b>XRT_COMPOSITOR_FORCE_PHONE=1</b>, in Carbonian's fork, with
+    <b>SIMULATED_PHONE=1</b> for the head) renders the two eyes without a
+    window, an encoder (NVENC, H.264) sends them, and the app on the phone
+    decodes and redraws them at every refresh with the lens's pre-distortion and
+    a timewarp from its own sensors.</p>
+<p class="Pp">Turn on USB tethering on the phone (the Dell sees a network
+    interface, driver rndis_host, cdc_ncm or cdc_ether) and open the app,
+    <b>Carbonian HMD</b>. The Dell finds the phone as that interface's
+    neighbour: no address is typed. Ports on the phone: 7701 head tracking, 7702
+    picture, 7703 settings.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="up"><a class="permalink" href="#up"><b>up</b></a></dt>
+  <dd>Starts <b>carbonian-vr-phone.service</b> (the user unit: the XR runtime of
+      <i>vr.conf</i> with the phone as the headset, on the GPU and at the
+      bitrate of <i>vr-phone.conf</i>; a headset's <b>carbonian-vr.service</b>,
+      if running, makes room and is remembered) and opens the VR home
+      (<b>carbonian-ctl vr home on</b>; not with <b>home off</b>). Then the app
+      on the phone connects by itself.</dd>
+  <dt id="down"><a class="permalink" href="#down"><b>down</b></a></dt>
+  <dd>Closes the home, stops the unit, and starts <b>carbonian-vr.service</b>
+      again if it was running before <b>up</b>.</dd>
+  <dt id="install"><a class="permalink" href="#install"><b>install</b>
+    [<b>--build</b>] [<b>hmd-native</b>]</a></dt>
+  <dd>Puts the app on the phone (adb, USB debugging on): the package's
+      <b>hmd-native.apk</b>, signed with Carbonian's release key. With
+      <b>--build</b> (or when the package has no APK) it is made from the
+      sources on this machine: <b>hmd-native</b> is Rust against the NDK only, a
+      NativeActivity with no Java and no crates, and needs rustup's
+      <b>aarch64-linux-android</b> target, the NDK of Debian's
+      google-android-ndk-r27c-installer and the SDK of
+      google-android-platform-34-installer and
+      google-android-build-tools-34.0.0-installer. The Java apps (<b>hmd</b>,
+      <b>xfer</b>) are only in a checkout's devtools/vr/android-java. Android
+      updates an app only when it is signed with the same key: remove a
+      debug-signed one from the phone first.</dd>
+  <dt id="build"><a class="permalink" href="#build"><b>build</b>
+    [<b>hmd-native</b>|<b>hmd</b>|<b>xfer</b>]</a></dt>
+  <dd>Only build it: /var/tmp/phone-build/APP.apk. <b>xfer</b> is the transfer
+      test (throughput and latency).</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>The runtime's unit, the home, whether the app answers on the phone, the
+      USB network interface, the phone's address and adb's devices.</dd>
+  <dt id="tune"><a class="permalink" href="#tune"><b>tune</b></a></dt>
+  <dd>The lens, centring and picture with the keyboard, live: up and down pick,
+      left and right change (shift: ten times), <b>s</b> keeps the values on the
+      phone, <b>r</b> resets, <b>q</b> leaves.</dd>
+  <dt id="get"><a class="permalink" href="#get"><b>get</b>, <b>set</b> <i>KEY
+    VALUE</i>..., <b>save</b>, <b>apply</b> [<i>FILE</i>]</a></dt>
+  <dd>The same settings, one at a time; <b>apply</b> sends <i>vr-phone.conf</i>
+      and keeps it.</dd>
+  <dt id="latency"><a class="permalink" href="#latency"><b>latency</b>
+    [<b><i>SECONDS</i></b>]</a></dt>
+  <dd>Measures the latency with the app running and the home drawing. The Dell's
+      clock and the phone's are synchronised (the sample of 300 round trips with
+      the shortest one; the offset is right to within half of it, a few hundred
+      microseconds). The app then reports, from the display's own presentation
+      times (EGL_ANDROID_get_frame_timestamps): the age of the gyroscope sample
+      the pose is read from, the time from the pose being read to the frame
+      being on the display, their sum (head rotation to photon: what the
+      timewarp gives) and the video's age on the display, counted from the end
+      of its encoding on the Dell.</dd>
+  <dt id="record"><a class="permalink" href="#record"><b>record</b>
+    [<b>--eye</b> <b>left</b>|<b>right</b>|<b>both</b>] [<b><i>SECONDS</i></b>]
+    [<b><i>FILE</i></b>]</a></dt>
+  <dd>Records to an mp4 on this machine. By default one eye of what the
+      compositor draws (the picture the phone is sent: no lens distortion,
+      1200x1080 per eye, the left unless <b>--eye</b> says otherwise;
+      <b>both</b> keeps the two side by side without re-encoding): while it
+      runs, Monado's phone target also writes its encoded stream to a file (it
+      is told by <i>$XDG_RUNTIME_DIR/carbonian-vr-phone-record</i>, and starts
+      on a key frame), and the eye is cut out with ffmpeg. It needs the VR
+      runtime running with that Monado, not the phone. Default 30 seconds and
+      <i>~/Videos/vr-phone-EYE-DATE.mp4</i>.
+    <br/>
+    <b>--screen</b> records the phone's own screen instead, the lens's
+      distortion and the timewarp included (Android's <b>screenrecord</b> over
+      adb: 2400x1080, 24 Mbit/s, at most 180 seconds).</dd>
+  <dt id="view"><a class="permalink" href="#view"><b>view</b>
+    [<b>flat</b>|<b>stereo</b>|<b>toggle</b>]</a></dt>
+  <dd>The phone as a headset with lenses (<b>stereo</b>: two eyes, the lens's
+      distortion; a cardboard holder) or as <b>flat</b>: one view over the whole
+      screen, no lenses, all 2400x1080 pixels for one picture (the phone in the
+      hand, its movement still turns the view). The runtime renders one view or
+      two, so this writes <b>view</b> in
+      <i>~/.config/carbonian/vr-phone.conf</i> and, if the runtime is up,
+      restarts it (<b>down</b>, <b>up</b>).</dd>
+  <dt id="recenter"><a class="permalink" href="#recenter"><b>recenter</b></a></dt>
+  <dd>The way the phone points now becomes straight ahead: the app drops its
+      tracking connection, and the Dell's driver (which takes the yaw off at the
+      first packet of a connection) reconnects and recentres. The home's panels
+      are <b>carbonian-ctl vr home recenter</b>'s.</dd>
+  <dt id="track"><a class="permalink" href="#track"><b>track</b></a></dt>
+  <dd>The head tracking as the Dell reads it: rate, lost packets, angles.</dd>
+  <dt id="xfer"><a class="permalink" href="#xfer"><b>xfer</b></a></dt>
+  <dd>The transfer test's server.</dd>
+  <dt id="encode"><a class="permalink" href="#encode"><b>encode</b>,
+    <b>stream</b></a></dt>
+  <dd>The encoder Monado starts (<b>carbonian-vr-phone-encode</b>), and a plain
+      screen-to-phone stream.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/vr-phone.conf</i> and
+    <i>~/.config/carbonian/vr-phone.conf</i>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>vr-phone.conf</b>(5), <b>carbonian-vr</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

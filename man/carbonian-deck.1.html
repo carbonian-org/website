@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DECK(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DECK(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-DECK(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-deck - Carbonian's Stream Deck</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-deck</b> [<b>--list</b> | <b>--preview</b> <i>DIR</i>
+    | <i><b>--help</b></i> | <i><b>--version</b></i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-deck</b> draws the keys of the Elgato Stream Deck
+    plugged in, a glyph and a label on each in the palette's colours, and runs a
+    key's program when it is pressed (the keys are set in <b>deck.conf</b>(5)).
+    A key held down is drawn in the accent colour. A change of palette, or of
+    either deck.conf, redraws the deck within a second. After a while without a
+    press the deck dims; the press that wakes it runs nothing.</p>
+<p class="Pp">It drives the device through /dev/hidraw only. The udev rule
+    70-carbonian-deck.rules gives the node to the user at the seat and starts
+    the user unit <b>carbonian-deck.service</b> when a deck is plugged in; the
+    program exits when the deck is unplugged. Models: the Stream Deck XL
+    (tried), the Original v2 and the MK.2.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>--list</b></a></dt>
+  <dd>The Stream Decks this machine has, and their /dev/hidraw node.</dd>
+  <dt id="preview"><a class="permalink" href="#preview"><b>--preview</b><i>
+    DIR</i></a></dt>
+  <dd>Every key of an XL as <i>DIR</i>/key-NN.jpg, upright, with the present
+      deck.conf and palette: a layout seen without the device.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/deck.conf</i>
+  <br/>
+  <i>~/.config/carbonian/deck.conf</i>
+  <br/>
+  <i>/usr/lib/systemd/user/carbonian-deck.service</i>
+  <br/>
+  <i>/usr/lib/udev/rules.d/70-carbonian-deck.rules</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>deck.conf</b>(5), <b>carbonian-palette</b>(1),
+    <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

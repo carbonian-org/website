@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-LAUNCH(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-LAUNCH(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-LAUNCH(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-launch - the Carbonian launcher</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-launch</b>
+    [<b>toggle</b>|<b>overview</b>|<b>terminal</b>|<b>pick</b>|<b>answer</b>
+    <i>SUM</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-launch</b> manages the tmux session <b>launcher</b>:
+    <b>carbonian-launcher</b>(1), a picker in Rust on nucleo (the Helix editor's
+    fuzzy matcher), over the applications (from the .desktop files, each with a
+    Nerd Font glyph) and over the commands on the PATH, in a card in the middle
+    of the screen. The commands are the executable files of the PATH's
+    directories, except those of an sbin directory (daemons such as
+    NetworkManager) and the names that <b>launcher.conf</b>(5) hides. Open it
+    with Super+Space or Ctrl+Alt+Space. Type, then press Enter:</p>
+<dl class="Bl-tag">
+  <dt id="an"><a class="permalink" href="#an">an application or a
+    command</a></dt>
+  <dd>It gets a pane of its own in the current space (a graphical application
+      docks into it). Tab takes the query as typed instead: its answer when it
+      is a sum, a web search otherwise. Applications are started through
+      <b>carbonian-dgpu auto</b>, so the GPU tile of the quick settings decides
+      whether they use the dedicated GPU.</dd>
+  <dt id="a"><a class="permalink" href="#a">a sum, such as <b>2+2</b> or <b>20%
+    of 80</b></a></dt>
+  <dd><b>qalc</b>(1) answers as you type; Enter copies the answer to the
+      clipboard when nothing in the list matches, and <b>=</b><i>sum</i> always
+      does.</dd>
+  <dt><b>?</b><i>words</i></dt>
+  <dd>Searches the web for them in the browser.</dd>
+  <dt><b>&gt;</b><i>command</i></dt>
+  <dd>Runs the command as typed, in a new pane.</dd>
+  <dt><b>/</b><i>path</i>, <b>~/</b><i>path</i></dt>
+  <dd>Runs an executable file, opens any other file or directory.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="toggle"><a class="permalink" href="#toggle"><b>toggle</b></a></dt>
+  <dd>Open or close the launcher (the default), through <b>carbonian-ctl
+      launcher</b>.</dd>
+  <dt id="overview"><a class="permalink" href="#overview"><b>overview</b></a></dt>
+  <dd>Open or close the overview of all spaces, through <b>carbonian-ctl
+      overview</b>.</dd>
+  <dt id="terminal"><a class="permalink" href="#terminal"><b>terminal</b></a></dt>
+  <dd>Create the session if needed and run a foot window attached to it (what
+      the compositor starts).</dd>
+  <dt id="pick"><a class="permalink" href="#pick"><b>pick</b></a></dt>
+  <dd>The launcher itself, the program that runs inside the session: it runs
+      <b>carbonian-launcher</b>(1), which stays for the whole session and sleeps
+      while the panel is hidden.</dd>
+  <dt id="answer"><a class="permalink" href="#answer"><b>answer</b><i>
+    SUM</i></a></dt>
+  <dd>Print the answer to a sum.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SEARCH"><a class="permalink" href="#CARBONIAN_SEARCH"><b>CARBONIAN_SEARCH</b></a></dt>
+  <dd>The search URL that the query is appended to. Default
+      <i>https://duckduckgo.com/?q=</i>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/launcher.conf</i>
+  <br/>
+  <i>~/.config/carbonian/launcher.conf</i></p>
+<p class="Pp">Read each time the launcher opens; without them no command is
+    hidden.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-launcher</b>(1), <b>launcher.conf</b>(5),
+    <b>carbonian-dgpu</b>(1), <b>carbonian-ctl</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

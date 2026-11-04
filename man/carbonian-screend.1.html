@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SCREEND(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SCREEND(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SCREEND(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-screend - phones and tablets on a USB cable as more
+    screens</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-screend</b> [<b>--fps</b> <i>N</i>] [<b>--bitrate</b>
+    <i>RATE</i>] [<b>--debug</b>]
+  <br/>
+  <b>carbonian-screend --list</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Watches the USB tethering interfaces. A device on a cable that
+    runs the Carbonian Screen app is made a virtual screen of the desktop
+    (<b>carbonian-ctl screen add</b>, placed by <b>screens.conf</b>(5)); its
+    picture is captured (ext-image-copy-capture), encoded with NVENC and sent to
+    the app, and its touches come back as a pointer on that screen. Several
+    devices work at once, one worker each. When the cable goes, the screen is
+    removed. Needs an NVIDIA GPU with NVENC.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="fps"><a class="permalink" href="#fps"><b>--fps</b><i> N</i></a></dt>
+  <dd>Frames per second asked of the encoder (60).</dd>
+  <dt id="bitrate"><a class="permalink" href="#bitrate"><b>--bitrate</b><i>
+    RATE</i></a></dt>
+  <dd>The video bitrate, such as 25M (the default).</dd>
+  <dt id="debug"><a class="permalink" href="#debug"><b>--debug</b></a></dt>
+  <dd>Say what each worker does, and its rates every 5 seconds.</dd>
+  <dt id="list"><a class="permalink" href="#list"><b>--list</b></a></dt>
+  <dd>Print the addresses of the devices found and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>screens.conf</b>(5), <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

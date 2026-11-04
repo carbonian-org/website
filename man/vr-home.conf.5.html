@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>VR-HOME.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">VR-HOME.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">VR-HOME.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">vr-home.conf - Carbonian's VR home</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/vr-home.conf is read first, then
+    ~/.config/carbonian/vr-home.conf, whose lines win.
+    <b>carbonian-vr-home</b>(1) reads them when it starts, again within a second
+    of a change to either file, and on <b>carbonian-ctl vr home reload</b>: no
+    restart. A key it does not know, or a value that does not read, is said in
+    its log (the session journal) with the file and the line, and the default is
+    kept. Values carry their unit: <b>m</b>, <b>cm</b>, <b>mm</b>; <b>deg</b>;
+    <b>%</b>; <b>s</b>, <b>ms</b>. The head's height over the floor, seated, is
+    <b>vr.conf</b>(5)'s <b>eye_height</b> (the VR lab reads it too).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="panel_distance"><a class="permalink" href="#panel_distance"><b>panel_distance
+    1.3m</b></a></dt>
+  <dd>The main panel's distance (and its curve's radius).</dd>
+  <dt id="panel_width"><a class="permalink" href="#panel_width"><b>panel_width
+    1.5m</b></a></dt>
+  <dd>The main panel's width at the start.</dd>
+  <dt id="panel_drop"><a class="permalink" href="#panel_drop"><b>panel_drop
+    12cm</b></a></dt>
+  <dd>How far under the eyes the main panel's middle is.</dd>
+  <dt id="terminal_distance"><a class="permalink" href="#terminal_distance"><b>terminal_distance
+    1.5m</b></a></dt>
+  <dd>A new VR terminal (B, the mouse's middle button): this far along the
+    ray.</dd>
+  <dt id="keyboard_distance"><a class="permalink" href="#keyboard_distance"><b>keyboard_distance
+    45cm</b></a></dt>
+  <dd>The keyboard (Y): this far ahead.</dd>
+  <dt id="keyboard_drop"><a class="permalink" href="#keyboard_drop"><b>keyboard_drop
+    35cm</b></a></dt>
+  <dd></dd>
+  <dt id="keyboard_tilt"><a class="permalink" href="#keyboard_tilt"><b>keyboard_tilt
+    45deg</b></a></dt>
+  <dd></dd>
+  <dt id="figure_distance"><a class="permalink" href="#figure_distance"><b>figure_distance
+    1.1m</b></a></dt>
+  <dd>A first figure: this far.</dd>
+  <dt id="figure_turn"><a class="permalink" href="#figure_turn"><b>figure_turn
+    25.8deg</b></a></dt>
+  <dd></dd>
+  <dt id="model_distance"><a class="permalink" href="#model_distance"><b>model_distance
+    90cm</b></a></dt>
+  <dd>A new 3D model: this far ahead.</dd>
+  <dt id="model_drop"><a class="permalink" href="#model_drop"><b>model_drop
+    25cm</b></a></dt>
+  <dd></dd>
+  <dt id="model_fit"><a class="permalink" href="#model_fit"><b>model_fit
+    50cm</b></a></dt>
+  <dd></dd>
+  <dt id="model_gap"><a class="permalink" href="#model_gap"><b>model_gap
+    60cm</b></a></dt>
+  <dd></dd>
+  <dt id="controllers"><a class="permalink" href="#controllers"><b>controllers
+    on</b></a></dt>
+  <dd>The controllers: off, not drawn and not read (the mouse and the keyboard
+      only); the quick settings' VR controllers tile.</dd>
+  <dt id="animation_speed"><a class="permalink" href="#animation_speed"><b>animation_speed
+    100%</b></a></dt>
+  <dd>The 3D models' animations (spin, orbit, path...) at this speed: 100% as
+      written (an orbit given in real time: real time), 0% stopped, 8640000% a
+      day a hundredth of a second.</dd>
+  <dt id="model_turn_speed"><a class="permalink" href="#model_turn_speed"><b>model_turn_speed
+    0.344deg</b></a></dt>
+  <dd>The mouse's drag turns a model this much a pixel.</dd>
+  <dt id="zoom_distance"><a class="permalink" href="#zoom_distance"><b>zoom_distance
+    70cm</b></a></dt>
+  <dd>The zoom: the panel this far ahead.</dd>
+  <dt id="zoom_width"><a class="permalink" href="#zoom_width"><b>zoom_width
+    1.35m</b></a></dt>
+  <dd></dd>
+  <dt id="zoom_height"><a class="permalink" href="#zoom_height"><b>zoom_height
+    85cm</b></a></dt>
+  <dd></dd>
+  <dt id="zoom_grow"><a class="permalink" href="#zoom_grow"><b>zoom_grow
+    2.5</b></a></dt>
+  <dd></dd>
+  <dt id="focus_dim"><a class="permalink" href="#focus_dim"><b>focus_dim
+    88%</b></a></dt>
+  <dd>The focus: how dark the other panels go.</dd>
+  <dt id="focus_speed"><a class="permalink" href="#focus_speed"><b>focus_speed
+    8</b></a></dt>
+  <dd></dd>
+  <dt id="mouse_speed"><a class="permalink" href="#mouse_speed"><b>mouse_speed
+    0.0859deg</b></a></dt>
+  <dd>The mouse in the space: how much a pixel of its motion turns the
+    pointer.</dd>
+  <dt id="mouse_pitch"><a class="permalink" href="#mouse_pitch"><b>mouse_pitch
+    68.8deg</b></a></dt>
+  <dd></dd>
+  <dt id="mouse_hide"><a class="permalink" href="#mouse_hide"><b>mouse_hide
+    5s</b></a></dt>
+  <dd></dd>
+  <dt id="dot_size"><a class="permalink" href="#dot_size"><b>dot_size
+    0.69deg</b></a></dt>
+  <dd>The dot where the pointer (the mouse's, a controller's) meets a panel: its
+      size as seen from the eyes, so it looks the same size near or far. A
+      headset's sharp screen needs little; a phone in a holder, a few hundred
+      pixels an eye, wants 1.5 degrees or more. Between 0.11 and 11.5
+    degrees.</dd>
+  <dt id="controllers_hide"><a class="permalink" href="#controllers_hide"><b>controllers_hide
+    5s</b></a></dt>
+  <dd>A controller still this long is not drawn.</dd>
+  <dt id="fade_start_hold"><a class="permalink" href="#fade_start_hold"><b>fade_start_hold
+    0.3s</b></a></dt>
+  <dd>The start: black this long.</dd>
+  <dt id="fade_start"><a class="permalink" href="#fade_start"><b>fade_start
+    1.5s</b></a></dt>
+  <dd></dd>
+  <dt id="fade_in"><a class="permalink" href="#fade_in"><b>fade_in
+    0.4s</b></a></dt>
+  <dd>Back from another VR app: the fade in.</dd>
+  <dt id="video_dip"><a class="permalink" href="#video_dip"><b>video_dip
+    0.35s</b></a></dt>
+  <dd>A video around the head: the dip to black into it and out.</dd>
+  <dt id="video_in"><a class="permalink" href="#video_in"><b>video_in
+    0.6s</b></a></dt>
+  <dd></dd>
+  <dt id="cinema_radius"><a class="permalink" href="#cinema_radius"><b>cinema_radius
+    4m</b></a></dt>
+  <dd>A flat video's cinema screen: its curve's radius.</dd>
+  <dt id="cinema_angle"><a class="permalink" href="#cinema_angle"><b>cinema_angle
+    74.5deg</b></a></dt>
+  <dd></dd>
+  <dt id="video_panel_distance"><a class="permalink" href="#video_panel_distance"><b>video_panel_distance
+    1.4m</b></a></dt>
+  <dd>A video as a panel: this far.</dd>
+  <dt id="video_panel_width"><a class="permalink" href="#video_panel_width"><b>video_panel_width
+    1.2m</b></a></dt>
+  <dd></dd>
+  <dt id="video_bar_hide"><a class="permalink" href="#video_bar_hide"><b>video_bar_hide
+    3s</b></a></dt>
+  <dd>A video's progress bar shows this long after a control.</dd>
+  <dt id="panel_size_step"><a class="permalink" href="#panel_size_step"><b>panel_size_step
+    1.1</b></a></dt>
+  <dd>Super + the wheel: a panel's size changes by this factor a step.</dd>
+  <dt id="panel_push_step"><a class="permalink" href="#panel_push_step"><b>panel_push_step
+    10cm</b></a></dt>
+  <dd>Super + Shift + the wheel: its distance by this much a step.</dd>
+  <dt id="measure_surface"><a class="permalink" href="#measure_surface"><b>measure_surface
+    0cm</b></a></dt>
+  <dd>Measuring the floor (left menu held, carbonian-ctl vr home floor): the
+      height of what the controller lies on (0: the floor; a desk the cameras
+      see: its height).</dd>
+  <dt id="floor_darken"><a class="permalink" href="#floor_darken"><b>floor_darken
+    55%</b></a></dt>
+  <dd>The floor: the palette's background darkened by this much.</dd>
+  <dt id="floor_grid"><a class="permalink" href="#floor_grid"><b>floor_grid
+    20%</b></a></dt>
+  <dd></dd>
+  <dt id="floor_grid_major"><a class="permalink" href="#floor_grid_major"><b>floor_grid_major
+    28%</b></a></dt>
+  <dd></dd>
+  <dt id="floor_ruler"><a class="permalink" href="#floor_ruler"><b>floor_ruler
+    40%</b></a></dt>
+  <dd></dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/vr-home.conf</i>
+  <br/>
+  <i>~/.config/carbonian/vr-home.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>vr.conf</b>(5), <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

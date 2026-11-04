@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DBEAVER(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DBEAVER(1)</td>
+    <td class="head-vol">User Commands</td>
+    <td class="head-rtitle">CARBONIAN-DBEAVER(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-dbeaver - DBeaver in the palette's colours</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-dbeaver</b> [<i>DBEAVER OPTIONS</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Starts DBeaver (<b>/usr/bin/dbeaver</b>, the package dbeaver-ce)
+    with a theme made from the palette (see <b>carbonian-palette</b>(1)).
+    DBeaver's dark look is Eclipse's dark theme, with fixed greys and blues, and
+    no place for a stylesheet of one's own. A theme is an extension of a bundle,
+    so the launcher makes a small bundle
+    (<i>~/.local/share/carbonian/dbeaver-theme</i>, by
+    <i>/usr/lib/carbonian/dbeaver/gen-dbeaver-theme.py</i>: the dark stylesheets
+    of DBeaver and Eclipse, with every colour mapped to the palette), adds it to
+    a private copy of DBeaver's bundle list and chooses it as the theme. The
+    bundle is made again when the palette changed, and the list at each start,
+    so that an update of DBeaver is followed.</p>
+<p class="Pp">The palette hook <i>/etc/carbonian/palette.d/70-dbeaver</i> makes
+    the bundle again at each <b>carbonian-palette set</b>, and notifies when
+    DBeaver is open: an open DBeaver keeps the colours it started with. The hook
+    does nothing for a user who never ran the launcher.</p>
+<p class="Pp">To start DBeaver this way from its menu entry or as
+    <b>dbeaver</b>, put a link first in the PATH: <b>ln -s
+    /usr/bin/carbonian-dbeaver ~/.local/bin/dbeaver</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_DBEAVER=off"><a class="permalink" href="#CARBONIAN_DBEAVER=off"><b>CARBONIAN_DBEAVER=off</b></a></dt>
+  <dd>Starts the stock DBeaver, with its own dark theme.</dd>
+  <dt id="CARBONIAN_DBEAVER_DRY=1"><a class="permalink" href="#CARBONIAN_DBEAVER_DRY=1"><b>CARBONIAN_DBEAVER_DRY=1</b></a></dt>
+  <dd>Prints what would be done and starts nothing.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.local/share/carbonian/dbeaver-theme</i> the bundle;
+    <i>~/.local/share/carbonian/dbeaver/bundles.info</i> the private bundle
+    list.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-palette</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

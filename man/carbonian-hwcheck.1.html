@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-HWCHECK(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-HWCHECK(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-HWCHECK(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-hwcheck - test what this machine does under
+    carbonian-shell, and write a report</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-hwcheck</b> [<b>--quick</b>] [<b>--no-lock</b>]
+    [<b>--out</b> <i>DIR</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The test battery run on the development machines, as a script. Run
+    it inside a Carbonian session: it drives the shell through
+    <b>carbonian-ctl</b>(1), looks at the screens with <b>grim</b>(1), and puts
+    back every setting it touches. The full run takes about a minute and the
+    screens blink.</p>
+<p class="Pp">Nothing leaves the machine: sending a report is
+    <b>carbonian-survey</b>(1)'s job, and only on a yes.</p>
+<dl class="Bl-tag">
+  <dt id="quick"><a class="permalink" href="#quick"><b>--quick</b></a></dt>
+  <dd>Only what changes nothing on screen (the machine, the shell's
+      capabilities, a capture).</dd>
+  <dt id="no"><a class="permalink" href="#no"><b>--no-lock</b></a></dt>
+  <dd>Everything but the lock. It never unlocks a lock it did not make.</dd>
+  <dt id="out"><a class="permalink" href="#out"><b>--out</b><i> DIR</i></a></dt>
+  <dd>Where the report goes.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.cache/carbonian/hwcheck/DATE/</i></dt>
+  <dd>The default report directory. <b>report.txt</b> is to read,
+      <b>report.json</b> is for the test drive and <b>carbonian-survey</b>, and
+      the screenshots taken sit beside them. Each check is <b>pass</b>,
+      <b>fail</b>, <b>skip</b> or <b>info</b>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">The number of checks that failed (at most 125); 0 when all passed
+    or were skipped.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-survey</b>(1), <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

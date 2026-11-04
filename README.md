@@ -30,6 +30,19 @@ After a palette changes, run it again and commit the two files:
 
 It prints the WCAG contrast of the text roles (body text 11.8:1, muted text 6.0:1 on the background).
 
+## Manual pages
+
+`man/` is every manual page the system installs, as pages of the site: `tools/man-pages.py` reads them from the
+carbonian and shell repositories (branding packages' `usr/share/man`, `devtools/**/man`, `map/man`, the shell's
+`*/man`), renders each with mandoc (references between pages become links) and writes `man/index.html`, the
+list by section with each page's description and package, searchable as you type (`#q=WORDS` in the address keeps
+a search). Every page can be read in any of the system's palettes: the picker at the top (kept in the browser),
+or `?palette=NAME` in the address, so the system can open the manual in the palette it is using; `palette.css`
+carries every palette's roles for this (`:root[data-palette=NAME]`, from `tools/site-palette.py`). Run it again
+after a manual page changes and commit `man/`:
+
+    python3 tools/man-pages.py --carbonian ~/src/carbonian --shell ~/src/shell    # needs mandoc
+
 ## Screenshots
 
 Each picture has a slot with a stable file name (`shot-desktop.webp`, ...). A slot whose file is missing shows a

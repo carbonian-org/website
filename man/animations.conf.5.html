@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>ANIMATIONS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">ANIMATIONS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">ANIMATIONS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">animations.conf - the curve every animation follows</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Settings are one <b>key value</b> per line.
+    /etc/carbonian/animations.conf is read first and
+    ~/.config/carbonian/animations.conf after it, so the user's wins. The shell
+    reads them when it starts; a change applies at the next login. How much
+    animation there is (normal, fast, reduced, off) is not set here but by the
+    Animations tile of the quick settings or <b>carbonian-ctl
+  animations</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="curve"><a class="permalink" href="#curve"><b>curve
+    ease-out</b></a></dt>
+  <dd>The curve of the sheets, the spaces sliding and the notifications. One of
+      <b>ease-out</b> (the default),<b>ease-in-out</b>, <b>snappy</b>,
+      <b>soft</b>, <b>linear</b>, or <b>bezier </b><i>X1 Y1 X2 Y2</i><b>,</b> a
+      CSS cubic-bezier whose four numbers are clamped between 0 and 1 (no
+      overshoot).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/animations.conf</i>
+  <br/>
+  <i>~/.config/carbonian/animations.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>curve bezier 0.2 0.9 0.1 1</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>carbonian-state</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

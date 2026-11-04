@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>IDLE.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">IDLE.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">IDLE.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">idle.conf - what happens when nobody touches the machine</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><i>~/.config/carbonian/idle.conf</i> is read by
+    <b>carbonian-idle</b>(1) when the session starts. It is older than the
+    convention of <b>carbonian</b>(7) and keeps its own form: <b>key=value</b>,
+    one per line, lines starting with <b>#</b> are comments, the times are
+    minutes and 0 means never. Only the user's file is read; there is no
+    /etc/carbonian/idle.conf. A change takes effect at the next login.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="lock=10"><a class="permalink" href="#lock=10"><b>lock=10</b></a></dt>
+  <dd>Lock the session after this many minutes.</dd>
+  <dt id="screens=15"><a class="permalink" href="#screens=15"><b>screens=15</b></a></dt>
+  <dd>Turn the screens off after this many minutes. Any key or move turns them
+      on.</dd>
+  <dt id="screensaver=0"><a class="permalink" href="#screensaver=0"><b>screensaver=0</b></a></dt>
+  <dd>Run a screensaver full screen after this many minutes, until a key or a
+      move. 0: never. It is ignored when it is not less than <b>lock</b> or
+      <b>screens</b> (when those are not 0), since the lock or the screens would
+      come first.</dd>
+  <dt id="screensaver"><a class="permalink" href="#screensaver"><b>screensaver-program=cmatrix
+    -s</b></a></dt>
+  <dd>The command the screensaver runs, taken to the end of the line.
+      Carbonian's cmatrix reads <b>cmatrix.conf</b>(5). It is not started if the
+      program is not installed.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/idle.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>lock=5
+screens=10
+screensaver=2
+screensaver-program=cmatrix -s</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-idle</b>(1), <b>cmatrix.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

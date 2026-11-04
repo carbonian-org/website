@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>INPUT.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">INPUT.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">INPUT.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">input.conf - touchpad and keyboard behaviour of
+  carbonian-shell</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The compositor sets touchpads up as people expect them.
+    <i>/etc/carbonian/input.conf</i> and then
+    <i>~/.config/carbonian/input.conf</i> (which wins) can say otherwise. There
+    is no file by default. The format is the one of <b>carbonian</b>(7): <b>key
+    value</b>, one per line, <b>#</b> starts a comment. A value of <b>off</b> or
+    <b>no</b> turns the setting off; any other value, and a missing line, leave
+    it on. The files are read when a device appears.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="tap"><a class="permalink" href="#tap"><b>tap</b></a></dt>
+  <dd>A tap clicks (two fingers: the right button). Turning it off also turns
+      off tap and drag.</dd>
+  <dt id="natural"><a class="permalink" href="#natural"><b>natural-scroll</b></a></dt>
+  <dd>Content follows the fingers.</dd>
+  <dt id="disable"><a class="permalink" href="#disable"><b>disable-while-typing</b></a></dt>
+  <dd>The touchpad rests while you type (where the hardware supports it).</dd>
+  <dt id="drag"><a class="permalink" href="#drag"><b>drag-lock</b></a></dt>
+  <dd>A drag, for selecting text, goes on when the finger lifts for a moment to
+      reach further; it ends a little after the finger stays off.</dd>
+  <dt id="numlock"><a class="permalink" href="#numlock"><b>numlock</b></a></dt>
+  <dd>Num Lock is on when the session starts.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/input.conf</i>
+  <br/>
+  <i>~/.config/carbonian/input.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>natural-scroll off
+tap off</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-shell</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

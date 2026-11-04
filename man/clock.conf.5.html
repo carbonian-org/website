@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CLOCK.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CLOCK.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CLOCK.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">clock.conf - the widgets' big clock</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/clock.conf is read first, then
+    ~/.config/carbonian/clock.conf, which wins, then the <b>--key value</b>
+    options on the command line of <b>carbonian-clock</b>(1), which win over
+    both (the &quot;time&quot; slot of <b>widgets.conf</b>(5) can set them
+    there). The clock reads the files when it starts and again each time the
+    widgets panel opens, so a change shows the next time the widgets are opened.
+    The shipped file lists every key with its default, commented. A bad value is
+    ignored, never fatal.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">What it shows:</p>
+<dl class="Bl-tag">
+  <dt id="format"><a class="permalink" href="#format"><b>format 24h</b></a></dt>
+  <dd><b>24h</b> (21:07) or <b>12h</b> (9:07, with the locale's am or pm beside
+      the digits).</dd>
+  <dt id="seconds"><a class="permalink" href="#seconds"><b>seconds
+    no</b></a></dt>
+  <dd><b>yes</b> shows the seconds too; the clock then wakes once a second while
+      its panel is on screen (once a minute otherwise, and never while the panel
+      is hidden).</dd>
+  <dt id="date"><a class="permalink" href="#date"><b>date yes</b></a></dt>
+  <dd>The date under the digits, when the pane has room for it.</dd>
+  <dt id="date~2"><a class="permalink" href="#date~2"><b>date-format %a %-d
+    %b</b></a></dt>
+  <dd>The date's <b>strftime</b>(3) format, in the language of LC_TIME
+      (&quot;s&#x00E1;b 31 out&quot; in pt_BR, &quot;Sat 31 Oct&quot; in
+      English). The rest of the line is the format: <b>date-format %A, %-d de
+      %B</b>.</dd>
+</dl>
+<p class="Pp">How it looks:</p>
+<dl class="Bl-tag">
+  <dt id="size"><a class="permalink" href="#size"><b>size auto</b></a></dt>
+  <dd><b>auto</b> is the largest that fits the pane: the digits twice their size
+      (10 rows), the large digits (5 rows), the small ones (3 rows), or the
+      plain time. <b>large</b>, <b>small</b> and <b>text</b> choose one, and
+      fall back to a smaller one when it does not fit.</dd>
+  <dt id="color"><a class="permalink" href="#color"><b>color accent</b></a></dt>
+  <dd>The digits' colour, one of the terminal's 16, so that the palette decides
+      it and <b>carbonian-palette set</b> recolours the clock at once:
+      <b>accent</b> (ANSI magenta, the accent of every Carbonian palette),
+      <b>default</b> (the foreground), <b>black</b>, <b>red</b>, <b>green</b>,
+      <b>yellow</b>, <b>blue</b>, <b>magenta</b>, <b>cyan</b>, <b>white</b>, or
+      <b>ansi N</b> (0 to 15).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/clock.conf</i>
+  <br/>
+  <i>~/.config/carbonian/clock.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">A 12-hour clock with seconds and the weekday in full:</p>
+<p class="Pp"></p>
+<div class="Bd-indent">
+<pre>format 12h
+seconds yes
+date-format %A %-d</pre>
+</div>
+<pre></pre>
+<p class="Pp">The same for one clock only, in widgets.conf:</p>
+<p class="Pp"></p>
+<div class="Bd-indent">
+<pre>time 20% /usr/bin/carbonian-clock --panel widgets --format 12h --seconds yes</pre>
+</div>
+<pre></pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-clock</b>(1), <b>widgets.conf</b>(5),
+    <b>strftime</b>(3), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

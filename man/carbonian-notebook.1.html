@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NOTEBOOK(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NOTEBOOK(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NOTEBOOK(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-notebook - IPython with plots drawn in the terminal, in
+    the palette's colours</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-notebook</b> [<b>demo</b> | <b>console</b> |
+    <i>FILE.py</i> | <i>IPYTHON-ARGS</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Starts IPython with a matplotlib backend that sends each figure to
+    the terminal as a sixel picture (foot, and tmux 3.8) sized to the pane, in
+    the colours of the current palette. With no argument it opens an IPython
+    session; <b>plt.show()</b> draws the figures in the pane.</p>
+<p class="Pp">tmux keeps sixel pictures only on the visible screen: after a
+    resize they are dropped, and they are not in the scrollback. In IPython,
+    <b>%figs</b> shows the last 20 figures one at a time on a screen of their
+    own (Right, n, j or space: next; Left, p or k: previous; g, G: first, last;
+    q or Esc: leave), drawn again at every resize, and <b>%replot</b> (also
+    <b>%redraw</b>) clears the screen and draws them again once. In the viewer,
+    <b>s</b> saves the figure on show as a PNG file and <b>S</b> saves them all,
+    in <i>~/Pictures/figures</i> (or <b>CARBONIAN_MPLSIXEL_SAVEDIR</b>); the
+    viewer fits the figure to the window keeping its proportion and shows a line
+    about it. <b>%savefigs</b> [<i>DIR</i>] saves them without the viewer.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ARGUMENTS"><a class="permalink" href="#ARGUMENTS">ARGUMENTS</a></h1>
+<dl class="Bl-tag">
+  <dt id="demo"><a class="permalink" href="#demo"><b>demo</b></a></dt>
+  <dd>The same session, with five demo plots already drawn (lines, scatter,
+      histogram, heatmap, a dark figure).</dd>
+  <dt id="console"><a class="permalink" href="#console"><b>console</b></a></dt>
+  <dd>A Jupyter console instead of IPython (needs jupyter-console).</dd>
+  <dt id="FILE.py"><a class="permalink" href="#FILE.py"><i>FILE.py</i></a></dt>
+  <dd>Run the file, then stay in IPython.</dd>
+  <dt id="FILE.ipynb"><a class="permalink" href="#FILE.ipynb"><i>FILE.ipynb</i></a></dt>
+  <dd>Run the notebook's code cells in order, cell by cell, by the kernel the
+      notebook names (R: Rscript; Julia: julia with CairoMakie; anything else:
+      IPython with the palette's matplotlib style), and show what each cell
+      printed and drew: the notebook's Markdown cells, a line <b>In [n]</b> with
+      the first line of the cell, its text output and its figures (as sixel,
+      fitted to the pane). HTML tables are shown as text. An error in a cell is
+      shown and the run goes on, as in Jupyter. A line on the terminal tells
+      which cell is running. The run happens in a temporary tree that links the
+      project's folders but has an empty docs/, so what a notebook exports there
+      is thrown away. Also available as <b>carbonian-nb</b>. Options before the
+      file:</dd>
+</dl>
+<div class="Bd-indent">
+<dl class="Bl-tag">
+  <dt id="last,"><a class="permalink" href="#last,"><b>--last,
+    --preview</b></a></dt>
+  <dd>Run nothing: show the output saved in the notebook file, its last
+    run.</dd>
+  <dt id="nav"><a class="permalink" href="#nav"><b>--nav</b></a></dt>
+  <dd>Open the result in carbonian-view, a page at a time with the arrows (text
+      pages and one page per figure), instead of printing it.</dd>
+  <dt id="code"><a class="permalink" href="#code"><b>--code</b></a></dt>
+  <dd>Also show the code of each cell.</dd>
+  <dt id="figs"><a class="permalink" href="#figs"><b>--figs</b></a></dt>
+  <dd>Only the figures: no text output, no cell titles, no Markdown cells. With
+      <b>--nav</b> the viewer gets just the pictures, a page each.</dd>
+  <dt id="save"><a class="permalink" href="#save"><b>--save</b></a></dt>
+  <dd>Run the notebook as without <b>--last</b> and write the outputs back into
+      the .ipynb file, as Jupyter's save does: the text of each cell, an error
+      as an error output, the figures as image/png and the execution counts;
+      everything else in the file is kept. After it, <b>--last</b> shows that
+      run. It works for Python, R and Julia notebooks and goes with
+      <b>--nav</b>, <b>--figs</b> and <b>--code</b> (they only change what is
+      shown; the whole run is saved). The file is written atomically (a
+      temporary file in the same folder, then a rename), so a failed run leaves
+      the notebook as it was; a notebook that cannot be written (the packaged
+      galleries in /usr/share are read-only) is refused before the run, and
+      <b>carbonian-gallery --copy DIR</b> gives a copy to save into.
+      <b>--save</b> with <b>--last</b> is refused (exit 2): that run executes
+      nothing.</dd>
+</dl>
+</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="MPLBACKEND"><a class="permalink" href="#MPLBACKEND"><b>MPLBACKEND</b></a></dt>
+  <dd>The backend; set it to use another one (default:
+      module://carbonian_mplsixel).</dd>
+  <dt id="CARBONIAN_MPLSIXEL_STYLE"><a class="permalink" href="#CARBONIAN_MPLSIXEL_STYLE"><b>CARBONIAN_MPLSIXEL_STYLE</b></a></dt>
+  <dd>A palette name, a file, or auto (the system's palette); applied when the
+      backend loads.</dd>
+  <dt id="CARBONIAN_MPLSIXEL_COLORS"><a class="permalink" href="#CARBONIAN_MPLSIXEL_COLORS"><b>CARBONIAN_MPLSIXEL_COLORS</b></a></dt>
+  <dd>Colours of the sixel picture (256).</dd>
+  <dt id="CARBONIAN_MPLSIXEL_FIT"><a class="permalink" href="#CARBONIAN_MPLSIXEL_FIT"><b>CARBONIAN_MPLSIXEL_FIT</b></a></dt>
+  <dd>yes (default): the figure is drawn at a dpi that fits the pane; no keeps
+      its size.</dd>
+  <dt id="CARBONIAN_MPLSIXEL_PANE"><a class="permalink" href="#CARBONIAN_MPLSIXEL_PANE"><b>CARBONIAN_MPLSIXEL_PANE</b></a></dt>
+  <dd>WxH pixels, when the terminal does not say.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="R"><a class="permalink" href="#R">R</a></h1>
+<p class="Pp">The package also ships a ggplot2 theme for R in the palette's
+    colours and a way to print ggplot figures in the terminal as sixel pictures.
+    Install the R packages first (they are only suggested, R is large): <b>sudo
+    apt install r-cran-ggplot2 r-cran-ragg</b> Then
+    <b>/usr/lib/carbonian/notebook/carbonian_ggplot.py --install</b> writes
+    <i>~/.config/carbonian/ggplot.R</i> and
+    <b>source(&quot;~/.config/carbonian/ggplot.R&quot;);
+    carbonian_sixel(TRUE)</b> (in <i>~/.Rprofile</i> to make it permanent) makes
+    each plot print in the pane. R figures do not go through <b>%figs</b>; a PNG
+    made with <b>png()</b> can be opened with <b>carbonian-view</b>(1).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="JULIA"><a class="permalink" href="#JULIA">JULIA</a></h1>
+<p class="Pp">A Julia notebook (a kernel named julia) is run cell by cell by
+    <b>jnb</b>, which loads CairoMakie when a cell mentions Makie, saves each
+    displayed Makie figure as a picture, and takes the palette from
+    <i>~/.config/carbonian/makie.jl</i> (theme_carbonian(); the palette hook
+    60-makie keeps it up to date). Julia is only suggested (it is large and not
+    in Debian): install it from julialang.org or with juliaup, then
+    <b>carbonian-jnb --setup</b> adds CairoMakie to the shared environment
+    @carbonian. The notebook's own Project.toml wins when there is one. Make the
+    theme file once with <b>/usr/lib/carbonian/notebook/carbonian_makie.py
+    --install</b>. The 3D plots of Makie are pictures (no live turning).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="R_WITHOUT_A_HAND_STEP"><a class="permalink" href="#R_WITHOUT_A_HAND_STEP">R
+  WITHOUT A HAND STEP</a></h1>
+<p class="Pp">The package sets <b>R_PROFILE</b>
+    (<i>/etc/environment.d/60-carbonian-r.conf</i>, read at the next login) to
+    <i>/usr/lib/carbonian/R/Rprofile.site</i>, which runs Debian's own
+    Rprofile.site and then loads the palette for an interactive R (or when
+    <b>CARBONIAN_R_PALETTE</b> is set: an Rscript that writes a PDF keeps its
+    white page by default): base graphics and lattice at once, ggplot2's theme
+    and scales when ggplot2 is attached. <i>~/.config/carbonian/ggplot.R</i>
+    wins when it exists. The generated files are kept in
+    <i>~/.cache/carbonian/R</i>, one pair per palette name, and made again when
+    a new palette name shows up. <b>CARBONIAN_PALETTE=off</b> turns it off.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/usr/lib/carbonian/notebook</i>
+  <br/>
+  the backend, the style (carbonian_mplstyle), the R and plotnine themes and the
+    demos.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-view</b>(1), <b>ipython3</b>(1),
+    <b>carbonian-palette</b>(1), <b>tmux</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date"></td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

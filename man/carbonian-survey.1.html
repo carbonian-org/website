@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SURVEY(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SURVEY(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SURVEY(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-survey - tell the Carbonian project what hardware it
+    runs on, if you want to</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-survey</b> [<b>--show</b>|<b>--yes</b>]
+  <br/>
+  <b>carbonian-survey --delete</b> <i>CODE</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Carbonian collects nothing on its own: no telemetry, no background
+    reports, no identifiers. This program does nothing until it is run, shows
+    every field it would send, and sends it only if the answer is yes.</p>
+<p class="Pp">What it sends is the hardware and what works on it: the Carbonian
+    version, the architecture, the kernel's major and minor, the kind and model
+    of the machine (as its maker names it), the CPU model and thread count, the
+    memory (rounded up to a size class), the GPUs and their drivers, the
+    screens, the renderer and the shell's capabilities (from <b>carbonian-ctl
+    caps</b>), and whether there is a touchpad, a touchscreen and a pen. Never
+    the user's name, host name, user name, addresses, serial numbers or files.
+    The server keeps no IP address and no exact time (only the month), and gives
+    a code to delete the report later.</p>
+<dl class="Bl-tag">
+  <dt>(no option)</dt>
+  <dd>Show the report and ask <b>Send it? [y/N]</b>.</dd>
+  <dt id="show"><a class="permalink" href="#show"><b>--show</b></a></dt>
+  <dd>Print the report as JSON and send nothing.</dd>
+  <dt id="yes"><a class="permalink" href="#yes"><b>--yes</b></a></dt>
+  <dd>Send without asking (after reading it once).</dd>
+  <dt id="delete"><a class="permalink" href="#delete"><b>--delete</b><i>
+    CODE</i></a></dt>
+  <dd>Delete a report that was sent.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SURVEY"><a class="permalink" href="#CARBONIAN_SURVEY"><b>CARBONIAN_SURVEY</b></a></dt>
+  <dd>Another server. Default <i>https://survey.carbonian.org</i>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">1 if the report could not be sent.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-hwcheck</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

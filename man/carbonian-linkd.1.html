@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-LINKD(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-LINKD(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-LINKD(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-linkd - the USB cable to Android devices</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-linkd</b> [<b>--socket</b> <i>PATH</i>]
+    [<b>--no-usb</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Owns the USB cable to the Android phones and tablets that run the
+    Carbonian app (Carbonian Link, package org.carbonian.screen). A device
+    plugged in is switched into accessory mode (the Android Open Accessory
+    protocol: no adb, no USB debugging, no tethering, no network); when the app
+    on it answers it is up, and clients talk to it on a Unix socket. The bus
+    tells when a device comes or goes (libusb hotplug): nothing is polled, and
+    at rest the daemon sleeps.</p>
+<p class="Pp">A device whose app does not answer is tried again after a wait
+    that grows. The user needs access to the USB device (the udev rule
+    70-carbonian-link.rules).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SOCKET"><a class="permalink" href="#SOCKET">SOCKET</a></h1>
+<p class="Pp"><i>$XDG_RUNTIME_DIR/carbonian/link.sock</i> (mode 600), one line
+    protocol; a connection is one thing:</p>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>list</b></a></dt>
+  <dd>The devices up: <b>device ID MODEL WxH caps=... codecs=... key=...</b>,
+      then <b>end</b>.</dd>
+  <dt id="watch"><a class="permalink" href="#watch"><b>watch</b></a></dt>
+  <dd>The devices now as <b>up ...</b>, then <b>up ...</b> and <b>down ID</b> as
+      they come and go.</dd>
+  <dt id="ctl"><a class="permalink" href="#ctl"><b>ctl </b><i>ID
+    LINE</i></a></dt>
+  <dd>Send LINE on the control channel and return the device's answer, to
+      <b>end</b> (hello, info, size, codec, touch, ...).</dd>
+  <dt id="video"><a class="permalink" href="#video"><b>video
+    </b><i>ID</i></a></dt>
+  <dd>Answers <b>ok</b>, then the picture messages the client writes go to the
+      device.</dd>
+  <dt id="events"><a class="permalink" href="#events"><b>events </b><i>ID
+    [FIRSTWORD ...]</i></a></dt>
+  <dd>The lines the device says on its own: <b>t</b> (touch), <b>k</b> (a
+      button), <b>s</b> (a sensor), <b>b</b> (battery).</dd>
+  <dt id="stream"><a class="permalink" href="#stream"><b>stream </b><i>ID sensor
+    NAME HZ</i><b>, stream </b><i>ID keys</i><b>, stream </b><i>ID
+    battery</i><b>, stream </b><i>ID torch CAMERA</i></a></dt>
+  <dd>Switches the thing on on the device for as long as the connection lives
+      and sends its lines. Reference counted: on for the first client, the rate
+      follows who is left, off when the last leaves.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-device</b>(1), <b>carbonian-screen</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

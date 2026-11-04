@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NETWATCH(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NETWATCH(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NETWATCH(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-netwatch - start, stop and read the network-egress
+    monitor</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-netwatch</b> <i>COMMAND</i> [<i>options</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The monitor (<b>carbonian-netwatchd</b>(8)) watches what this
+    machine sends to the network and writes it to a local log: every DNS name
+    asked, every new outgoing connection with the process that made it, the
+    server name of TLS and QUIC, and the request line and Host of plain HTTP. It
+    exists to answer one question with proof: what does the system try to reach
+    when no browser is running.</p>
+<p class="Pp">This command only starts and stops the service and reads local
+    files (the log, the control socket, systemctl). It makes no network request
+    and never sends anything anywhere.</p>
+<p class="Pp">Reading the log needs the group <b>adm</b> (the first user has
+    it). Start and stop use <b>sudo</b>(8).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="start"><a class="permalink" href="#start"><b>start</b></a></dt>
+  <dd>Start the service now. It does not enable it at boot (that is <b>systemctl
+      enable carbonian-netwatch</b>, the user's choice).</dd>
+  <dt id="stop"><a class="permalink" href="#stop"><b>stop</b></a></dt>
+  <dd>Stop it. Nothing is left behind: the monitor adds no firewall rule and no
+      interface.</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>Whether it is on, since when, whether it starts at boot, its counters
+      (packets, events, processes it could not name, packets the capture buffer
+      dropped) and the size of the log.</dd>
+  <dt id="tail"><a class="permalink" href="#tail"><b>tail</b> [<b>-n</b>
+    <i>N</i>] [<b>--all</b>] [<b>--local</b>] [<b>--raw</b>]</a></dt>
+  <dd>Show the last N events (15) and follow the log live, one line each: time,
+      process and pid, what. <b>DNS?</b> is a query, <b>DNS=</b> its answer,
+      <b>CONN</b> a new connection, <b>TLS</b> and <b>QUIC</b> the server name,
+      <b>HTTP</b> a request line. Names in the <b>quiet</b> list of
+      netwatch.conf and loopback traffic are hidden; <b>--all</b> shows
+      everything, <b>--local</b> adds loopback only, <b>--raw</b> prints the
+      JSON lines.</dd>
+  <dt id="report"><a class="permalink" href="#report"><b>report</b>
+    [<b>--since</b> <i>WHEN</i>] [<b>--until</b> <i>WHEN</i>] [<b>--by</b>
+    <b>process</b>|<b>domain</b>|<b>ip</b>] [<b>--local</b>]</a></dt>
+  <dd>A summary of the period (the last 24 hours by default): for each process
+      (or name, or address) the names it asked, the connections it made with
+      counts and first times, and flags: <b>BARE IP</b> (a connection to a
+      public address for which no name was ever seen), <b>? not in expect</b> (a
+      name outside the <b>expect</b> list), <b>ECH</b> (the server name is
+      encrypted), <b>encrypted, name unknown</b> (port 443 or 853 with no
+      visible name). A name marked <b>~</b> was guessed from an earlier DNS
+      answer; one without it was read in TLS or HTTP. The report lists the marks
+      in the period, how long the monitor ran in it, and ends with the monitor's
+      blind spots.</dd>
+  <dt id="mark"><a class="permalink" href="#mark"><b>mark</b>
+    <i>TEXT</i></a></dt>
+  <dd>Write a marker line in the log (&quot;browser closed here&quot;). Needs
+      the monitor to be running.</dd>
+  <dt id="export"><a class="permalink" href="#export"><b>export</b>
+    [<b>--since</b> <i>WHEN</i>] [<b>--until</b> <i>WHEN</i>] [<b>-o</b>
+    <i>FILE</i>]</a></dt>
+  <dd>The period as one JSON document (to standard output, or to FILE with mode
+      600).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="WHEN"><a class="permalink" href="#WHEN">WHEN</a></h1>
+<p class="Pp"><b>2h</b> <b>30m</b> <b>1d</b> (that long ago), <b>2026-10-25</b>
+    <b>&quot;2026-10-25 14:30&quot;</b>, <b>14:30</b> (today), <b>mark</b> (the
+    last marker) and <b>mark:</b><i>TEXT</i> (the last marker whose text
+    contains TEXT, such as <b>mark:baseline start</b>).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/var/log/carbonian-netwatch/YYYY-MM-DD.jsonl</i></dt>
+  <dd>The log, one JSON object per line, mode 640 root:adm.</dd>
+  <dt><i>/etc/carbonian/netwatch.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/carbonian/netwatch.conf</i></dt>
+  <dd></dd>
+  <dt><i>/run/carbonian-netwatch/control.sock</i></dt>
+  <dd></dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-netwatch start
+carbonian-netwatch mark &quot;baseline start&quot;
+carbonian-netwatch tail
+carbonian-netwatch report --since &quot;mark:baseline start&quot;
+carbonian-netwatch report --since 2h --by domain
+carbonian-netwatch export --since 1d -o ~/netwatch.json</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-netwatchd</b>(8), <b>netwatch.conf</b>(5),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

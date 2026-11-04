@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-LAUNCHER(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-LAUNCHER(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-LAUNCHER(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-launcher - the picker of the Carbonian launcher</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-launcher</b>
+  <br/>
+  <b>carbonian-launcher --list</b>
+  <br/>
+  <b>carbonian-launcher --rank</b> <i>QUERY</i> [<i>N</i>]
+  <br/>
+  <b>carbonian-launcher --bench</b> <i>QUERY</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-launcher</b> is what the launcher panel (Super+Space
+    or Ctrl+Alt+Space) shows: the applications and the commands, fuzzy matched
+    as you type. <b>carbonian-launch</b>(1) runs it in the panel's tmux session
+    <b>launcher</b>; it is not meant to be started by hand.</p>
+<p class="Pp">It lists the applications of the .desktop files (their Name, each
+    with a Nerd Font glyph by its icon or category; NoDisplay and Hidden ones
+    left out) and then the commands of the PATH: the executable files of its
+    directories and of /usr/games, never a directory, nothing from an sbin
+    directory (daemons), and not the names that <b>launcher.conf</b>(5)
+  hides.</p>
+<p class="Pp">The query is matched with nucleo, the matcher of the Helix editor,
+    in fzf's syntax: the words in any order, each must match;
+    <b>'</b><i>word</i> matches it exactly, <b>^</b><i>word</i> at the start of
+    the name, <i>word</i><b>$</b> at its end, <b>!</b><i>word</i> leaves out
+    what matches it. Case counts only when the query has an upper-case letter,
+    and plain Latin letters match accented ones. The best match comes first;
+    between equal scores the name typed whole, then the shorter name, then the
+    list's order (applications before commands).</p>
+<section class="Ss">
+<h2 class="Ss" id="What_Enter_does"><a class="permalink" href="#What_Enter_does">What
+  Enter does</a></h2>
+<dl class="Bl-tag">
+  <dt id="an"><a class="permalink" href="#an">an application or a
+    command</a></dt>
+  <dd>It starts in a new pane of the space on screen, beside the active pane
+      when that is wide, else below (a graphical application docks into it),
+      through <b>carbonian-dgpu auto</b>.</dd>
+  <dt id="a"><a class="permalink" href="#a">a sum, such as <b>2+2</b> or <b>20%
+    of 80</b></a></dt>
+  <dd><b>qalc</b>(1) answers as you type (in the background: typing never waits
+      for it), in the header line. When nothing in the list matches, Enter
+      copies the answer to the clipboard (<b>wl-copy</b>(1)).</dd>
+  <dt><b>=</b><i>sum</i></dt>
+  <dd>Copies the answer even when something matches.</dd>
+  <dt><b>?</b><i>words</i></dt>
+  <dd>Searches the web for them in the browser (the URL of
+      <b>CARBONIAN_SEARCH</b>).</dd>
+  <dt><b>&gt;</b><i>line</i></dt>
+  <dd>Runs the line as typed, in a new pane.</dd>
+  <dt id="a~2"><a class="permalink" href="#a~2">a path, <b>/...</b> or
+    <b>~/...</b></a></dt>
+  <dd>An executable file runs, any other file or directory opens
+      (<b>xdg-open</b>(1)); the header says which.</dd>
+  <dt id="anything"><a class="permalink" href="#anything">anything else, when
+    nothing matches</a></dt>
+  <dd>Searches the web for it.</dd>
+</dl>
+<p class="Pp">Then the panel closes. Closing it clears the query.</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">The keys are fzf's.</p>
+<dl class="Bl-tag">
+  <dt id="Enter"><a class="permalink" href="#Enter"><b>Enter</b></a></dt>
+  <dd>What the selected line, or the query, says (above). A double click on a
+      line does the same.</dd>
+  <dt id="Tab"><a class="permalink" href="#Tab"><b>Tab</b></a></dt>
+  <dd>Takes the query as typed: its answer when it is a sum, a web search
+      otherwise.</dd>
+  <dt id="Esc"><a class="permalink" href="#Esc"><b>Esc</b>, <b>Ctrl+C</b>,
+    <b>Ctrl+G</b>, <b>Ctrl+Q</b></a></dt>
+  <dd>Close the panel.</dd>
+  <dt id="Up"><a class="permalink" href="#Up"><b>Up</b>, <b>Ctrl+K</b>,
+    <b>Ctrl+P</b>, <b>Down</b>, <b>Ctrl+J</b>, <b>Ctrl+N</b>, <b>Page Up</b>,
+    <b>Page Down</b>, the wheel</a></dt>
+  <dd>Move the selection.</dd>
+  <dt id="Left"><a class="permalink" href="#Left"><b>Left</b>, <b>Right</b>,
+    <b>Ctrl+B</b>, <b>Ctrl+F</b>, <b>Home</b>, <b>End</b>, <b>Ctrl+A</b>,
+    <b>Ctrl+E</b>, <b>Alt+B</b>, <b>Alt+F</b></a></dt>
+  <dd>Move in the query.</dd>
+  <dt id="Backspace"><a class="permalink" href="#Backspace"><b>Backspace</b>,
+    <b>Delete</b>, <b>Ctrl+D</b>, <b>Ctrl+U</b>, <b>Ctrl+W</b>, <b>Alt+D</b>,
+    <b>Alt+Backspace</b>, <b>Ctrl+Y</b></a></dt>
+  <dd>Delete a character, the line before the cursor, a word; Ctrl+Y puts back
+      what was deleted. Ctrl+D on an empty query closes the panel.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LOOKS"><a class="permalink" href="#LOOKS">LOOKS</a></h1>
+<p class="Pp">The rows are fzf's with Carbonian's colours: the header (the hint
+    <b>apps, commands &#x22C5; =sum &#x22C5; ?web &#x22C5; &gt;run</b>, or a
+    sum's answer) in colour 8, the prompt, a line across in colour 8, then the
+    list; the selected row has the pointer (a left half block) in colour 13 and
+    its text bold in colour 15, the others are in colour 7; the matched letters
+    are in colour 5 (13 on the selected row). They are the terminal's 16
+    colours, so the palette (<b>carbonian-palette</b>(1)) applies to it as to
+    every panel.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="IDLE"><a class="permalink" href="#IDLE">IDLE</a></h1>
+<p class="Pp">It runs for the whole session and costs nothing while the panel is
+    hidden: it waits on the terminal and on the compositor's <b>watch</b> stream
+    (<b>carbonian-ctl</b>(1)), which sends a line only when a panel opens or
+    closes, with no timer. When the panel closes it draws the fresh list, so the
+    next opening shows it at once. The list is read once; at each opening only
+    the directories and the launcher.conf files are looked at again (one stat
+    each), and only a directory that changed is read again. When the compositor
+    restarts it connects again.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>--list</b></a></dt>
+  <dd>Print the list, one line per entry: <b>app</b> or <b>cmd</b>, the glyph
+      and the name, how it starts (tab-separated).</dd>
+  <dt id="rank"><a class="permalink" href="#rank"><b>--rank</b><i> QUERY</i><b>
+    [N]</b></a></dt>
+  <dd>Print the names of the best <i>N</i> matches (20).</dd>
+  <dt id="bench"><a class="permalink" href="#bench"><b>--bench</b><i>
+    QUERY</i></a></dt>
+  <dd>Time the list's reading and the ranking of each letter of
+    <i>QUERY</i>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SEARCH"><a class="permalink" href="#CARBONIAN_SEARCH"><b>CARBONIAN_SEARCH</b></a></dt>
+  <dd>The search URL that the words are added to, as %XX where a URL needs it.
+      Default <i>https://duckduckgo.com/?q=</i>.</dd>
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>The compositor's control socket; default
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>.</dd>
+  <dt id="CARBONIAN_LAUNCHER_LOG"><a class="permalink" href="#CARBONIAN_LAUNCHER_LOG"><b>CARBONIAN_LAUNCHER_LOG</b></a></dt>
+  <dd>A file to append timings to (the opening, each key to its frame).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/launcher.conf</i>
+  <br/>
+  <i>~/.config/carbonian/launcher.conf</i></p>
+<p class="Pp">The applications: <i>~/.local/share/applications</i>,
+    <i>/usr/local/share/applications</i>, <i>/usr/share/applications</i>; for
+    one name, the first directory's wins.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">How a query ranks:</p>
+<p class="Pp"></p>
+<pre>carbonian-launcher --rank cd 5
+</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-launch</b>(1), <b>launcher.conf</b>(5),
+    <b>carbonian-dgpu</b>(1), <b>carbonian-ctl</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

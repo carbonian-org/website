@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>HOTSPOT.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">HOTSPOT.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">HOTSPOT.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">hotspot.conf - the hot spot panel</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The hot spot is a panel over a shadow, opened by resting the
+    pointer in a corner of a screen; the same again closes it, and so does a
+    click outside. The hardware monitor panel takes the same size. See
+    <b>carbonian-hotspot</b>(1).</p>
+<p class="Pp">/etc/carbonian/hotspot.conf is read first, then
+    ~/.config/carbonian/hotspot.conf, which wins. One <b>key value</b> per line
+    (<b>key=value</b> is also read), in the order when, what, how it looks.
+    <b>carbonian-ctl hotspot reload</b> reads the compositor's keys again;
+    <b>tmux kill-session -t hotspot</b> starts the program again.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="corner"><a class="permalink" href="#corner"><b>corner
+    bottom-left</b></a></dt>
+  <dd>When: the corner. One of <b>bottom-left</b>, <b>bottom-right</b>,
+      <b>top-left</b>, <b>top-right</b>, or <b>none</b> (also <b>off</b>).</dd>
+  <dt id="dwell"><a class="permalink" href="#dwell"><b>dwell 280ms</b></a></dt>
+  <dd>When: how long the pointer rests there, 100ms to 3000ms (<b>280ms</b>,
+      <b>0.3s</b>, or a bare number of milliseconds).</dd>
+  <dt id="program"><a class="permalink" href="#program"><b>program</b><i>
+    COMMAND</i></a></dt>
+  <dd>What: the program, a terminal application (a graphical one docks into the
+      panel). It starts again if it exits. A shell when there is none.</dd>
+  <dt id="size"><a class="permalink" href="#size"><b>size 80%</b></a></dt>
+  <dd>How it looks: its share of the screen, 50% to 100% (also for the hardware
+      monitor).</dd>
+  <dt id="glow"><a class="permalink" href="#glow"><b>glow on</b></a></dt>
+  <dd>How it looks: the faint glow that grows in the corner as the pointer nears
+      it; <b>off</b> to remove it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/hotspot.conf</i>
+  <br/>
+  <i>~/.config/carbonian/hotspot.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>corner top-right
+dwell 0.4s
+program btop</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-hotspot</b>(1), <b>carbonian-monitor</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

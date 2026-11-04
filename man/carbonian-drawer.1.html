@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DRAWER(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DRAWER(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-DRAWER(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-drawer - the notification and calendar drawer</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-drawer</b>
+    [<b>toggle</b>|<b>ensure</b>|<b>terminal</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-drawer</b> manages the tmux session <b>drawer</b>,
+    one pane per slot, stacked. <b>carbonian-shell</b>(1) slides a terminal on
+    that session in from the right edge: Super+N, or a click on the clock in the
+    status line. The slots come from <b>drawer.conf</b>(5). A slot whose program
+    exits is started again by <b>carbonian-respawn</b>(1); a program that is not
+    installed is reported in its slot.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="toggle"><a class="permalink" href="#toggle"><b>toggle</b></a></dt>
+  <dd>Open or close the panel (the default). It asks <b>carbonian-shell</b>(1)
+      through <b>carbonian-ctl drawer</b>.</dd>
+  <dt id="ensure"><a class="permalink" href="#ensure"><b>ensure</b></a></dt>
+  <dd>Start the tmux session <b>drawer</b> if it is not running.</dd>
+  <dt id="terminal"><a class="permalink" href="#terminal"><b>terminal</b></a></dt>
+  <dd>Run <b>ensure</b>, then a foot window attached to the session, with the
+      app id <b>carbonian-drawer</b>. This is what the compositor starts; it is
+      not meant to be run by hand.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/drawer.conf</i></dt>
+  <dd></dd>
+  <dt><i>/etc/carbonian/drawer.conf</i></dt>
+  <dd>The slots, and the width. &quot;tmux kill-session -t drawer&quot; rebuilds
+      the drawer after a change.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>drawer.conf</b>(5), <b>carbonian-ctl</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>WIDGETS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">WIDGETS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">WIDGETS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">widgets.conf - the widgets screen</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The widgets are a tmux session, one pane per widget, that the
+    compositor pulls down from the top over the current space (Super+W or
+    Super+Down, Ctrl+Alt+W or Ctrl+Alt+Down, three fingers down on a touchpad,
+    or a click on the session name in the status line). See
+    <b>carbonian-widgets</b>(1).</p>
+<p class="Pp">~/.config/carbonian/widgets.conf is used if it exists, otherwise
+    /etc/carbonian/widgets.conf (the files are not merged). Lines starting with
+    <b>#</b> and blank lines are ignored. There are three kinds of line:</p>
+<dl class="Bl-tag">
+  <dt id="enabled"><a class="permalink" href="#enabled"><b>enabled</b>
+    yes|no</a></dt>
+  <dd>The first line, when present. <b>no</b> turns the widgets off: the panel
+      is never started, nothing opens it (keys, gesture, hot zone, the status
+      line, <b>carbonian-ctl</b>), the overview leaves its tile out, and its
+      programs cost no memory. This line is read from
+      /etc/carbonian/widgets.conf and then from the user's file, whose line wins
+      (the slots are not merged). <b>carbonian-ctl widgets reload</b> applies it
+      without a restart: turned off, the open panel goes away and its tmux
+      session ends. The default is <b>yes</b>.</dd>
+  <dt id="column"><a class="permalink" href="#column"><b>column</b><i>
+    WIDTH</i></a></dt>
+  <dd>Start a column, left to right. <i>WIDTH</i> is its share of the width,
+      such as <b>34%</b>; the last column takes what is left.</dd>
+  <dt><i>NAME HEIGHT COMMAND</i></dt>
+  <dd>A widget in the current column, top to bottom. <i>NAME</i> is the pane's
+      title, <i>HEIGHT</i> its share of the column (the last widget takes what
+      is left), and <i>COMMAND</i> a terminal application, or a graphical one
+      (it docks into its pane). If the program is not installed the pane says
+      so. A widget whose program exits is started again.</dd>
+</dl>
+<p class="Pp">Widgets do not scroll: each shows what fits its pane. Give each
+    the room its content needs. A change takes effect when the session is
+    rebuilt: <b>tmux kill-session -t widgets</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="THE_WIDGETS_THAT_SHIP"><a class="permalink" href="#THE_WIDGETS_THAT_SHIP">THE
+  WIDGETS THAT SHIP</a></h1>
+<p class="Pp">They are programs in /usr/lib/carbonian; to change what one does,
+    copy it, edit the copy and point the file at it. Each takes the palette
+    through the terminal's 16 colours.</p>
+<dl class="Bl-tag">
+  <dt id="widget"><a class="permalink" href="#widget"><b>widget-calendar</b></a></dt>
+  <dd>The month, today lit, the days with something planned in bold, and what
+      comes in the next 14 days (from calcurse).</dd>
+  <dt id="widget~2"><a class="permalink" href="#widget~2"><b>widget-nowplaying</b></a></dt>
+  <dd>What plays now (any MPRIS player) with its progress. Space play/pause, n
+      next, p previous.</dd>
+  <dt id="widget~3"><a class="permalink" href="#widget~3"><b>widget-glance</b></a></dt>
+  <dd>The machine at a glance: battery, temperature, disk, memory, uptime.</dd>
+  <dt id="widget~4"><a class="permalink" href="#widget~4"><b>widget-notes</b></a></dt>
+  <dd>A page of notes: ~/.local/share/carbonian/notes.md in neovim (or
+    $EDITOR).</dd>
+  <dt id="carbonian"><a class="permalink" href="#carbonian"><b>carbonian-clock
+    --panel widgets</b></a></dt>
+  <dd>The time in large digits with the date under it, in the palette's accent
+      (<b>carbonian-clock</b>(1), in /usr/bin; its settings are in
+      <b>clock.conf</b>(5)). It draws once a minute while the widgets are open,
+      and sleeps while they are hidden.</dd>
+  <dt id="widget~5"><a class="permalink" href="#widget~5"><b>widget-clock</b></a></dt>
+  <dd>tmux's big clock (clock mode), the time slot's widget before
+      carbonian-clock: widgets.conf has its line, commented.</dd>
+  <dt id="widget~6"><a class="permalink" href="#widget~6"><b>widget-weather</b></a></dt>
+  <dd>The weather from wttr.in for the place named in
+      ~/.config/carbonian/weather, refreshed every 30 minutes; r asks again at
+      once. Nothing is asked of the network until a place is set.</dd>
+  <dt id="widget~7"><a class="permalink" href="#widget~7"><b>widget-todo</b></a></dt>
+  <dd>Taskwarrior tasks. j and k or the arrows move, space or x marks done, a
+      adds (Taskwarrior syntax), D deletes (asks), v opens VIT, r
+    refreshes.</dd>
+  <dt id="widget~8"><a class="permalink" href="#widget~8"><b>widget-about</b></a></dt>
+  <dd>A card about this computer.</dd>
+</dl>
+<p class="Pp">Several of them take <b>--once</b> to draw once and exit. Other
+    things fit as well, for example <b>carbonian-sysmon</b>, <b>cbonsai -l -i -w
+    2 -L 36</b> or <b>cmatrix -b -C magenta</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/widgets.conf</i>
+  <br/>
+  <i>/etc/carbonian/widgets.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>column 50%
+calendar  40%  /usr/lib/carbonian/widget-calendar
+notes     60%  /usr/lib/carbonian/widget-notes
+column 50%
+system    100% carbonian-sysmon</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>clock.conf</b>(5), <b>carbonian-widgets</b>(1),
+    <b>drawer.conf</b>(5), <b>sysmon.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

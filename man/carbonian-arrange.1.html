@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-ARRANGE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-ARRANGE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-ARRANGE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-arrange - arrange the screens by dragging them</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-arrange</b> [<b>--text</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">A window that draws every screen, the monitors and the phones and
+    tablets used as screens, as a rectangle in the proportions of its pixels.
+    Drag one with the mouse (or a finger) to where it is on your desk: it snaps
+    to the edges of the others, never overlaps one, and is applied when you let
+    go (<b>carbonian-ctl display place</b>; the shell keeps it in
+    ~/.config/carbonian/positions). A drop that would leave a screen the pointer
+    cannot reach is refused.</p>
+<p class="Pp">With <b>--text</b> (or with no Wayland display, over ssh) the same
+    in the terminal, with the mouse in SGR mode.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="click"><a class="permalink" href="#click">click</a></dt>
+  <dd>Select a screen.</dd>
+  <dt id="p"><a class="permalink" href="#p"><b>p</b></a></dt>
+  <dd>Make the selected screen the main one.</dd>
+  <dt id="d"><a class="permalink" href="#d"><b>d</b></a></dt>
+  <dd>Give back the selected screen's automatic place.</dd>
+  <dt id="r"><a class="permalink" href="#r"><b>r</b></a></dt>
+  <dd>Read the layout again.</dd>
+  <dt id="q,"><a class="permalink" href="#q,"><b>q, Esc</b></a></dt>
+  <dd>Close.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>carbonian-screen</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

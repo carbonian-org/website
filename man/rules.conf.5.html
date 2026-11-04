@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>RULES.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">RULES.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">RULES.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">rules.conf - window rules: what happens to an application's window
+    when it opens</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One rule per line, in the order when, what:</p>
+<p class="Pp"></p>
+<div class="Bd-indent"><b>rule</b> <i>PATTERN ACTION</i></div>
+<p class="Pp">Lines starting with <b>#</b> and blank lines are ignored. The
+    first rule that matches a new window wins. The user's
+    <i>~/.config/carbonian/rules.conf</i> is read <i>before</i>
+    <i>/etc/carbonian/rules.conf</i>, so the user's rules come first. At most 64
+    rules are kept. <b>carbonian-ctl rules reload</b> reads the files again;
+    windows already open are left alone.</p>
+<p class="Pp"><i>PATTERN</i> is a glob (see <b>glob</b>(7)) on the application's
+    app id, case ignored, or <b>title:</b><i>GLOB</i> on the window's title. A
+    pattern is one word, so it cannot contain a space: use <b>*</b> for it.
+    <b>wlrctl toplevel list</b> shows the app ids of what is open.</p>
+<p class="Pp"><i>ACTION</i> is one of</p>
+<dl class="Bl-tag">
+  <dt id="space"><a class="permalink" href="#space"><b>space</b></a></dt>
+  <dd>The window goes to a space of its own (a tmux window).</dd>
+  <dt id="fullscreen"><a class="permalink" href="#fullscreen"><b>fullscreen</b></a></dt>
+  <dd>It opens full screen, in a space of its own.</dd>
+  <dt id="console"><a class="permalink" href="#console"><b>console</b></a></dt>
+  <dd>It starts minimized, in its pane's console.</dd>
+  <dt id="keys"><a class="permalink" href="#keys"><b>keys</b></a></dt>
+  <dd>The app keeps Ctrl+B (the tmux prefix) for itself while it has the
+      keyboard. Alt+key stays tmux's. This is not a one-time action: it is
+      checked at each key, and it does not stop another rule from matching the
+      window.</dd>
+</dl>
+<p class="Pp">A line that does not parse is ignored.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/rules.conf</i>
+  <br/>
+  <i>/etc/carbonian/rules.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>rule mpv fullscreen
+rule gimp* space
+rule code keys
+rule title:*Picture-in-Picture* console</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>carbonian-foot</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

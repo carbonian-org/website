@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>FILTERS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">FILTERS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">FILTERS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">filters.conf - colour filters over everything the screens show</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One filter per line:</p>
+<p class="Pp"></p>
+<div class="Bd-indent"><b>filter</b> <i>NAME m11 m12 m13 m21 m22 m23 m31 m32
+  m33</i> [<i>s1 s2 s3</i>]</div>
+<p class="Pp">The colour of every pixel becomes <i>rgb' = M * rgb + S *
+    alpha</i>, in premultiplied values from 0 to 1, in the screen's own
+    encoding. The three rows of the matrix give the new red, green and blue; the
+    shift <i>S</i> is zero when left out.</p>
+<p class="Pp">/etc/carbonian/filters.conf is read first, then
+    ~/.config/carbonian/filters.conf; a name defined twice takes the last
+    definition. At most 24 filters exist, the built-in ones included. The names
+    <b>off</b>, <b>next</b>, <b>toggle</b> and <b>reload</b> cannot be
+  defined.</p>
+<p class="Pp">The built-in filters, which can be redefined except <b>off</b>
+    (the colours as they are):</p>
+<pre>filter grayscale  0.2126 0.7152 0.0722  0.2126 0.7152 0.0722  0.2126 0.7152 0.0722
+filter eink       0.1701 0.5722 0.0578  0.1701 0.5722 0.0578  0.1637 0.5507 0.0556  0.100 0.095 0.080
+filter sepia      0.291 0.569 0.140  0.258 0.508 0.124  0.201 0.395 0.097
+filter invert     -1 0 0  0 -1 0  0 0 -1  1 1 1</pre>
+<p class="Pp">Use a filter with <b>carbonian-ctl filter</b> <b><i>NAME</i></b>
+    or the Filter tile of the quick settings (which goes to the next one);
+    <b>carbonian-ctl filter reload</b> reads the files again. The filter needs
+    Carbonian's wlroots (the GLES2 colour filter patch): without it the answer
+    is <b>unavailable</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/filters.conf</i>
+  <br/>
+  <i>~/.config/carbonian/filters.conf</i>
+  <br/>
+  <i>~/.config/carbonian/filter</i> (the filter in use, see
+    <b>carbonian-state</b>(5))</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">A dimmer screen, a quarter of the light taken away:</p>
+<pre>filter dim  0.75 0 0  0 0.75 0  0 0 0.75</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>style.conf</b>(5),
+  <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

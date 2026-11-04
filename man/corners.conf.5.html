@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CORNERS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CORNERS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CORNERS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">corners.conf - the hot zones: corners and edges that open
+  panels</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The pointer rests in a corner, or in the middle of an edge, of a
+    screen and the zone's action toggles: a panel, or the overview. Resting
+    there again closes it. A zone with another action closes what is open and
+    opens its own. A zone acts once per visit: the pointer has to leave it
+    before it can ask again. Each zone that has an action shows a faint glow in
+    the accent colour that grows as the pointer nears it.</p>
+<p class="Pp">One <i>key value</i> per line, in the order when, what, how it
+    looks. Lines starting with # are comments. The user's file wins over the
+    system's.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="ZONE"><a class="permalink" href="#ZONE"><b>ZONE</b><i>
+    ACTION</i></a></dt>
+  <dd>When and what. ZONE is one of <b>bottom-left</b>, <b>bottom-right</b>,
+      <b>top-left</b>, <b>top-right</b>, <b>top-center</b> (also <b>top</b>),
+      <b>bottom-center</b> (also <b>bottom</b>), <b>left-center</b> (also
+      <b>left</b>), <b>right-center</b> (also <b>right</b>). ACTION is
+      <b>hotspot</b> (the panel of <b>hotspot.conf</b>(5)), <b>widgets</b>,
+      <b>drawer</b>, <b>quick</b>, <b>launcher</b>, <b>monitor</b>,
+      <b>overview</b> or <b>none</b>. The lower left corner opens the hot spot
+      unless this file or <b>corner</b> in hotspot.conf says otherwise.</dd>
+  <dt id="dwell"><a class="permalink" href="#dwell"><b>dwell 280ms</b></a></dt>
+  <dd>When: how long the pointer rests, 100ms to 3000ms.</dd>
+  <dt id="glow"><a class="permalink" href="#glow"><b>glow on</b></a></dt>
+  <dd>How it looks: the glow near a zone; <b>off</b> turns it off.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/corners.conf</i>
+  <br/>
+  <i>/etc/carbonian/corners.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>bottom-left hotspot
+top-left widgets
+top-center launcher
+dwell 0.5s</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>hotspot.conf</b>(5), <b>carbonian-ctl</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date"></td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

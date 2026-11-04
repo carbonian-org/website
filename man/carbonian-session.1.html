@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SESSION(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SESSION(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SESSION(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-session - start the Carbonian graphical session</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-session</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-session</b> is the session greetd starts after a
+    login. It runs <b>carbonian-shell</b>(1) with a foot terminal attached to
+    the tmux session <b>carbonian</b>. It takes no arguments.</p>
+<p class="Pp">Before the compositor starts it</p>
+<ul class="Bl-bullet">
+  <li>sets the GPUs it drives from <b>display.conf</b>(5);</li>
+  <li>exports the keyboard layout from /etc/default/keyboard;</li>
+  <li>reads the font size of <b>terminal.conf</b>(5);</li>
+  <li>moves the tmux server out of the login's scope, into the user manager, so
+      that restarting the shell or ending the login does not end the panes (turn
+      on lingering with <b>loginctl enable-linger</b> for them to survive a log
+      out).</li>
+</ul>
+<p class="Pp">A session left by <b>carbonian-fresh</b>(1) resumes a Claude Code
+    session once, in a new tmux window.</p>
+<p class="Pp">When there is no graphics (the kernel was started with
+    <b>carbonian.text</b>, there is no /dev/dri/card0, the compositor cannot
+    start, or <b>carbonian-rescue</b>(8) stopped it) the same tmux session runs
+    on the text console. A normal end of the compositor is a log out and returns
+    to the login screen.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/no-tmux</i></dt>
+  <dd>If this file exists the terminal is a plain login shell, without
+    tmux.</dd>
+  <dt><i>~/.config/carbonian/terminal.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/foot/foot.ini</i></dt>
+  <dd>Terminal font size; the foot settings. Without a foot.ini of the user's,
+      /usr/share/carbonian/foot/foot.ini is used.</dd>
+  <dt><i>~/.config/carbonian/resume</i></dt>
+  <dd>Settings for <b>carbonian-fresh</b>(1).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-shell</b>(1), <b>carbonian-greeter</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

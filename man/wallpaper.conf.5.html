@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>WALLPAPER.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">WALLPAPER.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">WALLPAPER.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">wallpaper.conf - the pattern behind the overview</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The overview of all spaces shows a grey pattern, coloured by the
+    chosen palette: the grey levels are mapped onto a ramp of the palette's own
+    tones, so a new palette is a new wallpaper from the same files.
+    /etc/carbonian/wallpaper.conf is read first, then
+    ~/.config/carbonian/wallpaper.conf, which wins. One <b>key value</b> per
+    line.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="image"><a class="permalink" href="#image"><b>image</b><i>
+    NAME</i></a></dt>
+  <dd>One of the files in /usr/share/carbonian/wallpapers, without the .pgm:
+      circuit, clouds, dither, flow, hexes, julia, mandelbrot, newton, rings,
+      ship, topo, truchet, voronoi. <b>none</b> leaves the plain
+    background.</dd>
+</dl>
+<p class="Pp">The files are 8-bit greyscale PGM (P5) images generated for
+    Carbonian; any other file of that kind put in that directory can be named
+    too.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/wallpaper.conf</i>
+  <br/>
+  <i>~/.config/carbonian/wallpaper.conf</i>
+  <br/>
+  <i>/usr/share/carbonian/wallpapers/*.pgm</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-tweaks</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

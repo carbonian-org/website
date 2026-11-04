@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-PALETTE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-PALETTE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-PALETTE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-palette - the colours of the whole system, from one
+    palette</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-palette</b> [<b>list</b>|<b>current</b>]
+  <br/>
+  <b>carbonian-palette set</b> <i>NAME</i>
+  <br/>
+  <b>carbonian-palette apply</b> [<b>--quiet</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">A palette is a TOML file (see <b>carbonian-palettes</b>(5)).
+    <b>carbonian-palette</b> makes every colour file the system uses from the
+    chosen one, in /var/lib/carbonian/palette: the console (vtrgb, also the boot
+    splash), the compositor and the login screen, the lock (swaylock), foot,
+    tmux, btop, vim and neovim, the GTK theme. What runs is refreshed at once:
+    the consoles, every terminal on a tmux session, the compositor. Programs
+    that read their colours at start (btop, GTK applications) take them the next
+    time they start.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>list</b></a></dt>
+  <dd>(the default) The palettes, the one in use marked with a star, with their
+      labels.</dd>
+  <dt id="current"><a class="permalink" href="#current"><b>current</b></a></dt>
+  <dd>The name of the one in use.</dd>
+  <dt id="set"><a class="permalink" href="#set"><b>set</b><i> NAME</i></a></dt>
+  <dd>Use <i>NAME</i> everywhere. As root it writes /etc/carbonian/palette and
+      applies it. Anyone at the seat can run it: it starts
+      <b>carbonian-palette@NAME.service</b> (which polkit allows).</dd>
+  <dt id="apply"><a class="permalink" href="#apply"><b>apply</b></a></dt>
+  <dd>Make the files from the chosen palette again and refresh what runs. Needs
+      root; the package scripts call it after an upgrade. <b>--quiet</b>
+      silences it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HOOKS"><a class="permalink" href="#HOOKS">HOOKS</a></h1>
+<p class="Pp">For programs that cannot follow the palette by themselves, every
+    executable file in <i>/etc/carbonian/palette.d</i> and in
+    <i>~/.config/carbonian/palette.d</i> (a user's file of the same name wins)
+    is run after the palette is applied. They run in name order, as each user
+    who has a session, in the background and 30 seconds at most each; a failure
+    is ignored. The palette's name is the first argument and
+    <b>CARBONIAN_PALETTE.</b> The package ships <i>40-firefox</i> (it links the
+    palette's userChrome.css into each Firefox profile; Firefox reads it at
+    start). An example for VS Code is <i>vscode/palette-hook.sh</i> in the
+    carbonian repository.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="CHROMIUM"><a class="permalink" href="#CHROMIUM">CHROMIUM</a></h1>
+<p class="Pp">Chromium is not a hook: carbonian-palette writes its managed
+    policy <i>/etc/chromium/policies/managed/carbonian.json</i> itself, and a
+    running browser changes at once.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/usr/share/carbonian/palettes/*.toml</i></dt>
+  <dd></dd>
+  <dt><i>/etc/carbonian/palettes/*.toml</i></dt>
+  <dd>The palettes; yours go in /etc.</dd>
+  <dt><i>/etc/carbonian/palette</i></dt>
+  <dd>The choice: one line, the name. The default is oliva.</dd>
+  <dt><i>/var/lib/carbonian/palette/</i></dt>
+  <dd>The generated files. Do not edit them.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">0 on success; 2 for an unknown command; 1 for an unknown palette
+    name, with a message.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-palette list
+carbonian-palette set grey</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-palettes</b>(5), <b>carbonian-ctl</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

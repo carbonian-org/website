@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>TABS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">TABS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">TABS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">tabs.conf - how the tabs of the status line are named</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The tabs of the status line are the windows of tmux. One <b>key
+    value</b> per line. /etc/carbonian/tabs.conf is read first, then
+    ~/.config/carbonian/tabs.conf, which wins. It is read when tmux starts and
+    at every new window, so a change takes effect at the next window;
+    <b>carbonian-ctl tabs reload</b> applies it at once. A tab renamed by hand
+    (see below) keeps its name in every mode.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="name"><a class="permalink" href="#name"><b>name auto</b></a></dt>
+  <dd></dd>
+  <dt id="name~2"><a class="permalink" href="#name~2"><b>name
+    process</b></a></dt>
+  <dd></dd>
+  <dt id="name~3"><a class="permalink" href="#name~3"><b>name
+    directory</b></a></dt>
+  <dd></dd>
+  <dt id="name~4"><a class="permalink" href="#name~4"><b>name
+    manual</b></a></dt>
+  <dd>What names a tab. <b>auto</b> (the default) is the name of the directory
+      for a shell and the name of the program for anything else. <b>process</b>
+      is always the program, so several tabs running the same program have the
+      same name. <b>directory</b> is always the name of the directory of the
+      tab's pane (the project). <b>manual</b> leaves new tabs to the user: tmux
+      does not rename them. Anything else is ignored.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RENAMING_BY_HAND"><a class="permalink" href="#RENAMING_BY_HAND">RENAMING
+  BY HAND</a></h1>
+<p class="Pp">A double click on a tab, Super+comma, Prefix+comma or
+    <b>carbonian-ctl rename</b> opens a prompt in the status line with the
+    current name; Enter confirms and Esc cancels. A tab named like this stops
+    following the program or the directory (tmux turns its automatic renaming
+    off) and shows a small dot after its name (except with <b>name manual</b>,
+    where every tab is like that). To give the tab back to <i>name</i>, run
+    <b>tmux set-window-option automatic-rename on</b> in it.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/tabs.conf</i>
+  <br/>
+  <i>~/.config/carbonian/tabs.conf</i>
+  <br/>
+  <i>/usr/lib/carbonian/tmux-tabs</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>tmux</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

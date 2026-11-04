@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-STATE(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-STATE(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-STATE(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-state - the small state files in ~/.config/carbonian</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">What the user changes from the quick settings or with
+    <b>carbonian-ctl</b>(1) is not configuration but state. It is kept by the
+    shell in files of ~/.config/carbonian (or $XDG_CONFIG_HOME/carbonian) with
+    no extension, usually one word. They are written by the shell; edit them
+    only when the shell is not running. The ones with a <b>.conf</b> name are
+    described in their own pages (see <b>carbonian</b>(7)).</p>
+<dl class="Bl-tag">
+  <dt id="filter"><a class="permalink" href="#filter"><b>filter</b></a></dt>
+  <dd>The colour filter in use: a name from <b>filters.conf</b>(5).</dd>
+  <dt id="style"><a class="permalink" href="#style"><b>style</b></a></dt>
+  <dd>The style in use: a name from <b>style.conf</b>(5).</dd>
+  <dt id="animations"><a class="permalink" href="#animations"><b>animations</b></a></dt>
+  <dd><b>normal</b>, <b>fast</b>, <b>reduced</b> or <b>off</b>. The login screen
+      ignores it.</dd>
+  <dt id="key"><a class="permalink" href="#key"><b>key-hints</b></a></dt>
+  <dd><b>on</b> or <b>off</b>: the shortcuts shown when Super is held
+    alone.</dd>
+  <dt id="dnd"><a class="permalink" href="#dnd"><b>dnd</b></a></dt>
+  <dd><b>on</b> or <b>off</b>: do not disturb.</dd>
+  <dt id="toasts"><a class="permalink" href="#toasts"><b>toasts</b></a></dt>
+  <dd>Two words, <b>top</b> or <b>bottom</b> and <b>pile</b> or
+    <b>queue</b>.</dd>
+  <dt id="idle"><a class="permalink" href="#idle"><b>idle</b></a></dt>
+  <dd><b>off</b> when &quot;stay awake&quot; is on (nothing locks and the
+      screens stay on); <b>on</b> otherwise.</dd>
+  <dt id="night"><a class="permalink" href="#night"><b>night</b></a></dt>
+  <dd>The night light: <i>mode kelvin from to</i>, for example <b>auto 3200
+      20:00 06:30</b>. <i>mode</i> is <b>off</b>, <b>on</b> or <b>auto</b> (on
+      between <i>from</i> and <i>to</i>). The temperature is 1500 to 6500. The
+      times are only changed by editing the file.</dd>
+  <dt id="displays"><a class="permalink" href="#displays"><b>displays</b></a></dt>
+  <dd>One line per set of connected screens: <i>SET MODE PRIMARY</i> where
+      <i>SET</i> is the screens' identities joined by +, <i>MODE</i> is
+      <b>extend</b>, <b>mirror</b>, <b>internal</b> or <b>external</b>, and
+      <i>PRIMARY</i> is the identity of the main screen or <b>-</b> for the
+      automatic choice.</dd>
+  <dt id="scales"><a class="permalink" href="#scales"><b>scales</b></a></dt>
+  <dd>One line per screen: <i>IDENTITY SCALE</i> (0.5 to 4).</dd>
+  <dt id="dgpu"><a class="permalink" href="#dgpu"><b>dgpu</b></a></dt>
+  <dd><b>auto</b>, <b>always</b> or <b>never</b>: the choice of the GPU tile
+      (see <b>carbonian-dgpu</b>(1)).</dd>
+  <dt id="no"><a class="permalink" href="#no"><b>no-tmux</b></a></dt>
+  <dd>Only its existence counts. The session terminal is a plain login shell,
+      without tmux.</dd>
+  <dt id="resume"><a class="permalink" href="#resume"><b>resume</b></a></dt>
+  <dd>Settings of <b>carbonian-fresh</b>(1).</dd>
+</dl>
+<p class="Pp">The palette is not kept here: it is the one line of
+    /etc/carbonian/palette, written by <b>carbonian-palette</b>(1).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian</b>(7), <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>NETWATCH.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">NETWATCH.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">NETWATCH.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">netwatch.conf - the network-egress monitor's settings</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/netwatch.conf is read first, then
+    ~/.config/carbonian/netwatch.conf, which wins.</p>
+<p class="Pp">The daemon (<b>carbonian-netwatchd</b>(8)) reads only the system
+    file, once when it starts: restart it after a change. The command
+    (<b>carbonian-netwatch</b>(1)) reads both, each time it runs. The order is
+    when, what, how it looks.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="interfaces"><a class="permalink" href="#interfaces"><b>interfaces
+    all</b></a></dt>
+  <dd>(daemon) Interfaces to capture on, separated by spaces, or all (also those
+      that appear later).</dd>
+  <dt id="loopback"><a class="permalink" href="#loopback"><b>loopback
+    yes</b></a></dt>
+  <dd>(daemon) Capture on lo as well. Needed to see an application's query to a
+      local resolver stub next to the stub's own query out. With no, loopback
+      traffic is not recorded at all.</dd>
+  <dt id="log"><a class="permalink" href="#log"><b>log-dir
+    /var/log/carbonian-netwatch</b></a></dt>
+  <dd>Where the day files are. The daemon writes it; the command reads it.</dd>
+  <dt id="keep"><a class="permalink" href="#keep"><b>keep 30d</b></a></dt>
+  <dd>(daemon) Day files older than this are deleted at start and once a day. A
+      time with a unit: 12h, 30d, 2w.</dd>
+  <dt id="expect"><a class="permalink" href="#expect"><b>expect debian.org
+    carbonian.org pool.ntp.org</b></a></dt>
+  <dd>(command) Names that a report does not flag as unexpected, with their
+      subdomains; <b>*.example.org</b> matches subdomains only. May be given
+      more than once; the lines add up, the user's after the system's. A name
+      outside the list is shown flagged, never hidden.</dd>
+  <dt id="quiet"><a class="permalink" href="#quiet"><b>quiet</b></a></dt>
+  <dd>(command) Names left out of the live view (tail) only, same patterns,
+      repeatable. They stay in the log and in every report. Empty by
+    default.</dd>
+  <dt id="color"><a class="permalink" href="#color"><b>color auto</b></a></dt>
+  <dd>(command) yes, no or auto (colours only on a terminal).</dd>
+</dl>
+<p class="Pp">A bad value is ignored.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/netwatch.conf</i>
+  <br/>
+  <i>~/.config/carbonian/netwatch.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-netwatch</b>(1), <b>carbonian-netwatchd</b>(8)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

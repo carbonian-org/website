@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NETWATCHD(8)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NETWATCHD(8)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NETWATCHD(8)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-netwatchd - the network-egress monitor's daemon</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>systemctl start carbonian-netwatch</b>
+  <br/>
+  <b>/usr/local/lib/carbonian-netwatch/carbonian-netwatchd</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Runs as the system service carbonian-netwatch.service and writes a
+    local log of what leaves the machine. It is a development tool: no package
+    ships it. Use <b>carbonian-netwatch</b>(1) to start, stop and read it.</p>
+<p class="Pp">It reads copies of packets from one read-only AF_PACKET socket
+    (every interface, or those named in netwatch.conf, and the loopback;
+    interfaces without a link header, such as WireGuard and tailscale0, from
+    their IP header) and records:</p>
+<ul class="Bl-bullet">
+  <li>every DNS message (UDP and TCP port 53, mDNS, LLMNR): the question, the
+      answers (A, AAAA, CNAME, HTTPS/SVCB, PTR, MX, TXT and the rest), the
+      resolver, the process that asked, the delay. A query to a local stub such
+      as 127.0.0.53 is marked <b>app-&gt;stub</b> and the resolver's own query
+      out on the network <b>to-network</b>; the process tells which is
+    which;</li>
+  <li>every new connection: the first SYN of a TCP flow, the first UDP packet to
+      a new endpoint (QUIC included), first ICMP and other protocols per
+      destination, with the process id, name, full command line (passwords,
+      tokens and keys masked), user, destination, the name that address was
+      resolved from, and its scope (loopback, lan, multicast, wan). Connections
+      open when it started are listed once as preexisting;</li>
+  <li>the server name in a TLS ClientHello (and in a QUIC v1 Initial, which it
+      decrypts itself), or that the ClientHello is encrypted (ECH); for plain
+      HTTP, the request line and the Host header.</li>
+</ul>
+<p class="Pp">The process is found at capture time: the source port in
+    /proc/net/{tcp,udp}{,6}, then the owner of the socket inode in /proc/*/fd.
+    An address is mapped to a name from the DNS answers seen (their TTL plus ten
+    minutes); a name in the log under <b>name_src</b> <b>dns</b> is a guess,
+    under <b>sni</b> exact.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="PRIVACY"><a class="permalink" href="#PRIVACY">PRIVACY</a></h1>
+<p class="Pp">The log holds names, addresses, ports, process data and the
+    request line of plain HTTP. It never holds a packet payload, a cookie, any
+    header but Host, or a body. The daemon opens no connection of its own, sends
+    nothing, and changes no network configuration, firewall or resolver; it adds
+    no nftables table. Its only sockets are the capture socket and the control
+    socket.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SECURITY"><a class="permalink" href="#SECURITY">SECURITY</a></h1>
+<p class="Pp">The unit runs as root with only CAP_NET_RAW, CAP_SYS_PTRACE and
+    CAP_DAC_READ_SEARCH (to read other users' sockets and command lines in
+    /proc), CAP_CHOWN and CAP_FOWNER (the group and mode of the log); no new
+    privileges; a read-only file system except the log directory; only AF_PACKET
+    and AF_UNIX sockets.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="IMPLEMENTATION"><a class="permalink" href="#IMPLEMENTATION">IMPLEMENTATION</a></h1>
+<p class="Pp">A native program in Rust (devtools/netwatch/netwatchd in the
+    carbonian repository), built for x86-64 and for the Raspberry Pi 2 (armv7,
+    Cortex-A7). A packet that would make it fail is counted and logged as an
+    <b>error</b> event at most once a minute; the daemon goes on.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/etc/systemd/system/carbonian-netwatch.service</i></dt>
+  <dd></dd>
+  <dt><i>/etc/carbonian/netwatch.conf</i></dt>
+  <dd>Read once at start (the system file only).</dd>
+  <dt><i>/var/log/carbonian-netwatch/</i></dt>
+  <dd>Day files YYYY-MM-DD.jsonl, mode 640 root:adm, directory 750 root:adm.
+      Files older than <b>keep</b> are deleted at start and daily.</dd>
+  <dt><i>/run/carbonian-netwatch/control.sock</i></dt>
+  <dd>Group adm, mode 660. Accepts <b>mark TEXT</b> and <b>status</b>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-netwatch</b>(1), <b>netwatch.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

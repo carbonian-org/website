@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>POWER.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">POWER.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">POWER.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">power.conf - which applications run on a laptop's dedicated
+  GPU</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">For a laptop with two GPUs (NVIDIA or AMD next to the Intel).
+    /etc/carbonian/power.conf is read first, then
+    ~/.config/carbonian/power.conf, which wins. One <b>key value</b> per line.
+    The GPU tile of the quick settings (shown only on such a machine) writes
+    ~/.config/carbonian/dgpu, which wins over this file. Applications the
+    launcher starts after a change take it; the ones already open stay where
+    they are.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="dgpu"><a class="permalink" href="#dgpu"><b>dgpu auto</b></a></dt>
+  <dd>The default for the GPU tile:</dd>
+  <dt id="auto"><a class="permalink" href="#auto"><b>auto</b></a></dt>
+  <dd>the dedicated GPU only while the power mode is performance;</dd>
+  <dt id="always"><a class="permalink" href="#always"><b>always</b></a></dt>
+  <dd>every application the launcher starts;</dd>
+  <dt id="never"><a class="permalink" href="#never"><b>never</b></a></dt>
+  <dd>none: the integrated GPU draws everything.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/power.conf</i>
+  <br/>
+  <i>~/.config/carbonian/power.conf</i>
+  <br/>
+  <i>~/.config/carbonian/dgpu</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-dgpu</b>(1), <b>display.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

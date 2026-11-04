@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-CTL(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-CTL(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-CTL(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-ctl - talk to the running carbonian-shell through its
+    control socket</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-ctl</b> <i>VERB</i> [<i>ARGUMENT</i> ...]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-ctl</b> joins its arguments into one line (at most
+    255 characters), writes it to the control socket of
+    <b>carbonian-shell</b>(1), and prints the one-line answer (<b>watch</b> is
+    the exception: it prints a line at each change, until the shell goes). An
+    answer that starts with <b>ok</b> goes to standard output and the exit
+    status is 0. Any other answer goes to standard error and the exit status is
+    1.</p>
+<p class="Pp">The socket is <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>. Most
+    of the panel scripts (<b>carbonian-drawer</b>(1),
+    <b>carbonian-widgets</b>(1) and the like) and every setting tile of the
+    quick settings go through it.</p>
+<section class="Ss">
+<h2 class="Ss" id="Panels"><a class="permalink" href="#Panels">Panels</a></h2>
+<dl class="Bl-tag">
+  <dt id="drawer"><a class="permalink" href="#drawer"><b>drawer</b>,
+    <b>widgets</b>, <b>quick</b>, <b>launcher</b>, <b>hotspot</b>,
+    <b>monitor</b>, <b>overview</b> [<b>open</b>|<b>close</b>]</a></dt>
+  <dd>Open or close that panel. With no argument it is opened, or closed if it
+      is open. Answers <b>ok open</b> or <b>ok closed</b>; <b>error: no session
+      here</b> on the login screen.</dd>
+  <dt id="drawer~2"><a class="permalink" href="#drawer~2"><b>drawer</b>,
+    <b>widgets</b>, <b>quick</b>, <b>launcher</b>, <b>hotspot</b>,
+    <b>monitor</b> <b>reload</b></a></dt>
+  <dd>Start the programs of that panel again: every pane of its tmux session is
+      respawned (<b>tmux respawn-pane -k</b>), the way to see a changed widget
+      without restarting the session. What a pane had open and unsaved is lost.
+      Answers <b>ok reloaded</b>.</dd>
+  <dt id="hotspot"><a class="permalink" href="#hotspot"><b>hotspot
+    reload</b></a></dt>
+  <dd>Read <b>hotspot.conf</b>(5) again. Answers <b>ok reloaded</b>.</dd>
+  <dt id="windows"><a class="permalink" href="#windows"><b>windows</b></a></dt>
+  <dd>One line per mapped window, read only (the window tests use it): <b>ok
+      windows</b> and then <b>win pid=P id=N x=X y=Y w=W h=H fx=X fy=Y fw=W fh=H
+      flags=F app_id=A title=T</b>. The first four are the window's geometry on
+      screen, the next four the window with its frame, F a comma separated list
+      (floating, docked, console, minimized, maximized, fullscreen, screen_term,
+      parent, dialog, frame) or <b>-</b>. <b>minimized</b> is a guest of its own
+      put away (hidden, without the keyboard); <b>console</b> is a docked guest
+      behind its pane's console.</dd>
+  <dt id="state"><a class="permalink" href="#state"><b>state</b></a></dt>
+  <dd>What is open: <b>ok session drawer=0 widgets=0 quick=0 launcher=0
+      overview=0 hotspot=0 monitor=0</b>. The first word after <b>ok</b> is
+      <b>login</b> on the login screen. Each call is a new connection, and so a
+      wakeup of the compositor: a program that must know, all the time, whether
+      its panel is shown uses <b>watch</b> instead of asking every second.</dd>
+  <dt id="watch"><a class="permalink" href="#watch"><b>watch</b></a></dt>
+  <dd>The same line as <b>state</b>, then again each time it changes, one line
+      at a time, on a connection that stays open. The first line comes at once,
+      so a client never has to ask <b>state</b> as well. After that a line comes
+      only when at least one field differs from the last line sent on this
+      connection (a panel or the overview opened or closed, the login screen
+      gave way to the session); nothing comes while nothing changes, so the
+      shell is not woken by a quiet watcher. The lines are in the <b>state</b>
+      format, each ended by a newline, at most 159 characters, and always start
+      with <b>ok</b>. Every field is there in every line: read the whole line,
+      not a difference. A panel counts as open from the moment it starts to
+      slide in until it starts to slide out.</dd>
+</dl>
+<dl class="Bl-tag">
+  <dt></dt>
+  <dd>The client ends it by closing its end of the socket. Anything it writes
+      after the <b>watch</b> line is read and dropped. The shell closes it when
+      it exits, or when the client does not read and its socket buffer is full
+      (the line could not be written whole); in both cases the client sees end
+      of file and may connect again. A shell older than 0.24.64 answers
+      <b>watch</b> with an <b>error: unknown</b> line and closes: a client falls
+      back to asking <b>state</b> then.</dd>
+  <dt></dt>
+  <dd><b>carbonian-ctl watch</b> prints the lines as they come and runs until
+      the shell closes the connection or it is killed.</dd>
+</dl>
+<dl class="Bl-tag">
+  <dt id="describe"><a class="permalink" href="#describe"><b>describe</b></a></dt>
+  <dd>Every verb, its arguments, a line of help, its tier (<b>read</b>,
+      <b>change</b>, or <b>confirm</b>: a person should say yes first) and what
+      it does with no argument, as JSON. It does not need a running shell: the
+      table is built into <b>carbonian-ctl</b> (and checked against the shell by
+      its tests). <b>carbonian-mcp</b>(1) makes its tools from it.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Looks"><a class="permalink" href="#Looks">Looks</a></h2>
+<dl class="Bl-tag">
+  <dt id="palette"><a class="permalink" href="#palette"><b>palette</b></a></dt>
+  <dd>Read the palette again (<b>carbonian-palette</b>(1) does this after a
+      change).</dd>
+  <dt id="filter"><a class="permalink" href="#filter"><b>filter</b>
+    [<i>NAME</i>|<b>next</b>|<b>toggle</b>|<b>reload</b>]</a></dt>
+  <dd>The colour filter. <i>NAME</i> is a filter of <b>filters.conf</b>(5)
+      (<b>off</b>, <b>grayscale</b>, <b>eink</b>, <b>sepia</b>, <b>invert</b>
+      and your own). <b>toggle</b> switches between off and grayscale.
+      <b>reload</b> reads the file again. Answers <b>ok NAME</b> or, when the
+      wlroots build has no colour filter, <b>unavailable NAME</b>. The choice is
+      kept in ~/.config/carbonian/filter.</dd>
+  <dt id="style"><a class="permalink" href="#style"><b>style</b>
+    [<i>NAME</i>|<b>next</b>|<b>toggle</b>|<b>reload</b>]</a></dt>
+  <dd>The style (scanlines, mask, vignette, glow, curve, shader) of
+      <b>style.conf</b>(5). <b>toggle</b> switches between off and crt. With a
+      style on, the answer lists the values in use: <b>ok phosphor glow=30%
+      boost=118% curve=0%</b>, with <b>shader=NAME</b> and <b>error=TEXT</b>
+      added when a user shader is in use or failed.</dd>
+  <dt id="night"><a class="permalink" href="#night"><b>night</b>
+    [<b>on</b>|<b>off</b>|<b>auto</b>|<b>toggle</b>|<b>next</b>]
+    [<i>KELVIN</i>]</a></dt>
+  <dd>The night light. <i>KELVIN</i> is 1500 to 6500. Answers <b>ok MODE KELVIN
+      FROM TO</b> (for example <b>ok auto 3200 20:00 06:30</b>).</dd>
+  <dt id="animations"><a class="permalink" href="#animations"><b>animations</b>
+    [<b>normal</b>|<b>fast</b>|<b>reduced</b>|<b>off</b>|<b>next</b>]</a></dt>
+  <dd>How much animation there is. The curve is in
+    <b>animations.conf</b>(5).</dd>
+  <dt id="hints"><a class="permalink" href="#hints"><b>hints</b>
+    [<b>on</b>|<b>off</b>]</a></dt>
+  <dd>The key hints shown when Super is held alone.</dd>
+  <dt id="vr"><a class="permalink" href="#vr"><b>vr home</b>
+    [<b>on</b>|<b>off</b>|<b>recenter</b>|<b>scale</b> <i>WIDTH</i>|<b>play</b>
+    [<i>MODE</i>] <i>FILE</i>|<b>stop</b>|<b>view</b> [<b>--real</b>]
+    <i>FILE</i>|<b>pin</b>|<b>unpin</b>|<b>mode</b> [<i>MODE</i>]|<b>mouse</b>
+    [<b>on</b>|<b>off</b>|<b>toggle</b>]|<b>reload</b>|<b>animate</b>
+    <i>WORDS</i>|<b>open</b> <i>COMMAND</i>]</a></dt>
+  <dd>The shell in VR: the main terminal as a curved panel in the headset over a
+      floor in the palette (carbonian-vr-home). <b>recenter</b> puts it back in
+      front of the head, <b>scale</b> sets its width in metres. <b>play</b>
+      shows a video in the headset only (never on the desktop): <i>MODE</i> is
+      <b>auto</b> (from the name and the shape), <b>flat</b> (a cinema screen),
+      <b>panel</b>, <b>360</b>, <b>360tb</b> (one picture per eye, top and
+      bottom), <b>180</b> (side by side) or <b>180mono</b>; the mouse's left
+      button pauses, the wheel seeks, the right button goes back to the home.
+      <b>stop</b> ends it. <b>view</b> shows a 3D file (OBJ with its MTL
+      colours, STL, PLY) as an object in the home, fitted into half a metre
+      (<b>--real</b>: its units are metres): the mouse's drag turns it, the
+      wheel sizes it, the right button takes it away; a controller's grip holds
+      it, both grips size it. <b>pin</b> makes the last model touched a
+      decoration (the mouse and the grip leave it alone; a grip held a second,
+      or the middle button, or <b>unpin</b>, lets it loose). The models stay
+      where they were put, in ~/.config/carbonian/vr-scene.conf. <b>animate</b>
+      <i>WORDS</i> animates the last model touched: <b>spin 30deg/s</b>
+      [<b>x</b>|<b>y</b>|<b>z</b>], <b>bob 5cm 4s</b>, <b>move</b> <i>DX DY DZ
+      PERIOD</i>, <b>pulse 10% 2s</b>, <b>orbit</b> <i>A PERIOD</i> [<b>ecc</b>,
+      <b>peri</b>, <b>tilt</b>, <b>node</b>, <b>phase</b>, <b>around</b>
+      <i>NAME</i>], <b>path</b> <i>PERIOD X Y Z ...</i> [<b>bounce</b>]
+      [<b>face</b>], <b>stop</b> (periods in s, min, h, d, y; the scene file's
+      comment, in carbonian-vr-home's scene.rs, says them all, with <b>name</b>,
+      <b>glow</b>, <b>sunlit</b>, <b>scenery</b> and textures);
+      <b>animation_speed</b> in <b>vr-home.conf</b>(5) runs them all faster,
+      slower or not at all. <b>open</b> <i>COMMAND</i> runs it, and its window
+      (the next new one, within 20 seconds) shows in VR, beside the panel last
+      typed in. A window also goes to VR when its process is a VR terminal's (or
+      one it started), when it comes while the mouse is in VR (exclusive, or
+      hybrid with the mouse there: an app already running that opens the window,
+      as VS Code does, included), or when it is a dialog of a window in VR; not
+      Carbonian's own windows, nor a dialog of a window on the screens.
+      <b>mode</b> [<b>hybrid</b>|<b>exclusive</b>|<b>auto</b>|<b>toggle</b>]
+      sets how the home shares the machine (see <b>vr.conf</b>(5) <b>mode</b>);
+      <b>mouse</b> [<b>on</b>|<b>off</b>|<b>toggle</b>], in hybrid, puts the
+      mouse in VR or back on the screens (Super+Esc does the same; in exclusive
+      it gives the screen back). The home opens in hybrid with the mouse on the
+      screens (<b>mouse_start</b> in <b>vr.conf</b>(5) changes that): Super+Esc
+      (or <b>mouse on</b>) takes it into VR. <b>reload</b> reads
+      <b>vr-home.conf</b>(5) again (the home also does as soon as the file
+      changes).</dd>
+  <dt id="vr~2"><a class="permalink" href="#vr~2"><b>vr</b>
+    [<b>on</b>|<b>off</b>]</a></dt>
+  <dd>VR mode: while on (a VR session runs; the XR runtime's session hook says
+      so), the desktop is drawn, and its apps let draw, at <b>vr.conf</b>(5)'s
+      <b>desktop_rate</b> only (10 Hz).</dd>
+  <dt id="dnd"><a class="permalink" href="#dnd"><b>dnd</b>
+    [<b>on</b>|<b>off</b>|<b>toggle</b>]</a></dt>
+  <dd>Do not disturb: notifications are not shown as toasts (critical ones still
+      are).</dd>
+  <dt id="toasts"><a class="permalink" href="#toasts"><b>toasts</b>
+    [<b>top</b>|<b>bottom</b>|<b>pile</b>|<b>queue</b>|<b>next</b>]</a></dt>
+  <dd>Where toasts appear and whether they pile up or wait their turn. Answers
+      <b>ok top pile</b>.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Screens"><a class="permalink" href="#Screens">Screens</a></h2>
+<dl class="Bl-tag">
+  <dt id="display"><a class="permalink" href="#display"><b>display</b>
+    [<b>extend</b>|<b>mirror</b>|<b>internal</b>|<b>external</b>|<b>next</b>]</a></dt>
+  <dd>How several screens are used. With no argument it only reports: <b>ok
+      extend screens=2 *eDP-1:on@1920x1080 HDMI-A-1:on@1920x1080</b> (the main
+      screen is marked with a star).</dd>
+  <dt id="display~2"><a class="permalink" href="#display~2"><b>display primary
+    </b><i>NAME</i></a></dt>
+  <dd>Make that screen the main one (the one with the status line and the
+      panels); <b>auto</b> lets the shell choose. The choice is kept per set of
+      connected screens in ~/.config/carbonian/displays.</dd>
+  <dt id="pointer"><a class="permalink" href="#pointer"><b>pointer</b></a></dt>
+  <dd>Where the pointer is, in the layout's pixels (<b>ok pointer X Y</b>).
+      Read-only: for tests, and to check where a touch screen puts it.</dd>
+  <dt id="screen"><a class="permalink" href="#screen"><b>screen</b>
+    [<b>list</b>]</a></dt>
+  <dd>Tell the virtual screens (made by <b>screen add</b>), one line each:
+      <b>screen tablet 1280x800@1920,0 right-of=eDP-1 scale=1 on</b> (name,
+      size, place in the layout, the screen it was put beside, scale, on or
+      off).</dd>
+  <dt id="screen~2"><a class="permalink" href="#screen~2"><b>screen add
+    </b><i>NAME</i><b> </b><i>WxH</i><b> [right-of </b><i>OUTPUT</i><b>] [scale
+    </b><i>S</i><b>]</b></a></dt>
+  <dd>Make a virtual screen of that size in pixels (64 to 8192): an output the
+      compositor draws but no monitor shows, for a phone or a tablet used as one
+      more screen. It is a screen like the others: in extend mode it has a
+      terminal of its own, and windows move to it. It goes to the right of
+      <i>OUTPUT</i> (a screen's name, as <b>display</b> lists it), or after the
+      last screen. If <i>NAME</i> is a name or a device id in
+      <b>screens.conf</b>(5), that line gives the place and the scale the
+      command does not. Answers <b>ok added tablet 1280x800</b>.</dd>
+  <dt id="screen~3"><a class="permalink" href="#screen~3"><b>screen remove
+    </b><i>NAME</i></a></dt>
+  <dd>Take a virtual screen away; its windows go to the main screen.</dd>
+  <dt id="scale"><a class="permalink" href="#scale"><b>scale</b> [<i>SCREEN</i>]
+    [<i>1</i>|<i>1.25</i>|<i>1.5</i>|<i>1.75</i>|<i>2</i>|<b>next</b>]</a></dt>
+  <dd>The scale of a screen (the one in use if none is named). Any number from
+      0.5 to 4 is taken; <b>next</b> goes to the next step that gives a whole
+      number of logical pixels. Answers <b>ok NAME SCALE</b>.</dd>
+  <dt id="power"><a class="permalink" href="#power"><b>power</b>
+    [<b>on</b>|<b>off</b>]</a></dt>
+  <dd>Turn the screens off and on again without losing the layout (what
+      <b>carbonian-idle</b>(1) does).</dd>
+  <dt id="caps"><a class="permalink" href="#caps"><b>caps</b></a></dt>
+  <dd>What the machine gives the shell: <b>ok renderer=gles2 explicit-sync=yes
+      colour-transform=yes
+      screens=NAME:WxH@HZ:scaleS:gammaN:vrr-yes:internal:on,...</b> Used by
+      <b>carbonian-hwcheck</b>(1) and <b>carbonian-survey</b>(1).</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Session"><a class="permalink" href="#Session">Session</a></h2>
+<dl class="Bl-tag">
+  <dt id="lock"><a class="permalink" href="#lock"><b>lock</b></a></dt>
+  <dd>Lock the session (runs <b>carbonian-lock</b>(1)). Answers <b>ok
+      locking</b> or <b>ok locked</b>.</dd>
+  <dt id="idle"><a class="permalink" href="#idle"><b>idle</b>
+    [<b>on</b>|<b>off</b>|<b>toggle</b>]</a></dt>
+  <dd><b>off</b> means stay awake: nothing locks and the screens stay on.
+      Answers <b>ok on</b> (idle actions happen) or <b>ok off</b>. The choice is
+      kept in ~/.config/carbonian/idle.</dd>
+  <dt id="shot"><a class="permalink" href="#shot"><b>shot</b></a></dt>
+  <dd>Start the area picker of the Print key (see
+    <b>carbonian-shot</b>(1)).</dd>
+  <dt id="space"><a class="permalink" href="#space"><b>space</b></a></dt>
+  <dd>Send the docked app that has the keyboard to a space of its own, or bring
+      it back into its pane's place, as Super+M does. Answers <b>ok</b> or an
+      error when no docked app has the keyboard.</dd>
+  <dt id="rules"><a class="permalink" href="#rules"><b>rules</b>
+    [<b>reload</b>]</a></dt>
+  <dd>Read <b>rules.conf</b>(5) again (windows already open are left alone).
+      Answers <b>ok N rules</b>.</dd>
+  <dt id="rename"><a class="permalink" href="#rename"><b>rename</b>
+    [<i>NAME</i>]</a></dt>
+  <dd>Rename the current tab (the tmux window of the terminal in use) to
+      <i>NAME</i>, the rest of the line, which turns off its automatic naming.
+      Without a name, open the rename prompt in the status line (see
+      <b>carbonian-rename</b>(1)).</dd>
+  <dt id="tabs"><a class="permalink" href="#tabs"><b>tabs reload</b></a></dt>
+  <dd>Read <b>tabs.conf</b>(5) again, at once (otherwise it is read at the next
+      new window).</dd>
+</dl>
+<p class="Pp">While the session is locked, the panel verbs, palette, dnd,
+    toasts, animations, hints and display answer <b>error: locked</b>.</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="XDG_RUNTIME_DIR"><a class="permalink" href="#XDG_RUNTIME_DIR"><b>XDG_RUNTIME_DIR</b></a></dt>
+  <dd>Where the socket is.</dd>
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>Another socket path (the login screen's, for one).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<dl class="Bl-tag">
+  <dt>0</dt>
+  <dd>The shell answered <b>ok</b>.</dd>
+  <dt>1</dt>
+  <dd>The shell answered with an error or another word (for example
+      <b>unavailable</b>).</dd>
+  <dt>2</dt>
+  <dd>No verb given, or neither <b>XDG_RUNTIME_DIR</b> nor
+      <b>CARBONIAN_SHELL_SOCK</b> is set.</dd>
+  <dt>3</dt>
+  <dd>No carbonian-shell at the socket.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-ctl state
+carbonian-ctl widgets
+carbonian-ctl filter sepia
+carbonian-ctl night on 3200
+carbonian-ctl display primary HDMI-A-1</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i></dt>
+  <dd>The control socket.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-shell</b>(1), <b>carbonian</b>(7),
+    <b>filters.conf</b>(5), <b>style.conf</b>(5), <b>tabs.conf</b>(5),
+    <b>carbonian-state</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

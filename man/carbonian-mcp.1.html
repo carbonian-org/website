@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-MCP(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-MCP(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-MCP(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-mcp - Carbonian's desktop and utilities as an MCP
+    server, for a model to use</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-mcp</b> [<b>--list</b>|<b>--version</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-mcp</b> speaks the Model Context Protocol (JSON-RPC
+    2.0, one message per line) on standard input and output, the way a model
+    client starts it. Its tools are every verb of <b>carbonian-ctl</b>(1), made
+    at start from <b>carbonian-ctl describe</b> (named <b>ctl_</b><i>VERB</i>,
+    the arguments in one string), and a chosen set of the system's utilities:
+    the machine's status, the volume (<b>wpctl</b>), the network (<b>nmcli</b>),
+    the backlight, the palette (<b>carbonian-palette</b>(1)), a notification,
+    the apps and opening them (on the desktop or in the VR home), opening a
+    file, a 3D model (<b>carbonian-view3d</b>), the VR runtime, a picture of the
+    screens (<b>grim</b>), manual pages and suspend; and the house's devices of
+    <b>carbonian-home</b>(1): its air conditioners and TVs, and the scenes of
+    <b>home.conf</b>(5).</p>
+<p class="Pp">A package adds tools for its own command line with a file
+    <b>/usr/share/carbonian/mcp/</b><i>PACKAGE</i><b>.json</b> (and a person
+    with one in <i>~/.local/share/carbonian/mcp/</i>): each entry names the
+    program, the arguments as a template (<b>{x}</b>, <b>{x*}</b> split into
+    words, <b>{x:LITERAL}</b> when x is given), the JSON Schema of its input and
+    a tier. A tool is offered only when its program is installed, and
+    <b>carbonian_packages</b> lists the carbonian packages of the machine with
+    the tools each gives.</p>
+<p class="Pp">Each tool has a tier, written at the end of its description and in
+    its annotations: <b>read</b> only tells, <b>change</b> can be put back by
+    the same tool, and <b>confirm</b> needs a person's yes before it runs (the
+    client asks, as it does for any tool marked destructive).</p>
+<p class="Pp">Its resources are <b>carbonian://state</b>,
+    <b>carbonian://windows</b>, <b>carbonian://caps</b>,
+    <b>carbonian://verbs</b> and <b>man://</b><i>NAME</i><b>.</b><i>SECTION</i>
+    for every manual page of a carbonian package.</p>
+<p class="Pp">Programs are run with their arguments as given, never through a
+    shell, and stopped when they take too long. Errors and every call made go to
+    standard error.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>--list</b></a></dt>
+  <dd>Print the tools, one per line: the name and the tier.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the version.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_MCP_DIRS"><a class="permalink" href="#CARBONIAN_MCP_DIRS"><b>CARBONIAN_MCP_DIRS</b></a></dt>
+  <dd>The directories of the packages' files, colon separated, in place of the
+      two above.</dd>
+  <dt id="CARBONIAN_CTL"><a class="permalink" href="#CARBONIAN_CTL"><b>CARBONIAN_CTL</b></a></dt>
+  <dd>The carbonian-ctl to run (default: the one in PATH).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">In Claude Code:</p>
+<p class="Pp"></p>
+<pre>claude mcp add --scope user carbonian -- carbonian-mcp
+</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/usr/share/carbonian/mcp/*.json</i></dt>
+  <dd>The tools the packages declare.</dd>
+  <dt><i>~/.local/share/carbonian/mcp/*.json</i></dt>
+  <dd>A person's own.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian</b>(7), <b>carbonian-ctl</b>(1),
+    <b>carbonian-shell</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

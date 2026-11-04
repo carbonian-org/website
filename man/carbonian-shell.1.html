@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SHELL(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SHELL(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SHELL(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-shell - the Carbonian Wayland compositor</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-shell</b> [<b>-d</b>] [<b>-g</b>] [<b>-t</b>
+    <i>SESSION</i>] [<b>-s</b> <i>COMMAND</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-shell</b> is the compositor of Carbonian, built on
+    wlroots. It is not started by hand: the login screen starts it (through
+    <b>carbonian-greeter</b>(1)) and the session starts it again (through
+    <b>carbonian-session</b>(1)).</p>
+<p class="Pp">It draws one terminal, a foot window running a tmux session, and
+    docks graphical applications into the panes of that session. Spaces are tmux
+    windows. The drawer, the widgets, the quick settings, the launcher, the hot
+    spot and the hardware monitor are terminals on tmux sessions of their own
+    that the shell slides over the screen. See <b>carbonian</b>(7) for the whole
+    picture.</p>
+<p class="Pp">It reads the settings in <b>carbonian</b>(7) under CONFIGURATION,
+    and is controlled at run time with <b>carbonian-ctl</b>(1).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="s"><a class="permalink" href="#s"><b>-s <i>COMMAND</i></b></a></dt>
+  <dd>Run <i>COMMAND</i> (through the shell) as the session terminal.</dd>
+  <dt id="t"><a class="permalink" href="#t"><b>-t <i>SESSION</i></b></a></dt>
+  <dd>The tmux session the compositor owns. It creates the session before the
+      terminal starts and follows it.</dd>
+  <dt id="g"><a class="permalink" href="#g"><b>-g</b></a></dt>
+  <dd>Greeter mode: the graphical login screen, for greetd.</dd>
+  <dt id="d"><a class="permalink" href="#d"><b>-d</b></a></dt>
+  <dd>Debug logging.</dd>
+  <dt id="h"><a class="permalink" href="#h"><b>-h</b></a></dt>
+  <dd>Print the usage.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="WLR_DRM_DEVICES"><a class="permalink" href="#WLR_DRM_DEVICES"><b>WLR_DRM_DEVICES</b></a></dt>
+  <dd>Which GPUs it drives (set by the session script from
+      <b>display.conf</b>(5)).</dd>
+  <dt id="WLR_RENDERER"><a class="permalink" href="#WLR_RENDERER"><b>WLR_RENDERER</b></a></dt>
+  <dd>Force a wlroots renderer. Without it GLES2 is used and pixman is the
+      fallback.</dd>
+  <dt id="XKB_DEFAULT_LAYOUT"><a class="permalink" href="#XKB_DEFAULT_LAYOUT"><b>XKB_DEFAULT_LAYOUT</b></a></dt>
+  <dd>The keyboard layout (and the other XKB_DEFAULT_* variables), set by the
+      session script from /etc/default/keyboard.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/etc/carbonian/*.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/carbonian/*.conf</i></dt>
+  <dd>The settings it reads: animations.conf, filters.conf, hotspot.conf,
+      input.conf, layout.conf, rules.conf, style.conf, wallpaper.conf, and the
+      width line of drawer.conf. The user's file wins.</dd>
+  <dt><i>~/.config/carbonian/</i></dt>
+  <dd>The state it keeps (see <b>carbonian-state</b>(5)).</dd>
+  <dt><i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i></dt>
+  <dd>The control socket.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DEBUGGING"><a class="permalink" href="#DEBUGGING">DEBUGGING</a></h1>
+<p class="Pp">Touching one of these files turns a probe on; the output goes to
+    the journal (<b>journalctl --user -t carbonian-session</b>):
+    <i>/tmp/carbonian-debug-commits</i>, <i>-frames</i>, <i>-slide</i>,
+    <i>-geometry</i>, <i>-toasts</i>, <i>-startup</i>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian</b>(7), <b>carbonian-ctl</b>(1),
+    <b>carbonian-session</b>(1), <b>carbonian-rescue</b>(8)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

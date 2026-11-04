@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VIEW(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VIEW(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VIEW(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-view - images and Markdown in the terminal, drawn with
+    sixel</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-view</b> <i>FILE</i> [<i>FILE</i>...]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Shows images and Markdown files in the terminal (foot, and tmux
+    3.8) as sixel pictures, on the alternate screen like <b>less</b>(1): nothing
+    enters tmux's scrollback, and the page is drawn again when the pane is
+    resized.</p>
+<p class="Pp">An image (png, jpg, gif, webp, bmp, tiff) is one page, fitted to
+    the window keeping its proportion (it also enlarges, up to four times),
+    centred, with a line that says the format, the size in pixels, the size of
+    the file and the size shown. A Markdown file is a run of pages: the text
+    drawn by <b>glow</b>(1) at the window's width, and each local image of the
+    file (<b>![alt](path)</b>, relative to the file) on a page of its own, where
+    it would be. An image on the web (an http or https URL, in the file or on
+    the command line) is fetched only after you say so: the page asks (<b>y</b>
+    this image, <b>s</b> this site for this run, <b>a</b> this site always,
+    <b>n</b> not now), and see <b>view.conf</b>(5). Another kind of link or a
+    missing file stays in the text. Without glow the text is shown as it is.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="Right,"><a class="permalink" href="#Right,">Right, n</a></dt>
+  <dd>next page</dd>
+  <dt id="Left,"><a class="permalink" href="#Left,">Left, p</a></dt>
+  <dd>previous page</dd>
+  <dt id="Down,"><a class="permalink" href="#Down,">Down, j / Up, k</a></dt>
+  <dd>a line of text</dd>
+  <dt id="Space,"><a class="permalink" href="#Space,">Space, PgDn / b,
+    PgUp</a></dt>
+  <dd>a screen of text; Space goes on to the next page at the end</dd>
+  <dt id="g,"><a class="permalink" href="#g,">g, G</a></dt>
+  <dd>first, last page</dd>
+  <dt id="q,"><a class="permalink" href="#q,">q, Esc</a></dt>
+  <dd>leave</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="3D_PLOTS"><a class="permalink" href="#3D_PLOTS">3D
+  PLOTS</a></h1>
+<p class="Pp">A 3D plot made by <b>carbonian-notebook</b> (a matplotlib figure:
+    its picture has a <i>.fig3d</i> file beside it) can be turned in the viewer.
+    The page says <b>Enter: turn the 3D plot</b>; Enter grabs it, and until it
+    is let go the keys are the plot's, not the pages'. The picture is drawn
+    again at each new view; keys and mouse events that arrive together are added
+    up and drawn as one frame. Every frame has the full size and replaces the
+    last one only when it is done.</p>
+<dl class="Bl-tag">
+  <dt id="Arrows,"><a class="permalink" href="#Arrows,">Arrows, h j k l</a></dt>
+  <dd>turn: left and right change the azimuth, up and down the elevation (5
+      degrees a key)</dd>
+  <dt id="Mouse"><a class="permalink" href="#Mouse">Mouse drag, wheel</a></dt>
+  <dd>drag with the left button to turn, the wheel zooms (the terminal must
+      report the mouse; tmux needs the pane's program to ask for it, which it
+      does)</dd>
+  <dt>+, -</dt>
+  <dd>zoom in, out</dd>
+  <dt id="r"><a class="permalink" href="#r">r</a></dt>
+  <dd>back to the view the figure had</dd>
+  <dt id="a"><a class="permalink" href="#a">a</a></dt>
+  <dd>spin by itself (any key turns it off again with <b>a</b>)</dd>
+  <dt id="Esc,"><a class="permalink" href="#Esc,">Esc, Enter</a></dt>
+  <dd>let go: the arrows change pages again</dd>
+  <dt id="q"><a class="permalink" href="#q">q</a></dt>
+  <dd>leave the viewer</dd>
+</dl>
+<p class="Pp">Only a <i>.fig3d</i> of your own, not writable by others nor by a
+    group that is not yours, is opened, because it is a pickle and a pickle runs
+    code. R figures and the pictures saved in a notebook file have no
+    <i>.fig3d</i> and stay pictures.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_MPLSIXEL_COLORS"><a class="permalink" href="#CARBONIAN_MPLSIXEL_COLORS"><b>CARBONIAN_MPLSIXEL_COLORS</b></a></dt>
+  <dd>colours of the sixel picture (256).</dd>
+  <dt id="CARBONIAN_MPLSIXEL_PANE"><a class="permalink" href="#CARBONIAN_MPLSIXEL_PANE"><b>CARBONIAN_MPLSIXEL_PANE</b></a></dt>
+  <dd>WxH pixels: the box a picture is fitted to, instead of the pane's size
+      minus the two status rows (to test a smaller pane; the same variable as
+      for the matplotlib backend).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>view.conf</b>(5), <b>carbonian-notebook</b>(1), <b>glow</b>(1),
+    <b>tmux</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date"></td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

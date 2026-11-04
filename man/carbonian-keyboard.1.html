@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-KEYBOARD(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-KEYBOARD(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-KEYBOARD(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-keyboard - Carbonian's RGB keyboard</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-keyboard</b> [<b>--list</b> | <b>--release</b> |
+    <b>--help</b> | <b>--version</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-keyboard</b> takes over the lighting of the Corsair
+    K68 RGB plugged in and paints every key in the palette's colour (see
+    <b>keyboard.conf</b>(5)). With its lighting taken over, the keyboard leaves
+    two keys to the software, and this program does them:</p>
+<dl class="Bl-tag">
+  <dt id="the"><a class="permalink" href="#the"><b>the brightness
+    key</b></a></dt>
+  <dd>steps 100%, 66%, 33% and off;</dd>
+  <dt id="the~2"><a class="permalink" href="#the~2"><b>the padlock</b></a></dt>
+  <dd>locks the Windows key: the system stops seeing it, and it turns
+      <b>lock-color</b>; pressed again, it unlocks it.</dd>
+</dl>
+<p class="Pp">Both are remembered across replugs and reboots. Every other key
+    types as before, the ABNT2 keys and the media and volume keys included. A
+    palette change, or an edit of either keyboard.conf, repaints the keyboard
+    within a second.</p>
+<p class="Pp">It drives the keyboard through /dev/hidraw only, and writes
+    nothing to the keyboard's memory: unplugging it gives back the keyboard's
+    own lighting and keys. The udev rule 70-carbonian-keyboard.rules gives the
+    keyboard's nodes to the user at the seat and starts the user unit
+    <b>carbonian-keyboard.service</b> when it is plugged in; the program exits
+    when it is unplugged.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>--list</b></a></dt>
+  <dd>The keyboards this machine has, and their /dev/hidraw nodes.</dd>
+  <dt id="release"><a class="permalink" href="#release"><b>--release</b></a></dt>
+  <dd>Gives the keyboard back its own lighting and keys (hardware mode), as
+      unplugging it does. Stop the service first (<b>systemctl --user stop
+      carbonian-keyboard</b>), or it keeps running over it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/keyboard.conf</i>
+  <br/>
+  <i>~/.config/carbonian/keyboard.conf</i>
+  <br/>
+  <i>~/.local/state/carbonian/keyboard</i>
+  <br/>
+  <i>/usr/lib/systemd/user/carbonian-keyboard.service</i>
+  <br/>
+  <i>/usr/lib/udev/rules.d/70-carbonian-keyboard.rules</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>keyboard.conf</b>(5), <b>carbonian-palette</b>(1),
+    <b>carbonian-deck</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

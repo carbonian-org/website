@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN(7)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN(7)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN(7)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian - a Wayland and tmux centred Linux distribution</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Carbonian is a Linux distribution based on Debian 13 (trixie),
+    built around tmux and a compositor of its own. It is Wayland only (no X11
+    applications unless one is evaluated case by case), collects no telemetry
+    (the hardware survey is opt-in: <b>carbonian-survey</b>(1)), and is built
+    once per architecture, with features switched on by what the machine has. It
+    is published as private Debian archives for x86-64 and for the Raspberry Pi
+    2 (armhf, rebuilt for Cortex-A7), which stays supported even where parts
+    cannot run.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="THE_PIECES"><a class="permalink" href="#THE_PIECES">THE
+  PIECES</a></h1>
+<dl class="Bl-tag">
+  <dt id="carbonian"><a class="permalink" href="#carbonian"><b>carbonian-shell</b>(1)</a></dt>
+  <dd>The compositor, written in C on wlroots. It draws one full-screen
+      terminal, a foot window attached to the tmux session <b>carbonian</b>, and
+      docks graphical applications into the panes of that session. A space is a
+      tmux window; moving between spaces slides the screen. Gestures use three
+      fingers on a touchpad. The login screen is the same program in greeter
+      mode (<b>carbonian-greeter</b>(1)), and <b>carbonian-session</b>(1) starts
+      the session after the login.</dd>
+  <dt id="Panels"><a class="permalink" href="#Panels">Panels</a></dt>
+  <dd>The drawer, the widgets, the quick settings, the launcher, the hot spot
+      and the hardware monitor are terminals on tmux sessions of their own
+      (named <b>drawer</b>, <b>widgets</b>, <b>quick</b>, <b>launcher</b>,
+      <b>hotspot</b> and <b>monitor</b>), which the compositor slides over the
+      screen. A shell script per panel starts the session and asks the
+      compositor to show it: <b>carbonian-drawer</b>(1),
+      <b>carbonian-widgets</b>(1), <b>carbonian-quick</b>(1),
+      <b>carbonian-launch</b>(1), <b>carbonian-hotspot</b>(1),
+      <b>carbonian-monitor</b>(1). The launcher's picker is
+      <b>carbonian-launcher</b>(1) (Rust, nucleo), which sleeps while the panel
+      is hidden. A program that exits in a panel is started again by
+      <b>carbonian-respawn</b>(1).</dd>
+  <dt id="The"><a class="permalink" href="#The">The control socket</a></dt>
+  <dd><b>carbonian-shell</b>(1) listens on
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>; <b>carbonian-ctl</b>(1)
+      sends it one line and prints the answer. Everything the quick settings
+      change, and everything that can be done from a script, goes through
+    it.</dd>
+  <dt id="The~2"><a class="permalink" href="#The~2">The quick settings
+    and</a></dt>
+  <dd><b>carbonian-tweaks</b>(1) The quick settings are a panel of tiles (Wi-Fi,
+      palette, screens, night light, colour filter, style, ...). Its
+      &quot;more&quot; action opens carbonian-tweaks, one screen for the
+      settings of the conf files, built from schemas in
+      /usr/share/carbonian/tweaks.</dd>
+  <dt id="The~3"><a class="permalink" href="#The~3">The status line, tray and
+    notifications</a></dt>
+  <dd>The tmux status line is Carbonian's (/etc/tmux.conf, the helpers
+      tmux-status, tmux-menus and tmux-switch in /usr/lib/carbonian).
+      <b>carbonian-tray</b>(1) puts the StatusNotifier icons in it as glyphs.
+      <b>carbonian-notify</b>(1) is the notification server and the top slot of
+      the drawer.</dd>
+  <dt id="Palettes"><a class="permalink" href="#Palettes">Palettes</a></dt>
+  <dd>All colours come from one palette (see <b>carbonian-palettes</b>(5)): the
+      console, the compositor, the login screen, foot, tmux, btop, vim, the GTK
+      theme and the lock. <b>carbonian-palette</b>(1) chooses it. Applications
+      that use the terminal's 16 ANSI colours follow it for free; every palette
+      makes ANSI magenta its accent.</dd>
+  <dt id="Colour"><a class="permalink" href="#Colour">Colour filters, styles,
+    night light</a></dt>
+  <dd>Three independent looks over everything the screens show. A colour filter
+      is a matrix on the colours (grey, e-ink, sepia, invert, your own:
+      <b>filters.conf</b>(5)). A style is scanlines, a tube mask, a vignette, a
+      glow, a curved screen or a shader (see <b>style.conf</b>(5)). The night
+      light changes the colour temperature (<b>carbonian-ctl night</b>). The
+      filter and the style need Carbonian's wlroots build (a patch to the GLES2
+      renderer); without it they answer <b>unavailable</b>.</dd>
+  <dt id="Wallpapers"><a class="permalink" href="#Wallpapers">Wallpapers</a></dt>
+  <dd>The overview shows a grey pattern coloured by the palette
+      (<b>wallpaper.conf</b>(5)).</dd>
+  <dt id="Window"><a class="permalink" href="#Window">Window rules</a></dt>
+  <dd><b>rules.conf</b>(5) says what happens to an application's window when it
+      opens: its own space, full screen, or minimized in its pane's
+    console.</dd>
+  <dt id="Idle"><a class="permalink" href="#Idle">Idle and power</a></dt>
+  <dd><b>carbonian-idle</b>(1) locks and turns the screens off after a time and
+      can run a screensaver; <b>carbonian-lock</b>(1) and
+      <b>carbonian-suspend</b>(1) lock and sleep; <b>carbonian-rescue</b>(8) is
+      the way out of a hung graphics session (Ctrl+Alt+Backspace).</dd>
+  <dt id="GPUs"><a class="permalink" href="#GPUs">GPUs</a></dt>
+  <dd><b>display.conf</b>(5) says which GPUs the compositor drives;
+      <b>carbonian-dgpu</b>(1) runs a program on a laptop's dedicated GPU, and
+      <b>carbonian-gpu-driver</b>(1) chooses the NVIDIA driver.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">The shell's own shortcuts (hold Super alone for a moment to see
+    them on screen):</p>
+<table class="tbl">
+  <tr>
+    <td>Super+Space</td>
+    <td>launcher</td>
+  </tr>
+  <tr>
+    <td>Super+Enter</td>
+    <td>new space</td>
+  </tr>
+  <tr>
+    <td>Super+Left, Right</td>
+    <td>previous, next space</td>
+  </tr>
+  <tr>
+    <td>Super+Up</td>
+    <td>every space (overview)</td>
+  </tr>
+  <tr>
+    <td>Super+A</td>
+    <td>quick settings</td>
+  </tr>
+  <tr>
+    <td>Super+W, Super+Down</td>
+    <td>widgets</td>
+  </tr>
+  <tr>
+    <td>Super+N</td>
+    <td>notifications (the drawer)</td>
+  </tr>
+  <tr>
+    <td>Super+P</td>
+    <td>screens</td>
+  </tr>
+  <tr>
+    <td>Super+F</td>
+    <td>maximize</td>
+  </tr>
+  <tr>
+    <td>Super+Q</td>
+    <td>close</td>
+  </tr>
+  <tr>
+    <td>Super+M</td>
+    <td>a space of its own</td>
+  </tr>
+  <tr>
+    <td>Super+`</td>
+    <td>the application, or its console</td>
+  </tr>
+  <tr>
+    <td>Super+Shift+Left, Right</td>
+    <td>space to the other screen</td>
+  </tr>
+  <tr>
+    <td>Super+Alt+Left, Right</td>
+    <td>go to the other screen</td>
+  </tr>
+  <tr>
+    <td>Super+L</td>
+    <td>lock</td>
+  </tr>
+  <tr>
+    <td>Print</td>
+    <td>screenshot (pick an area)</td>
+  </tr>
+  <tr>
+    <td>Ctrl+Alt+Bksp (held)</td>
+    <td>rescue</td>
+  </tr>
+</table>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="CONFIGURATION"><a class="permalink" href="#CONFIGURATION">CONFIGURATION</a></h1>
+<p class="Pp">Every setting of a system item follows one convention.</p>
+<ul class="Bl-bullet">
+  <li>The system's default is <i>/etc/carbonian/&lt;thing&gt;.conf</i>; the
+      user's is <i>~/.config/carbonian/&lt;thing&gt;.conf</i>, and wins. (A few
+      files are read from one place only; their pages say which.)</li>
+  <li>One setting per line, <b>key value</b>. <b>#</b> starts a comment; blank
+      lines are ignored. <b>key=value</b> is also read in older files but is not
+      written any more.</li>
+  <li>Units are in the value: <b>80%</b>, <b>280ms</b>, <b>8px</b>.</li>
+  <li>Inside a file the order is when, what, how it looks.</li>
+  <li>What runs is <b>program</b>. A slot line (widgets, drawer) is <i>name
+      height command</i>.</li>
+  <li>The shipped file shows every setting with its default as a comment, so the
+      file is its own documentation. A bad value is ignored, never fatal.</li>
+  <li>A change takes effect without a restart when it can: <b>carbonian-ctl
+      THING reload</b> or <b>tmux kill-session -t SESSION</b>; the page of the
+      file says which.</li>
+</ul>
+<p class="Pp">State that the user changes from the quick settings is not
+    configuration: it is one word in a file without extension in
+    ~/.config/carbonian (see <b>carbonian-state</b>(5)).</p>
+<section class="Ss">
+<h2 class="Ss" id="The_files"><a class="permalink" href="#The_files">The
+  files</a></h2>
+<table class="tbl">
+  <tr>
+    <td>widgets.conf(5)</td>
+    <td>the widgets screen</td>
+  </tr>
+  <tr>
+    <td>drawer.conf(5)</td>
+    <td>the drawer</td>
+  </tr>
+  <tr>
+    <td>launcher.conf(5)</td>
+    <td>commands the launcher leaves out</td>
+  </tr>
+  <tr>
+    <td>hotspot.conf(5)</td>
+    <td>the hot spot panel and the monitor panel's size</td>
+  </tr>
+  <tr>
+    <td>sysmon.conf(5)</td>
+    <td>btop, htop or top for the monitor</td>
+  </tr>
+  <tr>
+    <td>rules.conf(5)</td>
+    <td>window rules</td>
+  </tr>
+  <tr>
+    <td>animations.conf(5)</td>
+    <td>the curve of the animations</td>
+  </tr>
+  <tr>
+    <td>filters.conf(5)</td>
+    <td>colour filters</td>
+  </tr>
+  <tr>
+    <td>style.conf(5)</td>
+    <td>styles</td>
+  </tr>
+  <tr>
+    <td>wallpaper.conf(5)</td>
+    <td>the overview's pattern</td>
+  </tr>
+  <tr>
+    <td>layout.conf(5)</td>
+    <td>margins of the terminal</td>
+  </tr>
+  <tr>
+    <td>tabs.conf(5)</td>
+    <td>the names of the tabs</td>
+  </tr>
+  <tr>
+    <td>terminal.conf(5)</td>
+    <td>the session terminal's font size</td>
+  </tr>
+  <tr>
+    <td>input.conf(5)</td>
+    <td>touchpad and keyboard</td>
+  </tr>
+  <tr>
+    <td>idle.conf(5)</td>
+    <td>lock, screens off, screensaver</td>
+  </tr>
+  <tr>
+    <td>display.conf(5)</td>
+    <td>which GPUs</td>
+  </tr>
+  <tr>
+    <td>power.conf(5)</td>
+    <td>the dedicated GPU policy</td>
+  </tr>
+  <tr>
+    <td>sleep.conf(5)</td>
+    <td>what wakes the machine</td>
+  </tr>
+  <tr>
+    <td>prompt.conf(5)</td>
+    <td>the zsh prompt</td>
+  </tr>
+  <tr>
+    <td>cmatrix.conf(5)</td>
+    <td>the matrix rain</td>
+  </tr>
+  <tr>
+    <td>clock.conf(5)</td>
+    <td>the widgets' clock</td>
+  </tr>
+  <tr>
+    <td>tray-glyphs.conf(5)</td>
+    <td>the tray's glyphs</td>
+  </tr>
+  <tr>
+    <td>map.conf(5)</td>
+    <td>carbonian-map</td>
+  </tr>
+  <tr>
+    <td>carbonian-palettes(5)</td>
+    <td>the palette format</td>
+  </tr>
+  <tr>
+    <td>carbonian-state(5)</td>
+    <td>the state files</td>
+  </tr>
+</table>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="User_shaders"><a class="permalink" href="#User_shaders">User
+  shaders</a></h2>
+<p class="Pp">A style can name a fragment shader that draws the screen: the
+    scene of each frame goes into a texture, and the shader draws that texture
+    in place of the built-in picture. Put <i>NAME.frag</i> in
+    <i>~/.config/carbonian/shaders/</i> (it is looked for there first, then in
+    /etc/carbonian/shaders, then in /usr/share/carbonian/shaders) and use it
+    either with a style that has <b>shader NAME</b>, or with a line <b>shader
+    NAME</b> on its own in style.conf (<b>shader off</b> and <b>shader style</b>
+    give it back). The file is GLSL ES 1.00, at most 64 KB, and is only
+    <b>main()</b>; the uniforms <b>tex</b>, <b>crt</b>, <b>crt2</b>,
+    <b>crt_res</b>, <b>curve</b> and <b>time</b> are already declared, and it
+    must write an opaque <b>gl_FragColor</b>. A shader that mentions <b>time</b>
+    gets 30 frames a second even when nothing moves. One that does not compile
+    is logged and the built-in one is used; <b>carbonian-ctl style</b> shows the
+    error. The names are letters, digits and - _ . only. The full text, with
+    seven examples (template, chromatic, bloom, vhs, pixelate, daltonize, crt),
+    is /usr/share/carbonian/shaders/README.</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="THE_HELPERS"><a class="permalink" href="#THE_HELPERS">THE
+  HELPERS</a></h1>
+<p class="Pp">Programs in /usr/lib/carbonian that are not commands, and have no
+    pages of their own:</p>
+<dl class="Bl-tag">
+  <dt id="quick"><a class="permalink" href="#quick"><b>quick-settings</b></a></dt>
+  <dd>The panel of <b>carbonian-quick</b>(1).</dd>
+  <dt id="tweaks"><a class="permalink" href="#tweaks"><b>tweaks-set</b></a></dt>
+  <dd>The writer behind <b>carbonian-tweaks</b>(1).</dd>
+  <dt id="tmux"><a class="permalink" href="#tmux"><b>tmux-status, tmux-menus,
+    tmux-switch</b></a></dt>
+  <dd>The status line, its menus and the space switcher.</dd>
+  <dt id="widget"><a class="permalink" href="#widget"><b>widget-*,
+    drawer-calendar</b></a></dt>
+  <dd>The widgets (see <b>widgets.conf</b>(5)).</dd>
+  <dt id="carbonian~2"><a class="permalink" href="#carbonian~2"><b>carbonian-logout</b></a></dt>
+  <dd>A real log off: asks the programs of the panes to quit, ends the user's
+      tmux server and the login session. Restarting the shell does not do
+    that.</dd>
+  <dt id="carbonian~3"><a class="permalink" href="#carbonian~3"><b>carbonian-greet,
+    carbonian-login, console-fetch, console-font, carbonian-splash</b></a></dt>
+  <dd>The text console's login, banner, font and the boot splash.</dd>
+  <dt id="carbonian~4"><a class="permalink" href="#carbonian~4"><b>carbonian-sync</b></a></dt>
+  <dd>Installs the archive's upgrades on a schedule.</dd>
+  <dt id="carbonian~5"><a class="permalink" href="#carbonian~5"><b>carbonian-gpu-env</b></a></dt>
+  <dd>Read by the session scripts: the GPUs, from display.conf.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DEBUGGING"><a class="permalink" href="#DEBUGGING">DEBUGGING</a></h1>
+<p class="Pp">The compositor logs to the journal under the tag of its
+  session:</p>
+<p class="Pp"></p>
+<div class="Bd-indent"><b>journalctl --user -t carbonian-session</b></div>
+<p class="Pp">Touching a file turns a probe on (remove it to turn it off):</p>
+<dl class="Bl-tag">
+  <dt><i>/tmp/carbonian-debug-commits</i></dt>
+  <dd>Each client's surface commits per 2 seconds.</dd>
+  <dt><i>/tmp/carbonian-debug-frames</i></dt>
+  <dd>Bursts of frames.</dd>
+  <dt><i>/tmp/carbonian-debug-slide</i></dt>
+  <dd>The slide between spaces.</dd>
+  <dt><i>/tmp/carbonian-debug-geometry</i></dt>
+  <dd>What a client said about its window, and what is used.</dd>
+  <dt><i>/tmp/carbonian-debug-toasts</i></dt>
+  <dd>The life of a toast.</dd>
+  <dt><i>/tmp/carbonian-debug-startup</i></dt>
+  <dd>Start up times.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DEVELOPMENT_AND_TEST_TOOLS"><a class="permalink" href="#DEVELOPMENT_AND_TEST_TOOLS">DEVELOPMENT
+  AND TEST TOOLS</a></h1>
+<p class="Pp"><b>carbonian-hwcheck</b>(1) tests the machine under the shell;
+    <b>carbonian-survey</b>(1) sends its result on a yes. On test machines
+    <b>carbonian-autologin-test</b>(8) and <b>carbonian-dev-restart</b>(8) make
+    the restart loop hands-free.</p>
+<p class="Pp"><b>carbonian-stress</b> and <b>carbonian-appbench</b> are not
+    installed. They live in the control repository (tools/): the first pushes a
+    nested carbonian-shell with many windows, panels, spaces and input until it
+    breaks and reports crashes, stalls and growth; the second starts an
+    application in the session and measures its start up, idle, typing,
+    scrolling and hidden cost.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/etc/carbonian/</i></dt>
+  <dd>The system's settings.</dd>
+  <dt><i>~/.config/carbonian/</i></dt>
+  <dd>The user's settings and state.</dd>
+  <dt><i>/usr/share/carbonian/palettes/, /usr/share/carbonian/shaders/,
+    /usr/share/carbonian/tweaks/, /usr/share/carbonian/wallpapers/</i></dt>
+  <dd>What the packages ship.</dd>
+  <dt><i>/var/lib/carbonian/palette/</i></dt>
+  <dd>Files generated from the chosen palette.</dd>
+  <dt><i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i></dt>
+  <dd>The control socket.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-shell</b>(1), <b>carbonian-ctl</b>(1),
+    <b>carbonian-palette</b>(1), <b>carbonian-tweaks</b>(1),
+    <b>carbonian-session</b>(1), <b>carbonian-map</b>(1),
+    <b>carbonian-rescue</b>(8), <b>tmux</b>(1), <b>foot</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

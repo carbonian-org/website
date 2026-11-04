@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-AUTOLOGIN-TEST(8)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-AUTOLOGIN-TEST(8)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-AUTOLOGIN-TEST(8)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-autologin-test - log in at the login screen with no one
+    at the keyboard (test machines only)</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-autologin-test</b> [<b>on</b> <i>USER</i> |
+    <b>off</b> | <b>status</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">At every boot, once the login screen is up, types the user name, a
+    wrong password and then the right one on a virtual keyboard: the whole path
+    from boot to login screen, error and session, with no one at the keyboard.
+    It is for the development and test machines (the dev loop, the screen
+    recorder). Do not leave it on in a machine that leaves the house. It runs
+    itself again through <b>sudo</b>(8) when not root.</p>
+<dl class="Bl-tag">
+  <dt id="on"><a class="permalink" href="#on"><b>on</b><i> USER</i></a></dt>
+  <dd>Ask for the user's password (it is not shown; ask twice), keep it in
+      /etc/carbonian/autologin-test (root only, mode 600) and enable
+      carbonian-autologin-test.service. USER defaults to the user who ran sudo.
+      Only the user can run this: the password is typed in.</dd>
+  <dt id="off"><a class="permalink" href="#off"><b>off</b></a></dt>
+  <dd>Delete the password file and disable the service.</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>(the default) Print <b>on</b> or <b>off</b>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/autologin-test</i>
+  <br/>
+  <i>/usr/lib/carbonian/autologin-test-run</i>
+  <br/>
+  <i>/usr/lib/carbonian/carbonian-type</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">1 if the passwords differ, contain control characters, or the user
+    does not exist.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-dev-restart</b>(8), <b>carbonian-fresh</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

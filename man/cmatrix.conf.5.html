@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CMATRIX.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CMATRIX.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CMATRIX.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">cmatrix.conf - the falling rain of Carbonian's cmatrix</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line. /etc/carbonian/cmatrix.conf is read
+    first, then ~/.config/carbonian/cmatrix.conf, which wins; the options on
+    cmatrix's command line win over both. It is read when cmatrix starts. The
+    widgets, the screensaver (<b>screensaver-program</b> in <b>idle.conf</b>(5))
+    and any terminal run the same cmatrix, so this is the one place for its
+    looks.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">In the order when, what, how it looks.</p>
+<dl class="Bl-tag">
+  <dt id="speed"><a class="permalink" href="#speed"><b>speed 4</b></a></dt>
+  <dd>How fast it falls, from 0 (fastest) to 10 (slowest). Same as
+    <b>-u</b>.</dd>
+  <dt id="characters"><a class="permalink" href="#characters"><b>characters
+    ascii</b></a></dt>
+  <dd>The characters: <b>ascii</b> (cmatrix's own),<b>binary</b>, <b>hex</b>,
+      <b>dna</b>, <b>katakana</b> (half-width),<b>braille</b>, <b>blocks</b>,
+      <b>runes</b>, <b>greek</b>, <b>cyrillic</b>, <b>hebrew</b>, <b>arabic</b>,
+      <b>devanagari</b>, <b>mix</b> (katakana, digits and the scripts above,
+      like the film) or <b>custom</b>. The scripts need a font that has them
+      (the terminal falls back to another one when its own does not). A locale
+      that is not UTF-8 keeps ascii; <b>-c</b> (classic) keeps its own.</dd>
+  <dt id="custom"><a class="permalink" href="#custom"><b>custom-characters
+    01</b></a></dt>
+  <dd>For <b>characters custom</b>: any UTF-8 text; each character is one entry,
+      spaces are skipped.</dd>
+  <dt id="color"><a class="permalink" href="#color"><b>color accent</b></a></dt>
+  <dd><b>accent</b> follows the palette (ANSI magenta, which every palette makes
+      its accent), or <b>green</b>, <b>red</b>, <b>blue</b>, <b>white</b>,
+      <b>yellow</b>, <b>cyan</b>, <b>black</b>; <b>ansi</b> <i>N</i> is the
+      terminal's colour N (0 to 15), the palette's bright accent being <b>ansi
+      13</b>. Without 16 colours <b>ansi N</b> falls back to accent.</dd>
+  <dt id="bold"><a class="permalink" href="#bold"><b>bold off</b></a></dt>
+  <dd><b>off</b>, <b>some</b> (every other character, as <b>-b</b>) or
+      <b>all</b> (as <b>-B</b>).</dd>
+  <dt id="lambda"><a class="permalink" href="#lambda"><b>lambda no</b></a></dt>
+  <dd><b>yes</b> draws every character as a lambda (as <b>-m</b>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/cmatrix.conf</i>
+  <br/>
+  <i>~/.config/carbonian/cmatrix.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>cmatrix</b>(1), <b>idle.conf</b>(5), <b>widgets.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

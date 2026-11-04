@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DEVICE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DEVICE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-DEVICE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-device - the Android devices on the cable</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-device</b> <i>command</i> [<i>arguments</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Talks to <b>carbonian-linkd</b>(1). Each device is named by the id
+    its app made at its first run (<b>list</b> shows it).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="list"><a class="permalink" href="#list"><b>list</b></a></dt>
+  <dd>The devices that are up: id, model, window size, capabilities, codecs,
+      where plugged.</dd>
+  <dt id="info"><a class="permalink" href="#info"><b>info</b><i> ID</i></a></dt>
+  <dd>What the device says about itself: manufacturer, model, Android version,
+      ABI, RAM, display, battery, every sensor (name, vendor, type, minimum
+      delay, resolution) and every camera.</dd>
+  <dt id="watch"><a class="permalink" href="#watch"><b>watch</b></a></dt>
+  <dd>A line when a device comes (<b>up</b>) or goes (<b>down</b>).</dd>
+  <dt id="sensors"><a class="permalink" href="#sensors"><b>sensors</b><i>
+    ID</i></a></dt>
+  <dd>The names of its sensors.</dd>
+  <dt id="sensor"><a class="permalink" href="#sensor"><b>sensor</b><i> ID NAME
+    </i><b>[</b><i>HZ</i><b>]</b></a></dt>
+  <dd>A sensor's samples (10 Hz by default), <b>s NAME TIMESTAMP_NS V...</b>,
+      switched on for as long as this runs and off after.</dd>
+  <dt id="torch"><a class="permalink" href="#torch"><b>torch</b><i> ID
+    </i><b>[CAMERA] [SECONDS]</b></a></dt>
+  <dd>The flash of a camera (the back camera, 0, by default) on until Ctrl-C or
+      SECONDS; it goes off when this ends, whatever ends it.</dd>
+  <dt id="keys"><a class="permalink" href="#keys"><b>keys</b><i> ID</i></a></dt>
+  <dd>Its buttons (volume, back, ...), as <b>k NAME down|up</b>.</dd>
+  <dt id="battery"><a class="permalink" href="#battery"><b>battery</b><i>
+    ID</i></a></dt>
+  <dd>Its battery now and when it changes: <b>b LEVEL STATUS TEMP
+    PLUGGED</b>.</dd>
+  <dt id="ctl"><a class="permalink" href="#ctl"><b>ctl</b><i> ID
+    LINE...</i></a></dt>
+  <dd>One line of the control protocol, the answer printed.</dd>
+  <dt id="events"><a class="permalink" href="#events"><b>events</b><i> ID
+    [WORD...]</i></a></dt>
+  <dd>The lines the device says on its own, filtered by their first word.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_LINK_SOCK"><a class="permalink" href="#CARBONIAN_LINK_SOCK"><b>CARBONIAN_LINK_SOCK</b></a></dt>
+  <dd>The socket (default $XDG_RUNTIME_DIR/carbonian/link.sock).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-linkd</b>(1), <b>carbonian-screen</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

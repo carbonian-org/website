@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VOICE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VOICE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VOICE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-voice - Carbonian's local voice core, in a small box</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-voice</b>
+  <br/>
+  <b>carbonian-voice</b>
+    <b>open</b>|<b>talk</b>|<b>auto</b>|<b>quit</b>|<b>state</b>
+  <br/>
+  <b>carbonian-voice mute</b> [<b>on</b>|<b>off</b>|<b>toggle</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">With no argument, <b>carbonian-voice</b> draws its box in the
+    terminal and listens: the microphone's indicator and level, what it does,
+    what it heard, the tool it called and the answer, which it also says aloud.
+    What is said goes to whisper-server, the words heard are mended toward the
+    system's own (n&#x00E3;o perturbe, Stream Deck), and a local model on
+    llama-server picks one of the tools of <b>carbonian-mcp</b>(1). A tool of
+    the confirm tier runs only after a spoken yes. Everything runs on this
+    machine; the servers are started when they do not answer and stopped with
+    the box.</p>
+<p class="Pp">It listens for one utterance at a time (push to talk), or for
+    everything said in auto mode, and never while it thinks or speaks.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="open"><a class="permalink" href="#open"><b>open</b></a></dt>
+  <dd>The box in a window of its own: the service's (the tmux session voice)
+      when it runs, a new one otherwise.</dd>
+  <dt id="talk"><a class="permalink" href="#talk"><b>talk</b></a></dt>
+  <dd>Take the next thing said (what the space key does in the box).</dd>
+  <dt id="auto"><a class="permalink" href="#auto"><b>auto</b></a></dt>
+  <dd>Listening to everything on or off.</dd>
+  <dt id="mute"><a class="permalink" href="#mute"><b>mute</b>
+    [<b>on</b>|<b>off</b>|<b>toggle</b>]</a></dt>
+  <dd>The agent deaf, for a meeting: a file,
+      <i>~/.local/state/carbonian/voice-muted</i>, so it holds with the box
+      closed or restarted; a Stream Deck key shows it (see <b>deck.conf</b>(5),
+      <b>on</b>). It does not mute the microphone for other programs.</dd>
+  <dt id="quit"><a class="permalink" href="#quit"><b>quit</b></a></dt>
+  <dd>Close the box.</dd>
+  <dt id="state"><a class="permalink" href="#state"><b>state</b></a></dt>
+  <dd>ok ptt, ok auto or ok muted.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">space talk, a auto, m mute, q quit.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/usr/lib/systemd/user/carbonian-voice.service</i></dt>
+  <dd>The core with the session, its box in the tmux session voice; not enabled
+      by default (the models take about 6.5 GB of the GPU): <b>systemctl --user
+      enable --now carbonian-voice</b>.</dd>
+  <dt><i>~/.config/carbonian/voice.conf</i></dt>
+  <dd>key value lines: home, mic, mode ptt|auto, speak on|off, llm, whisper,
+      llm-model, whisper-model, voice, piper.</dd>
+  <dt><i>~/.cache/carbonian-voice</i></dt>
+  <dd>The servers' builds, the models, Piper, the servers' logs and voice.log;
+      made by <b>carbonian-voice-setup</b> (<b>--check</b> says what is
+      missing).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_VOICE_MIC"><a class="permalink" href="#CARBONIAN_VOICE_MIC"><b>CARBONIAN_VOICE_MIC</b></a></dt>
+  <dd>A PipeWire node to listen to, in place of voice.conf's mic.</dd>
+  <dt id="CARBONIAN_MCP"><a class="permalink" href="#CARBONIAN_MCP"><b>CARBONIAN_MCP</b></a></dt>
+  <dd>The MCP server to run (default carbonian-mcp).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-mcp</b>(1), <b>deck.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

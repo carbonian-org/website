@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>SCREENS.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCREENS.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">SCREENS.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">screens.conf - where the virtual screens go, and at which
+  scale</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><i>/etc/carbonian/screens.conf</i> and
+    <i>~/.config/carbonian/screens.conf</i> (read after it, so a line of the
+    user's wins) say where a virtual screen goes in the layout when one is made
+    with <b>carbonian-ctl screen add</b> (see <b>carbonian-ctl</b>(1)). A phone
+    or a tablet used as one more screen is a virtual screen. The file is read
+    when a screen is added; a screen already there is not moved. Lines starting
+    with # are comments.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LINES"><a class="permalink" href="#LINES">LINES</a></h1>
+<dl class="Bl-tag">
+  <dt id="screen"><a class="permalink" href="#screen"><b>screen</b> <i>NAME</i>
+    <i>ID</i> [<b>right-of</b>|<b>left-of</b>|<b>above</b>|<b>below</b>
+    <i>OUTPUT</i>] [<b>scale</b> <i>S</i>]</a></dt>
+  <dd><i>NAME</i> is the screen's name (letters, digits, <b>-</b> and <b>_</b>),
+      <i>ID</i> the id of the device that shows it (the program that drives the
+      device asks for the screen by it; use <b>-</b> for none). <b>screen
+      add</b> finds the line by its name or by the id, and a command-line
+      <b>right-of</b> or <b>scale</b> wins over the line. <b>right-of</b>,
+      <b>left-of</b>, <b>above</b> and <b>below</b> put the screen on that side
+      of the named one (right and left at its top, above and below at its left);
+      without one of them the screen goes after the last. <b>scale</b> is 0.5 to
+      4 (1).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLE"><a class="permalink" href="#EXAMPLE">EXAMPLE</a></h1>
+<pre>screen tablet 7c1f0e2a right-of eDP-1 scale 1.0</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

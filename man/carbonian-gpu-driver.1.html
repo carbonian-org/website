@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-GPU-DRIVER(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-GPU-DRIVER(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-GPU-DRIVER(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-gpu-driver - choose the driver of the NVIDIA GPU</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-gpu-driver</b>
+    [<b>nouveau</b>|<b>nvidia</b>|<b>status</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Selects the driver the NVIDIA GPU boots with, when NVIDIA's own
+    driver is installed next to nouveau. The change takes effect at the next
+    boot. <b>nouveau</b> and <b>nvidia</b> need root; the script runs itself
+    again through <b>sudo</b>(8).</p>
+<dl class="Bl-tag">
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>(the default) Print the driver chosen for the next boot and the one loaded
+      now.</dd>
+  <dt id="nouveau"><a class="permalink" href="#nouveau"><b>nouveau</b></a></dt>
+  <dd>Blacklist NVIDIA's modules on the kernel command line, load nouveau early,
+      and set <b>gpu all</b> in <b>display.conf</b>(5): the compositor drives
+      every GPU, so a screen on the NVIDIA's ports works. No CUDA.</dd>
+  <dt id="nvidia"><a class="permalink" href="#nvidia"><b>nvidia</b></a></dt>
+  <dd>Undo the above, write /etc/modprobe.d/carbonian-nvidia.conf (kernel mode
+      setting and the console framebuffer), and set <b>gpu all</b> with driver
+      560 or later or <b>gpu boot</b> with 550 or earlier (the compositor cannot
+      draw on the NVIDIA's screens then). CUDA works, and
+      <b>carbonian-dgpu</b>(1) runs programs on the NVIDIA.</dd>
+</dl>
+<p class="Pp">Both rebuild the GRUB configuration and the initramfs.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>/etc/default/grub.d/zz-carbonian-gpu-driver.cfg</i></dt>
+  <dd>Present while nouveau is chosen.</dd>
+  <dt><i>/etc/systemd/system/carbonian-nouveau.service</i></dt>
+  <dd>Loads nouveau at boot while it is chosen.</dd>
+  <dt><i>/etc/carbonian/display.conf</i></dt>
+  <dd></dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">0 on success, 2 for an unknown word.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-dgpu</b>(1), <b>display.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

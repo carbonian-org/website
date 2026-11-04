@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VR(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VR(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VR(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-vr - Carbonian's VR: the headset and the XR runtime</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-vr</b> [<b>start</b> | <b>stop</b> | <b>status</b> |
+    <b>headsets</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">A VR headset is never a screen of the Carbonian session.
+    <b>carbonian-shell</b>(1) sees its connector marked non-desktop and offers
+    it for lease (wp-drm-lease-v1) instead of placing windows on it; the XR
+    runtime asks for the lease and drives the headset directly, at its own rate,
+    while the desktop goes on on the other screens. When the runtime stops, the
+    connector goes back to the compositor, which offers it again.</p>
+<p class="Pp"><b>carbonian-vr</b> runs the runtime named in <b>vr.conf</b>(5)
+    (Monado by default) as the user unit <b>carbonian-vr.service</b>, with the
+    session's environment.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<dl class="Bl-tag">
+  <dt id="start"><a class="permalink" href="#start"><b>start</b></a></dt>
+  <dd>Starts the runtime.</dd>
+  <dt id="stop"><a class="permalink" href="#stop"><b>stop</b></a></dt>
+  <dd>Stops it; the headset's connector goes back to the compositor.</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>The runtime, whether it runs, when it starts, and the headsets seen (the
+      default).</dd>
+  <dt id="headsets"><a class="permalink" href="#headsets"><b>headsets</b></a></dt>
+  <dd>The XR devices on USB (those xr-hardware's udev rules tag).</dd>
+</dl>
+<p class="Pp"><b>run</b> and <b>plug</b> are for the units: the first is what
+    carbonian-vr.service executes, the second what plugging a headset in runs
+    (it starts the runtime only with <b>start plug</b> in vr.conf).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/vr.conf</i>
+  <br/>
+  <i>~/.config/carbonian/vr.conf</i>
+  <br/>
+  <i>/usr/lib/systemd/user/carbonian-vr.service</i>
+  <br/>
+  <i>/usr/lib/udev/rules.d/71-carbonian-vr.rules</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>vr.conf</b>(5), <b>carbonian-shell</b>(1),
+    <b>monado-service</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

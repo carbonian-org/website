@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-FOOT(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-FOOT(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-FOOT(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-foot - open a program in a terminal window of its
+  own</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-foot</b> [<b>-f</b>] [<b>-s</b> <i>SIZE</i>]
+    [<b>-a</b> <i>APP-ID</i>] [<b>-t</b> <i>TITLE</i>] [<b>--</b>]
+    [<i>COMMAND</i> [<i>ARGUMENT</i> ...]]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Starts <b>foot</b>(1) with the Carbonian defaults, detached from
+    the terminal it is run in (closing that terminal does not close the window).
+    Without a command it is a shell. If the command is not found it says so and
+    exits instead of opening a window that closes at once. Output of foot goes
+    to ~/.cache/carbonian/foot.log.</p>
+<dl class="Bl-tag">
+  <dt id="f"><a class="permalink" href="#f"><b>-f</b></a></dt>
+  <dd>Full screen, in a space of its own; the space goes away when the program
+      ends.</dd>
+  <dt id="s"><a class="permalink" href="#s"><b>-s</b><i> SIZE</i></a></dt>
+  <dd>The font size in points, for this window only (the panels and the session
+      terminal keep theirs).</dd>
+  <dt id="a"><a class="permalink" href="#a"><b>-a</b><i> APP-ID</i></a></dt>
+  <dd>The app id (default <b>carbonian-foot</b>). A window rule in
+      <b>rules.conf</b>(5) can name it.</dd>
+  <dt id="t"><a class="permalink" href="#t"><b>-t</b><i> TITLE</i></a></dt>
+  <dd>The window's title.</dd>
+  <dt id="h"><a class="permalink" href="#h"><b>-h</b></a></dt>
+  <dd>Print the usage.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/foot/foot.ini</i></dt>
+  <dd>The user's foot settings; without it /usr/share/carbonian/foot/foot.ini is
+      used.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">2 for a bad option; 127 if the command is not found.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-foot -f carbonian-map --mode pixel
+carbonian-foot -s 16 btop</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>rules.conf</b>(5), <b>carbonian-idle</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

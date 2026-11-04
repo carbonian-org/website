@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-FRESH(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-FRESH(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-FRESH(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-fresh - a clean machine, and back to the same Claude
+    Code session</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-fresh</b> [<b>-r</b>|<b>-n</b>] [<b>-p</b>
+    <i>TEXT</i>] [<i>SESSION-ID</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Arms a one-shot for the next login: a tmux window runs <b>claude
+    --resume</b> <i>ID</i> in the directory the session was started in, once.
+    Then, by default, it ends the user's tmux server (every pane and what runs
+    in it) and the graphical session, so that the login screen comes up and the
+    autologin enters again.</p>
+<p class="Pp">Without an ID it uses the newest Claude Code session of the
+    current directory.</p>
+<dl class="Bl-tag">
+  <dt id="r"><a class="permalink" href="#r"><b>-r</b></a></dt>
+  <dd>Reboot instead of ending the session.</dd>
+  <dt id="n"><a class="permalink" href="#n"><b>-n</b></a></dt>
+  <dd>Only arm it; end nothing.</dd>
+  <dt id="p"><a class="permalink" href="#p"><b>-p</b><i> TEXT</i></a></dt>
+  <dd>The prompt typed and sent in Claude.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>~/.config/carbonian/resume</i></dt>
+  <dd>Settings, one <b>key value</b> per line: <b>command</b> (default <b>claude
+      --resume</b>; the ID is appended), <b>prompt</b> (default &quot;continue
+      where we stopped&quot;), <b>submit</b> (<b>yes</b> sends it with Enter,
+      <b>no</b> leaves it typed).</dd>
+  <dt><i>~/.local/state/carbonian/resume-once</i></dt>
+  <dd>The armed one-shot (ID, directory, prompt). <b>carbonian-session</b>(1)
+      reads and removes it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">1 when no session ID is found.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-session</b>(1),
+  <b>carbonian-autologin-test</b>(8)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

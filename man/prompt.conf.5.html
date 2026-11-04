@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>PROMPT.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">PROMPT.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">PROMPT.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">prompt.conf - the Carbonian zsh prompt</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The prompt of Carbonian's zsh shows <i>user@host</i>, the path,
+    the git branch, and on the right how long the last command took and its exit
+    status. /etc/carbonian/prompt.conf is read first, then
+    ~/.config/carbonian/prompt.conf, which wins. One <b>key value</b> per line
+    (a <b>=</b> between them also works); <b>#</b> starts a comment. Open a new
+    terminal to see a change.</p>
+<p class="Pp">Setting the variable <b>CARBONIAN_PROMPT=0</b> in ~/.zshrc turns
+    the prompt off.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">In the order when, what, how it looks.</p>
+<dl class="Bl-tag">
+  <dt id="duration"><a class="permalink" href="#duration"><b>duration
+    2s</b></a></dt>
+  <dd>When: show the last command's time on the right once it took this long
+      (<b>2s</b>, <b>1500ms</b>, or a bare number of seconds; <b>0s</b>:
+    never).</dd>
+  <dt id="host"><a class="permalink" href="#host"><b>host always</b></a></dt>
+  <dd>What: <b>user@host</b> always, only over ssh (<b>ssh</b>), or never
+      (<b>never</b> or <b>off</b>).</dd>
+  <dt id="time"><a class="permalink" href="#time"><b>time off</b></a></dt>
+  <dd>What: <b>on</b> shows the clock on the right.</dd>
+  <dt id="glyphs"><a class="permalink" href="#glyphs"><b>glyphs
+    auto</b></a></dt>
+  <dd>How it looks: Nerd Font glyphs. <b>on</b> or <b>off</b>; <b>auto</b> turns
+      them on except on the text console (TERM=linux).</dd>
+  <dt id="symbol"><a class="permalink" href="#symbol"><b>symbol</b></a></dt>
+  <dd>The prompt's symbol (the default is a heavy right angle bracket,
+    U+276F).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/prompt.conf</i>
+  <br/>
+  <i>~/.config/carbonian/prompt.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>zsh</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NET(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NET(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NET(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-net - choose, join and edit network connections in the
+    terminal</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-net</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">A terminal screen for NetworkManager. It is the &quot;more&quot;
+    action of the Wi-Fi tile of the quick settings (it replaces <b>nmtui</b>(1)
+    there), and runs in any terminal. It takes no arguments and uses the
+    terminal's colours, so the palette colours it.</p>
+<p class="Pp">One list, in sections: the Wi-Fi networks in range (the one in use
+    first, then by signal; a network heard on several access points is one row),
+    the saved Wi-Fi connections out of range, the wired interfaces, and the VPN
+    connections (NetworkManager's vpn and wireguard types). A dot marks what is
+    connected. Under the list, the focused row's details: for the connection in
+    use its address, gateway, DNS and hardware address.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="up,"><a class="permalink" href="#up,"><b>up, down, j, k</b></a></dt>
+  <dd>Move. The mouse works too: a click picks a row, a second click connects,
+      the wheel moves.</dd>
+  <dt id="Enter,"><a class="permalink" href="#Enter,"><b>Enter,
+    space</b></a></dt>
+  <dd>Connect. A saved connection is brought up. An open network is joined at
+      once. A secured one asks for the password first; if the connection fails,
+      the profile that was made for it is removed again, so a wrong password
+      leaves nothing behind.</dd>
+  <dt id="d"><a class="permalink" href="#d"><b>d</b></a></dt>
+  <dd>Disconnect the connection in use.</dd>
+  <dt id="n"><a class="permalink" href="#n"><b>n</b></a></dt>
+  <dd>A network by name, for one that is hidden or not in the list: name,
+      security (WPA2, WPA3 or open), password, hidden.</dd>
+  <dt id="e"><a class="permalink" href="#e"><b>e</b></a></dt>
+  <dd>Edit the saved connection: autoconnect, IPv4 (automatic or a fixed address
+      with gateway), DNS, and a new password for a Wi-Fi network. Only what was
+      changed is written. A connection in use is brought up again to apply
+    it.</dd>
+  <dt id="f"><a class="permalink" href="#f"><b>f</b></a></dt>
+  <dd>Forget the saved connection (press twice).</dd>
+  <dt id="r"><a class="permalink" href="#r"><b>r</b></a></dt>
+  <dd>Scan again. The list also refreshes by itself every few seconds.</dd>
+  <dt id="w"><a class="permalink" href="#w"><b>w</b></a></dt>
+  <dd>Turn Wi-Fi on or off.</dd>
+  <dt id="q,"><a class="permalink" href="#q,"><b>q, Escape</b></a></dt>
+  <dd>Close. While a connection is being made, Escape cancels it. In a form, Tab
+      moves between fields, Left and Right change a choice, Ctrl+R shows or
+      hides the password, Enter on the last line saves, Escape cancels.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="NOTES"><a class="permalink" href="#NOTES">NOTES</a></h1>
+<p class="Pp">Everything goes through <b>nmcli</b>(1). Passwords are never put
+    in its arguments (they would show in <b>ps</b>(1)): they are written to
+    <b>nmcli connection edit</b> on its standard input. Enterprise networks
+    (802.1X) and WEP are not handled; set them up with <b>nmcli</b>(1) or
+    <b>nmtui</b>(1).</p>
+<p class="Pp">Started by a panel with <b>CARBONIAN_PANEL</b> set (the quick
+    settings do), the screen reads and draws nothing while the compositor says
+    that panel is hidden.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>nmcli</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

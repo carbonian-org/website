@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>VR.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">VR.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">VR.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">vr.conf - Carbonian's VR runtime</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/vr.conf is read first, then ~/.config/carbonian/vr.conf,
+    whose lines win. <b>carbonian-vr</b>(1) reads them when it starts the
+    runtime.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">When:</p>
+<dl class="Bl-tag">
+  <dt id="start"><a class="permalink" href="#start"><b>start manual</b></a></dt>
+  <dd><b>manual</b>: the runtime starts with <b>carbonian-vr start</b>.
+      <b>plug</b>: also when a headset is plugged in.</dd>
+</dl>
+<p class="Pp">What:</p>
+<dl class="Bl-tag">
+  <dt id="program"><a class="permalink" href="#program"><b>program
+    monado-service</b></a></dt>
+  <dd>The XR runtime: an OpenXR runtime that takes the headset through
+      wp-drm-lease-v1 (the compositor never makes it a screen).</dd>
+  <dt id="idle_tracking"><a class="permalink" href="#idle_tracking"><b>idle_tracking
+    5Hz</b></a></dt>
+  <dd>While no VR app runs, the headset's cameras still give the tracker this
+      many frames a second (and its motion sensors keep going), so an app starts
+      with the headset already tracked; about a tenth of a CPU core. <b>off</b>:
+      they rest, and the first app after a long rest waits a few seconds for the
+      headset to be found. Read when the runtime starts (<b>carbonian-vr
+      stop</b>, then <b>start</b>).</dd>
+  <dt id="lens_scale"><a class="permalink" href="#lens_scale"><b>lens_scale
+    1</b></a></dt>
+  <dd>The headset's lens model scaled (the Rift CV1's: metres on its panel a
+      unit of the tangent of the angle). Under 1 the field of view is wider and
+      the world looks smaller and farther; over 1, bigger and nearer. For a
+      world that does not look its size (the floor too near). Read when the
+      runtime starts.</dd>
+  <dt id="ipd"><a class="permalink" href="#ipd"><b>ipd slider</b></a></dt>
+  <dd>The distance between the eyes the headset is drawn for. <b>slider</b>:
+      what the headset reads from its own IPD slider (on the Rift CV1 that
+      reading is a guess); a distance (<b>63mm</b>): that, whatever the slider
+      says. The world's scale depends on it: too small, everything looks big and
+      the floor near; too big, a model of a world. Read when the runtime
+    starts.</dd>
+  <dt id="gaze"><a class="permalink" href="#gaze"><b>gaze mouse</b></a></dt>
+  <dd>The gaze VR apps see (XR_EXT_eye_gaze_interaction), for apps that point
+      with it. <b>mouse</b>: a direction around the head that the mouse turns,
+      from where the head is, while a VR app has the focus (carbonian-shell
+      sends it the mouse's motion, and its clicks do not reach the desktop
+      then); <b>carbonian-ctl vr home recenter</b> aims it ahead again.
+      <b>head</b>: the head's own forward, for tests. <b>off</b>: no gaze. Read
+      when the runtime starts, and by carbonian-shell when a session
+    starts.</dd>
+</dl>
+<p class="Pp">How it looks:</p>
+<dl class="Bl-tag">
+  <dt id="eye_height"><a class="permalink" href="#eye_height"><b>eye_height
+    135cm</b></a></dt>
+  <dd>The head's height over the floor, seated (<b>cm</b> or <b>m</b>): the VR
+      home and the VR lab put their floor this far under the head when they
+      start and on each recenter, wherever the runtime's own floor is.</dd>
+  <dt id="mode"><a class="permalink" href="#mode"><b>mode hybrid</b></a></dt>
+  <dd>The VR home (<b>carbonian-ctl vr home on</b>). <b>hybrid</b>: the screens
+      stay as they are, the mouse is the home's pointer or the desktop's
+      (Super+Esc, <b>carbonian-ctl vr home mouse</b>); the status bar shows VR,
+      bright while the mouse is in VR. <b>exclusive</b>: every screen says
+      &quot;look in the headset&quot; (drawn twice a second), the mouse and the
+      keyboard are all VR's; Super+Esc gives the screen back for the moment.
+      <b>auto</b>: exclusive while the headset is worn (its presence sensor),
+      hybrid when it is lifted off. <b>carbonian-ctl vr home mode</b> changes it
+      for the session.</dd>
+  <dt id="mouse_start"><a class="permalink" href="#mouse_start"><b>mouse_start
+    desktop</b></a></dt>
+  <dd>In hybrid, where the mouse is when the home opens: <b>desktop</b> (the
+      screens'; Super+Esc, or <b>carbonian-ctl vr home mouse on</b>, takes it
+      into VR; a headset may not be on the head, as with a phone in a holder) or
+      <b>vr</b> (the home's pointer from the first moment). Read when the home
+      starts.</dd>
+  <dt id="desktop_rate"><a class="permalink" href="#desktop_rate"><b>desktop_rate
+    10Hz</b></a></dt>
+  <dd>While a VR session runs, the desktop (out of sight in the headset) is
+      drawn, and its apps are let draw, this often. <b>full</b>: unchanged.
+      carbonian-shell reads it when a session starts (the runtime tells it with
+      <b>carbonian-ctl vr on</b>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/vr.conf</i>
+  <br/>
+  <i>~/.config/carbonian/vr.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-vr</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

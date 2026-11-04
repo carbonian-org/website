@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-MAP(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-MAP(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-MAP(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-map - an offline map in the terminal</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-map</b> [<b>tui</b>] [<b>--mode</b>
+    <b>braille</b>|<b>pixel</b>] [<b>--pixel-scale</b> <i>N</i>]
+    [<b>--palette</b> <i>NAME</i>|<i>FILE</i>] [<b>--passthrough</b>]
+  <br/>
+  <b>carbonian-map</b> <i>COMMAND</i> [<i>ARGUMENT</i> ...]
+  <br/>
+  <b>carbonian-map --once</b> [<b>--size</b> <i>SIZE</i>] [<b>--center</b>
+    <i>LAT,LON</i>] [<b>--zoom</b> <i>Z</i>] [<b>--pin</b> <i>LAT,LON,LABEL</i>]
+    [<b>--route</b> <i>LAT,LON:LAT,LON:...</i>] [<b>--circle</b>
+    <i>LAT,LON,KM,LABEL</i>] [<b>--geojson</b> <i>PATH</i>] [<b>--ansi</b>]
+    [<b>--png</b> <i>FILE</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Draws a map in the terminal, from data on the disk; it never
+    touches the network. It is one Python 3 file with no dependencies (it runs
+    on the Pi 2). There are two output modes, with the same data, view and
+    commands:</p>
+<dl class="Bl-tag">
+  <dt id="braille"><a class="permalink" href="#braille"><b>braille</b></a></dt>
+  <dd>(the default) Braille characters (2x4 dots per cell) in any terminal,
+      using only the terminal's own 16 ANSI colours, so the map follows whatever
+      <b>carbonian-palette</b>(1) sets.</dd>
+  <dt id="pixel"><a class="permalink" href="#pixel"><b>pixel</b></a></dt>
+  <dd>A raster image in the palette's real colours, sent as sixel (foot, tmux
+      3.4 or newer built with sixel). Without sixel the map falls back to
+      braille.</dd>
+</dl>
+<p class="Pp">The view is Web Mercator with continuous zoom: at zoom 0 the world
+    is 256 dots wide and every step doubles it (about 3 is a continent, 7 a
+    region, 11 a city, 15 a neighbourhood; the maximum is 19).</p>
+<p class="Pp">Other programs can draw on the running map through a control
+    socket, with the same words as the commands below. The map is not packaged
+    yet.</p>
+<section class="Ss">
+<h2 class="Ss" id="Options"><a class="permalink" href="#Options">Options</a></h2>
+<dl class="Bl-tag">
+  <dt id="mode"><a class="permalink" href="#mode"><b>--mode</b><i>
+    MODE</i></a></dt>
+  <dd><b>braille</b> or <b>pixel</b>.</dd>
+  <dt><b>--pixel-scale</b><i> N</i></dt>
+  <dd>Screen pixels per logical pixel in the pixel mode, 1 to 4 (default
+    2).</dd>
+  <dt id="palette"><a class="permalink" href="#palette"><b>--palette</b><i>
+    NAME|FILE</i></a></dt>
+  <dd>The palette of the pixel mode (also the variable
+      <b>CARBONIAN_PALETTE_FILE</b>).</dd>
+  <dt id="passthrough"><a class="permalink" href="#passthrough"><b>--passthrough</b></a></dt>
+  <dd>Send the sixel through tmux's passthrough (needs <b>set -g
+      allow-passthrough on</b> in tmux).</dd>
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Draw one frame on standard output and exit, with no terminal needed.
+      <b>--size</b> is COLSxROWS (default the terminal's, else 120x40),
+      <b>--pin</b>, <b>--route</b> , <b>--circle</b> and <b>--geojson</b> may be
+      repeated, <b>--ansi</b> adds colours (plain text by default). With
+      <b>--mode pixel</b> it writes the sixel image; with <b>--png</b><i>
+      FILE</i> it writes a PNG of the same raster instead, and <b>--size</b> is
+      then WIDTHxHEIGHT in pixels.</dd>
+</dl>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Keys_and_mouse"><a class="permalink" href="#Keys_and_mouse">Keys
+  and mouse</a></h2>
+<dl class="Bl-tag">
+  <dt id="arrows,"><a class="permalink" href="#arrows,">arrows, h j k l</a></dt>
+  <dd>Pan.</dd>
+  <dt>+ = / - _</dt>
+  <dd>Zoom in and out (half a step).</dd>
+  <dt>0</dt>
+  <dd>Back to the start view.</dd>
+  <dt id="f"><a class="permalink" href="#f">f</a></dt>
+  <dd>Fit all overlays.</dd>
+  <dt id="c"><a class="permalink" href="#c">c</a></dt>
+  <dd>Clear all overlays.</dd>
+  <dt id="m"><a class="permalink" href="#m">m</a></dt>
+  <dd>Toggle braille and pixel.</dd>
+  <dt id="s"><a class="permalink" href="#s">s</a></dt>
+  <dd>Pixel scale 1, 2, 3, 4.</dd>
+  <dt id="r"><a class="permalink" href="#r">r</a></dt>
+  <dd>Repaint: read the palette again and measure the terminal's cells.</dd>
+  <dt>?</dt>
+  <dd>Help and the attribution; any key closes it.</dd>
+  <dt id="q"><a class="permalink" href="#q">q</a></dt>
+  <dd>Quit.</dd>
+  <dt id="mouse"><a class="permalink" href="#mouse">mouse wheel, left
+    drag</a></dt>
+  <dd>Zoom around the pointer; pan.</dd>
+</dl>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<p class="Pp">Sent to the running map through its control socket. The reply
+    starts with <b>ok</b> or <b>error: REASON</b>; the program prints it and
+    exits 0 on <b>ok</b>, 1 on an error or when no map is running. A relative
+    geojson path is made absolute first.</p>
+<dl class="Bl-tag">
+  <dt id="pin"><a class="permalink" href="#pin"><b>pin</b><i> ID LAT LON
+    </i><b>[color=N]</b><i> [LABEL...]</i></a></dt>
+  <dd>A pin with an optional label.</dd>
+  <dt id="route"><a class="permalink" href="#route"><b>route</b><i> ID
+    </i><b>[color=N]</b><i> LAT,LON LAT,LON ...</i></a></dt>
+  <dd>A polyline (2 to 20000 points).</dd>
+  <dt id="circle"><a class="permalink" href="#circle"><b>circle</b><i> ID LAT
+    LON RADIUS_KM </i><b>[color=N]</b><i> [LABEL...]</i></a></dt>
+  <dd>A circle (0.001 to 20000 km).</dd>
+  <dt id="geojson"><a class="permalink" href="#geojson"><b>geojson</b><i> ID
+    </i><b>[color=N]</b><i> PATH</i></a></dt>
+  <dd>A GeoJSON file (Point, LineString, Polygon, Multi*, GeometryCollection,
+      Feature, FeatureCollection) of at most 5 MB; the name of a Point is its
+      label. Polygons are outlines.</dd>
+  <dt id="label"><a class="permalink" href="#label"><b>label</b><i> ID LAT LON
+    </i><b>[color=N]</b><i> TEXT...</i></a></dt>
+  <dd>Text without a pin.</dd>
+  <dt id="rm"><a class="permalink" href="#rm"><b>rm</b><i> ID</i></a></dt>
+  <dd>Remove an overlay.</dd>
+  <dt id="clear"><a class="permalink" href="#clear"><b>clear</b></a></dt>
+  <dd>Remove all overlays.</dd>
+  <dt id="goto"><a class="permalink" href="#goto"><b>goto</b><i> LAT LON
+    </i><b>[ZOOM]</b></a></dt>
+  <dd>Move the view.</dd>
+  <dt id="zoom"><a class="permalink" href="#zoom"><b>zoom</b><i> Z</i></a></dt>
+  <dd>Set the zoom (0 to 19).</dd>
+  <dt id="fit"><a class="permalink" href="#fit"><b>fit</b></a></dt>
+  <dd>Fit all overlays in the window.</dd>
+  <dt id="list"><a class="permalink" href="#list"><b>list</b></a></dt>
+  <dd><b>ok N</b> and one line per overlay.</dd>
+  <dt id="get"><a class="permalink" href="#get"><b>get</b></a></dt>
+  <dd><b>ok LAT LON ZOOM COLS ROWS</b>.</dd>
+  <dt id="snapshot"><a class="permalink" href="#snapshot"><b>snapshot</b></a></dt>
+  <dd><b>ok</b>, then the current frame as plain text lines.</dd>
+  <dt><b>mode [braille|pixel]</b></dt>
+  <dd>Report or switch the mode.</dd>
+  <dt id="scale"><a class="permalink" href="#scale"><b>scale</b><i>
+    N</i></a></dt>
+  <dd>The pixel scale.</dd>
+  <dt id="reload"><a class="permalink" href="#reload"><b>reload</b></a></dt>
+  <dd>Read the palette again.</dd>
+</dl>
+<p class="Pp"><i>ID</i> is 1 to 32 letters, digits, dots, underscores or
+    hyphens; adding an existing ID replaces it. <b>color=</b><i>N</i> is 0 to 15
+    or a name such as <b>red</b> or <b>bright-cyan</b>. At most 500 overlays.
+    Latitudes are -90 to 90, longitudes -180 to 180. Control characters are
+    stripped from labels.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="XDG_RUNTIME_DIR"><a class="permalink" href="#XDG_RUNTIME_DIR"><b>XDG_RUNTIME_DIR</b></a></dt>
+  <dd>Where the socket is. Without it <i>/tmp/carbonian-map-UID.sock</i> is
+      used.</dd>
+  <dt id="CARBONIAN_MAP_CONF"><a class="permalink" href="#CARBONIAN_MAP_CONF"><b>CARBONIAN_MAP_CONF</b></a></dt>
+  <dd>Read only that file as the configuration (used by the tests).</dd>
+  <dt id="CARBONIAN_MAP_SIXEL"><a class="permalink" href="#CARBONIAN_MAP_SIXEL"><b>CARBONIAN_MAP_SIXEL</b></a></dt>
+  <dd><b>yes</b> or <b>no</b> overrides the question to the terminal whether it
+      has sixel.</dd>
+  <dt id="CARBONIAN_PALETTE_FILE"><a class="permalink" href="#CARBONIAN_PALETTE_FILE"><b>CARBONIAN_PALETTE_FILE</b></a></dt>
+  <dd>A palette file for the pixel mode.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>$XDG_RUNTIME_DIR/carbonian-map.sock</i></dt>
+  <dd>The control socket (mode 600).</dd>
+  <dt><i>/etc/carbonian/map.conf</i></dt>
+  <dd></dd>
+  <dt><i>~/.config/carbonian/map.conf</i></dt>
+  <dd>The settings (see <b>map.conf</b>(5)).</dd>
+  <dt><i>~/.local/share/carbonian/map/, /usr/share/carbonian/map/</i></dt>
+  <dd>Where layer files are looked up, after the <b>data</b> folders of
+      map.conf.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-map
+carbonian-map pin home -23.5505 -46.6333 Home
+carbonian-map route to-work color=bright-green -23.5505,-46.6333 -23.5614,-46.6559
+carbonian-map --once --size 120x40 --pin -23.55,-46.63,Home
+carbonian-foot -f carbonian-map --mode pixel</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LICENCE"><a class="permalink" href="#LICENCE">LICENCE</a></h1>
+<p class="Pp">Map data: Natural Earth (public domain), and OpenStreetMap,
+    &#x00A9; OpenStreetMap contributors (ODbL).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>map.conf</b>(5), <b>carbonian-foot</b>(1),
+    <b>carbonian-palette</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

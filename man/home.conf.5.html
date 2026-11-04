@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>HOME.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">HOME.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">HOME.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">home.conf - the house's devices of carbonian-home</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line. /etc/carbonian/home.conf is read
+    first, then ~/.config/carbonian/home.conf, which wins key by key.
+    <b>carbonian-home</b>(1) reads them when it starts; a bad value is ignored.
+    The token is not here: it goes alone in ~/.config/carbonian/thinq-token,
+    mode 600.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="refresh"><a class="permalink" href="#refresh"><b>refresh
+    60s</b></a></dt>
+  <dd>How often the widget reads the state while the widgets are on screen;
+      never below 15s, since LG limits the calls. While the widgets are hidden
+      nothing is read.</dd>
+  <dt id="aircon"><a class="permalink" href="#aircon"><b>aircon</b></a></dt>
+  <dd>The air conditioner the widget selects first, and the one
+      <b>carbonian-home aircon on</b> (and the other commands) act on when no
+      name is given: its name in the ThinQ app or its id (<b>carbonian-home
+      devices</b> lists them). Empty: the widget starts on the account's first
+      one, and a command without a name needs one when there are several.</dd>
+  <dt id="samsung"><a class="permalink" href="#samsung"><b>samsung-callback</b></a></dt>
+  <dd>Where SmartThings sends the browser back after <b>carbonian-home login
+      samsung</b>. Empty: <i>http://localhost:8645/callback</i>, answered by the
+      command itself. SmartThings refuses localhost (403 Forbidden: its gate
+      turns away any address with localhost or 127.0.0.1 in it); then an
+      <b>https</b> address of one's own, such as a page that shows the code to
+      copy and paste in the terminal (Carbonian's,
+      <i>https://carbonian.org/home/callback/samsung/</i>, a page per maker that
+      says where the sign-in came from and what happens next); with no page
+      there, the address the browser ends at is pasted instead. The sign-in adds
+      it to carbonian-home's app in the account (with the token from
+      account.smartthings.com).</dd>
+  <dt id="country"><a class="permalink" href="#country"><b>country
+    BR</b></a></dt>
+  <dd>The account's country, two letters. It picks LG's region: the Americas,
+      Asia or Europe.</dd>
+  <dt id="scene"><a class="permalink" href="#scene"><b>scene </b><i>NAME KIND
+    WHICH SETTINGS</i></a></dt>
+  <dd>A scene belongs to the house: several devices set at once, by
+      <b>carbonian-home scene</b> <i>NAME</i> or a number key in the widget (1
+      the first scene, 2 the next, up to 9). Each line is for one kind of
+      device, and a scene can have lines of several kinds.</dd>
+</dl>
+<div class="Bd-indent">
+<dl class="Bl-tag">
+  <dt id="KIND"><a class="permalink" href="#KIND"><i>KIND</i></a></dt>
+  <dd>The kind of device the line is for: <b>aircon</b> (LG's air conditioners)
+      or <b>tv</b> (Samsung's TVs). A line of another kind, or without one, is
+      ignored.</dd>
+  <dt id="WHICH"><a class="permalink" href="#WHICH"><i>WHICH</i></a></dt>
+  <dd><b>all</b> or names as in the ThinQ app, comma separated (<b>sala de
+      jantar, quarto</b>); case and accents do not matter.</dd>
+  <dt id="SETTINGS"><a class="permalink" href="#SETTINGS"><i>SETTINGS</i></a></dt>
+  <dd>For <b>tv</b>: <b>on</b>, <b>off</b> (an older set is not turned on over
+      the network: its remote does it), <b>volume </b><i>N,</i> <b>mute</b>,
+      <b>unmute</b>, <b>input </b><i>NAME</i> (<b>tv</b>, <b>hdmi1</b>),
+      <b>sound </b><i>NAME</i> (the TV's sound modes). For <b>aircon</b>:
+      <b>on</b>, <b>off</b>; a mode: <b>heat</b>, <b>cool</b>, <b>auto</b>,
+      <b>dry</b>, <b>fan</b>; a target in &#x00B0;C: <b>23&#x00B0;C</b>,
+      <b>21.5</b> or <b>21,5</b>; <b>fan low</b>, <b>mid</b>, <b>high</b> or
+      <b>auto</b>. A mode, a target or a fan speed turns the unit on. The target
+      goes to the mode the scene sets (or the unit is in), rounded to the unit's
+      step; a value out of its range stops that unit before anything is sent to
+      it.</dd>
+</dl>
+</div>
+<dl class="Bl-tag">
+  <dt></dt>
+  <dd>The lines of one name add up; for a unit two lines name, the later one
+      wins. A scene in ~/.config/carbonian/home.conf replaces the one of the
+      same name in /etc/carbonian/home.conf. What a unit already is (on, the
+      mode, the fan) is not sent again. A line that cannot be read is ignored,
+      and said on the command line.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/home.conf</i>
+  <br/>
+  <i>~/.config/carbonian/home.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>refresh 2m
+aircon Suite
+# coming home on a cold day
+scene inverno   aircon   all                     heat 23&#x00B0;C fan low
+# summer
+scene verao     aircon   all                     cool 19&#x00B0;C fan mid
+# the night: the bedrooms cool, the rest off
+scene noite     aircon   quarto, su&#x00ED;te           cool 22&#x00B0;C fan low
+scene noite     aircon   sala, sala de jantar    off</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-home</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

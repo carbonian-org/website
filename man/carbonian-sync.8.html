@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SYNC(8)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SYNC(8)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SYNC(8)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-sync - install what Carbonian's factory published</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>/usr/lib/carbonian/carbonian-sync</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-sync</b> brings the packages that Carbonian's factory
+    published to the machine, by itself. <b>carbonian-sync.timer</b> runs it
+    every 15 minutes, the first time 30 minutes after the boot. Each run:</p>
+<dl class="Bl-tag">
+  <dt>1.</dt>
+  <dd>refreshes the Carbonian archive only (the apt source in
+      <i>/etc/apt/sources.list.d/carbonian.sources</i> or
+      <i>carbonian.list</i>);</dd>
+  <dt>2.</dt>
+  <dd>chooses the installed packages whose new version comes from the Carbonian
+      archive (origin <b>Carbonian</b>), from a simulated upgrade; a version the
+      archive moved down is followed too (the Raspberry Pi 2 pins its archive at
+      1001);</dd>
+  <dt>3.</dt>
+  <dd>upgrades those with <b>apt-get install --only-upgrade</b>, with what they
+      declare as dependencies (Depends and Pre-Depends): a new kernel, a package
+      new in carbonian-desktop's Depends, a newer Debian library that one of
+      them needs. Recommends are not followed, and nothing is removed: when the
+      packages together need a removal, each is tried alone and the one that
+      still needs it is held back (logged).</dd>
+</dl>
+<p class="Pp">Nothing else is upgraded: an update of Debian's own packages is
+    the user's to install (<b>apt upgrade</b>).</p>
+<section class="Ss">
+<h2 class="Ss" id="The_user's_apt_comes_first"><a class="permalink" href="#The_user's_apt_comes_first">The
+  user's apt comes first</a></h2>
+<p class="Pp"><b>carbonian-sync</b> never waits for apt's lock (it passes
+    <b>DPkg::Lock::Timeout=0</b>): when another apt or dpkg holds it, the run is
+    skipped (logged) and the next one tries again. While <b>carbonian-sync</b>
+    installs, a user's apt and apt-get wait for it, up to 10 minutes, instead of
+    failing with &quot;Could not get lock&quot;
+    (<i>/etc/apt/apt.conf.d/50carbonian-sync</i>).</p>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/var/log/carbonian-sync.log</i>
+  <br/>
+  <i>/etc/apt/apt.conf.d/50carbonian-sync</i>
+  <br/>
+  <i>/usr/lib/systemd/system/carbonian-sync.timer</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp">Run it now and read what it did:</p>
+<p class="Pp"></p>
+<pre>sudo systemctl start carbonian-sync.service
+tail /var/log/carbonian-sync.log
+</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>apt-get</b>(8), <b>apt_preferences</b>(5),
+  <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

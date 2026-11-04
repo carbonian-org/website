@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-CLOCK(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-CLOCK(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-CLOCK(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-clock - a big-digit clock for a terminal pane</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-clock</b> [<b>--once</b>] [<b>--panel</b>
+    <i>NAME</i>] [<b>--format</b> <b>24h</b>|<b>12h</b>] [<b>--seconds</b>
+    <b>yes</b>|<b>no</b>] [<b>--date</b> <b>yes</b>|<b>no</b>]
+    [<b>--date-format</b> <i>FORMAT</i>] [<b>--size</b>
+    <b>auto</b>|<b>large</b>|<b>small</b>|<b>text</b>] [<b>--color</b>
+    <i>COLOUR</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The &quot;time&quot; widget of the widgets panel
+    (<b>widgets.conf</b>(5)): the time in large digits drawn with block
+    characters, centred in the terminal and as large as it fits, with the date
+    under it, in the locale's words, when there is room. The digits are in one
+    of the terminal's 16 colours (the palette's accent, ANSI magenta, by
+    default), so a <b>carbonian-palette set</b> recolours them without a redraw.
+    A change of the terminal's size (SIGWINCH) draws them again at the new size.
+    Keys typed into its pane are read and dropped.</p>
+<p class="Pp">It writes to the terminal only when the text it shows changes: one
+    timer on the wall clock wakes it at the next minute (or second, with seconds
+    on), so a suspend or a change of the clock cannot leave it late. With
+    <b>--panel</b> <i>NAME</i> it keeps the compositor's <b>watch</b> connection
+    open (<b>carbonian-ctl</b>(1)): while that panel is hidden the timer is off
+    and nothing wakes it, and the moment the panel opens it draws the time and
+    reads its settings again. Without the compositor's socket, or with a shell
+    older than <b>watch</b>, it keeps its timer alone. A change of
+    /etc/localtime is seen when the panel opens.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Print one frame for the terminal's size (COLUMNS and LINES when standard
+      output is not a terminal) and exit, in colour only on a terminal.</dd>
+  <dt id="panel"><a class="permalink" href="#panel"><b>--panel</b><i>
+    NAME</i></a></dt>
+  <dd>The compositor's panel the clock is in (<b>widgets</b>): it sleeps while
+      that panel is hidden. Without it the clock keeps its timer.</dd>
+  <dt><b>--</b><i>KEY</i><b> VALUE</b></dt>
+  <dd>A key of <b>clock.conf</b>(5), which wins over its files: <b>--format</b>,
+      <b>--seconds</b>, <b>--date</b>, <b>--date-format</b>, <b>--size</b>,
+      <b>--color</b> (also written <b>--key=value</b>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>The compositor's control socket (default
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>).</dd>
+  <dt id="TZ"><a class="permalink" href="#TZ"><b>TZ</b>, <b>LC_TIME</b></a></dt>
+  <dd>The time zone and the language of the date, as for any program.</dd>
+  <dt id="CARBONIAN_CLOCK_NOW"><a class="permalink" href="#CARBONIAN_CLOCK_NOW"><b>CARBONIAN_CLOCK_NOW</b></a></dt>
+  <dd>With <b>--once</b>, the time to show, in seconds since 1970 (for
+    tests).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/clock.conf</i>
+  <br/>
+  <i>~/.config/carbonian/clock.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>time 20% /usr/bin/carbonian-clock --panel widgets
+carbonian-clock --once --seconds yes</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>clock.conf</b>(5), <b>widgets.conf</b>(5),
+    <b>carbonian-ctl</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

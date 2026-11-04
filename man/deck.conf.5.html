@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>DECK.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">DECK.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">DECK.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">deck.conf - the keys of Carbonian's Stream Deck</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">One <b>key value</b> per line; <b>#</b> starts a comment.
+    /etc/carbonian/deck.conf is read first, then ~/.config/carbonian/deck.conf.
+    A setting in the user's file wins over the same setting in /etc. Keys are
+    taken as a whole: once the user's file has a <b>key</b> line, its keys are
+    the whole deck and none of the system's are shown (start from a copy of the
+    system's file). <b>carbonian-deck</b>(1) reads both files again within a
+    second of a change, and redraws the deck. A line it cannot read is reported
+    on its standard error (the user journal) and skipped, never fatal.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">When:</p>
+<dl class="Bl-tag">
+  <dt id="idle"><a class="permalink" href="#idle"><b>idle 10min</b></a></dt>
+  <dd>How long without a press before the deck dims to <b>idle-brightness</b>
+      (<b>s</b>, <b>min</b> or <b>h</b>; <b>0</b> never). The press that wakes
+      it runs nothing.</dd>
+</dl>
+<p class="Pp">What: the keys count from 1, the top left key, along the rows (an
+    XL has 8 by 4).</p>
+<dl class="Bl-tag">
+  <dt id="key"><a class="permalink" href="#key"><b>key </b><i>N </i><b>label
+    </b><i>TEXT</i></a></dt>
+  <dd>What the key shows. A Nerd Font glyph first, followed by a space, is drawn
+      large with the rest under it; <b>\n</b> breaks a line. The text shrinks to
+      fit the key.</dd>
+  <dt id="key~2"><a class="permalink" href="#key~2"><b>key </b><i>N
+    </i><b>program </b><i>COMMAND</i></a></dt>
+  <dd>What a press runs, through <b>sh -c</b>, with the session's
+    environment.</dd>
+  <dt id="key~3"><a class="permalink" href="#key~3"><b>key </b><i>N </i><b>color
+    </b><i>NAME</i></a></dt>
+  <dd>The glyph's colour, and the key's while it is held: a palette colour
+      (<b>accent</b>, <b>color1</b> ... <b>color15</b>, <b>highlight</b> ...) or
+      <b>#rrggbb</b>. Default: <b>accent</b>.</dd>
+  <dt id="key~4"><a class="permalink" href="#key~4"><b>key </b><i>N </i><b>on
+    </b><i>PATH</i></a></dt>
+  <dd>A state the key shows: while the file <i>PATH</i> exists (<b>~/</b> is the
+      home) the key shows its <b>label-on</b> and <b>color-on</b> instead of its
+      label and colour, within a second of the change. Its program is what makes
+      and removes the file (the voice agent's mute is one: <b>carbonian-voice
+      mute toggle</b>).</dd>
+  <dt id="key~5"><a class="permalink" href="#key~5"><b>key </b><i>N
+    </i><b>label-on </b><i>TEXT</i></a></dt>
+  <dd></dd>
+  <dt id="key~6"><a class="permalink" href="#key~6"><b>key </b><i>N
+    </i><b>color-on </b><i>NAME</i></a></dt>
+  <dd>The label and colour while the <b>on</b> file exists.</dd>
+  <dt id="key~7"><a class="permalink" href="#key~7"><b>key </b><i>N
+    </i><b>none</b></a></dt>
+  <dd>An empty slot (in the user's file, to leave a key blank).</dd>
+</dl>
+<p class="Pp">How it looks:</p>
+<dl class="Bl-tag">
+  <dt id="brightness"><a class="permalink" href="#brightness"><b>brightness
+    70%</b></a></dt>
+  <dd></dd>
+  <dt id="idle~2"><a class="permalink" href="#idle~2"><b>idle-brightness
+    10%</b></a></dt>
+  <dd></dd>
+  <dt id="font"><a class="permalink" href="#font"><b>font JetBrains
+    Mono:bold</b></a></dt>
+  <dd>The labels' font, a fontconfig name.</dd>
+  <dt id="symbols"><a class="permalink" href="#symbols"><b>symbols Symbols Nerd
+    Font Mono</b></a></dt>
+  <dd>Where the glyphs the label font lacks come from.</dd>
+  <dt id="font~2"><a class="permalink" href="#font~2"><b>font-size
+    15px</b></a></dt>
+  <dd>The labels' size on a 96-pixel key (scaled on smaller keys).</dd>
+</dl>
+<p class="Pp">The colours come from the palette
+    (/var/lib/carbonian/palette/palette): the key is <b>surface_2</b>, its text
+    <b>foreground</b>, an empty slot <b>background</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLE"><a class="permalink" href="#EXAMPLE">EXAMPLE</a></h1>
+<pre>key 1 label &#xF0570; Overview
+key 1 program carbonian-ctl overview
+key 9 label &#xF03D8; Forest
+key 9 program carbonian-palette set forest
+key 9 color color2</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/deck.conf</i>
+  <br/>
+  <i>~/.config/carbonian/deck.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-deck</b>(1), <b>carbonian-palette</b>(1),
+    <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">November 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

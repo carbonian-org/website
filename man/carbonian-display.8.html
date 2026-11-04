@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-DISPLAY(8)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-DISPLAY(8)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-DISPLAY(8)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-display - force screens on and off in the kernel
+    (development)</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-display</b>
+    [<b>internal</b>|<b>external</b>|<b>extend</b>|<b>status</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Forces the connectors on and off in the kernel; carbonian-shell
+    follows. Its interface lives on the first screen it has, and a screen that
+    comes back joins as the second. It is a development tool from before the
+    shell had display modes: use <b>carbonian-ctl display</b> in a session. It
+    runs itself again through <b>sudo</b>(8) when not root.</p>
+<dl class="Bl-tag">
+  <dt id="internal"><a class="permalink" href="#internal"><b>internal</b></a></dt>
+  <dd>The laptop's panel only (external screens forced off).</dd>
+  <dt id="external"><a class="permalink" href="#external"><b>external</b></a></dt>
+  <dd>The external screens only (the panel forced off).</dd>
+  <dt id="extend"><a class="permalink" href="#extend"><b>extend</b></a></dt>
+  <dd>Both, the interface on the panel.</dd>
+  <dt id="status"><a class="permalink" href="#status"><b>status</b></a></dt>
+  <dd>(the default) The state of each connector.</dd>
+</dl>
+<p class="Pp">Ports on a laptop's dedicated GPU need <b>gpu all</b> in
+    <b>display.conf</b>(5).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>display.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

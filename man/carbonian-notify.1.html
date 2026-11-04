@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NOTIFY(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NOTIFY(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NOTIFY(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-notify - the Carbonian notification center</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-notify</b>
+  <br/>
+  <b>carbonian-notify daemon</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-notify daemon</b> is an
+    <b>org.freedesktop.Notifications</b> server. D-Bus starts it with the first
+    notification. It keeps the history and shows each notification for a moment
+    as a toast drawn by the compositor, or, when the compositor cannot, in
+    tmux's status line.</p>
+<p class="Pp"><b>carbonian-notify</b> with no argument shows the history as a
+    list in the terminal. It is the top slot of the drawer (see
+    <b>drawer.conf</b>(5)). It needs a terminal. The newest notification is
+    first. The keys:</p>
+<dl class="Bl-tag">
+  <dt id="j"><a class="permalink" href="#j"><b>j k</b></a></dt>
+  <dd></dd>
+  <dt id="Down"><a class="permalink" href="#Down"><b>Down Up</b></a></dt>
+  <dd>Move.</dd>
+  <dt id="g"><a class="permalink" href="#g"><b>g G</b></a></dt>
+  <dd>First, last.</dd>
+  <dt id="Enter"><a class="permalink" href="#Enter"><b>Enter</b></a></dt>
+  <dd>Open: the notification's default action (an application's window is taken
+      back to the front). A left click does the same.</dd>
+  <dt id="d"><a class="permalink" href="#d"><b>d</b></a></dt>
+  <dd>Dismiss that notification.</dd>
+  <dt id="D"><a class="permalink" href="#D"><b>D</b></a></dt>
+  <dd>Clear them all.</dd>
+</dl>
+<p class="Pp">The mouse wheel moves the selection.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<dl class="Bl-tag">
+  <dt><i>$XDG_RUNTIME_DIR/carbonian-notify/history</i></dt>
+  <dd>The history, one notification per line, written by the daemon only. At
+      most 200 are kept.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">2 for an unknown argument; 1 if the list is run without a
+    terminal.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-ctl</b>(1), <b>carbonian-drawer</b>(1),
+    <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

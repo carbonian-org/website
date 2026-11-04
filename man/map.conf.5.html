@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>MAP.CONF(5)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">MAP.CONF(5)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">MAP.CONF(5)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">map.conf - settings of carbonian-map</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">/etc/carbonian/map.conf is read first, then
+    ~/.config/carbonian/map.conf, which wins. One <b>key value</b> per line;
+    <b>#</b> starts a comment; a bad line is ignored. It is read when the map
+    starts. Options on the command line win over it.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="start"><a class="permalink" href="#start"><b>start</b><i> LAT LON
+    </i><b>[ZOOM]</b></a></dt>
+  <dd>Where it opens, such as <b>23.55S 46.63W 11</b> or <b>-23.55 -46.63
+      11</b>.</dd>
+  <dt id="mode"><a class="permalink" href="#mode"><b>mode braille</b></a></dt>
+  <dd><b>braille</b> or <b>pixel</b>.</dd>
+  <dt id="pixel"><a class="permalink" href="#pixel"><b>pixel-scale
+    2</b></a></dt>
+  <dd>1 to 4.</dd>
+  <dt id="palette"><a class="permalink" href="#palette"><b>palette
+    auto</b></a></dt>
+  <dd><b>auto</b> (the system's), a name, or a .toml file.</dd>
+  <dt id="passthrough"><a class="permalink" href="#passthrough"><b>passthrough
+    no</b></a></dt>
+  <dd><b>yes</b> wraps the sixel for tmux's passthrough.</dd>
+  <dt id="data"><a class="permalink" href="#data"><b>data</b><i>
+    DIR</i></a></dt>
+  <dd>A folder where layer files are looked up; repeatable, the first match
+      wins.</dd>
+  <dt id="layer"><a class="permalink" href="#layer"><b>layer</b><i> NAME
+    </i><b>on</b><i>|</i><b>off</b></a></dt>
+  <dd>Turn a built-in layer on or off: countries-110m, countries-50m, places,
+      saopaulo, cursino.</dd>
+  <dt id="layer~2"><a class="permalink" href="#layer~2"><b>layer</b><i> NAME
+    FILE KIND ZOOM-FROM ZOOM-TO COLOUR </i><b>[labels=ZOOM]
+    [cover=S,W,N,E]</b></a></dt>
+  <dd>Add or replace a layer. <i>KIND</i> is <b>countries</b> (GeoJSON
+      polygons), <b>places</b> (GeoJSON points with name and pop_max) or
+      <b>osm</b> (Overpass JSON). The layer is drawn from ZOOM-FROM up to, not
+      including, ZOOM-TO. <i>COLOUR</i> is a colour name, grey, default or 0 to
+      15 (braille only for osm). <b>labels=</b> is the zoom from which an osm
+      layer writes suburb names; <b>cover=</b> is the box where the layer is
+      complete, so the layers before it are not drawn inside it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/map.conf</i>
+  <br/>
+  <i>~/.config/carbonian/map.conf</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-map</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">October 2026</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>
