@@ -10,10 +10,10 @@
 <body>
 <div class="carbonian-nav"><a href="../index.html">carbonian.org</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
 <header class="man"><img src="../carbonian-crystal.svg" alt=""><h1>Carbonian manual pages</h1></header>
-<p class="lead">Every command and configuration file Carbonian installs, as <code>man</code> shows it on the system: 96 pages from 28 packages. Type to search by name, description or package.</p>
+<p class="lead">Every command and configuration file Carbonian installs, as <code>man</code> shows it on the system: 114 pages from 33 packages. Type to search by name, description or package.</p>
 <input class="search" id="q" type="search" placeholder="search: palette, vr, lock, .conf, carbonian-shell..." autofocus>
 <nav class="sections"><a href="#s1">1. Commands</a><a href="#s5">5. Configuration files</a><a href="#s7">7. Overviews</a><a href="#s8">8. System commands</a></nav>
-<section data-sec="1"><h2 id="s1">1. Commands<span class="count">52</span></h2>
+<section data-sec="1"><h2 id="s1">1. Commands<span class="count">69</span></h2>
 <table class="index">
 <tr><td class="name"><a href="carbonian-arrange.1.html">carbonian-arrange(1)</a></td><td class="desc">arrange the screens by dragging them</td><td class="pkg">carbonian-arrange</td></tr>
 <tr><td class="name"><a href="carbonian-browse.1.html">carbonian-browse(1)</a></td><td class="desc">open links in Chromium without covering the terminal pane</td><td class="pkg">carbonian-theme</td></tr>
@@ -35,6 +35,7 @@
 <tr><td class="name"><a href="carbonian-hotspot.1.html">carbonian-hotspot(1)</a></td><td class="desc">the hot spot panel</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-hwcheck.1.html">carbonian-hwcheck(1)</a></td><td class="desc">test what this machine does under carbonian-shell, and write a report</td><td class="pkg">carbonian-survey</td></tr>
 <tr><td class="name"><a href="carbonian-idle.1.html">carbonian-idle(1)</a></td><td class="desc">what happens when nobody touches the machine</td><td class="pkg">carbonian-shell</td></tr>
+<tr><td class="name"><a href="carbonian-jnb.1.html">carbonian-jnb(1)</a></td><td class="desc">run a Julia notebook cell by cell, with Makie figures in the palette shown as sixel</td><td class="pkg">carbonian-notebook</td></tr>
 <tr><td class="name"><a href="carbonian-keyboard.1.html">carbonian-keyboard(1)</a></td><td class="desc">Carbonian&#x27;s RGB keyboard</td><td class="pkg">carbonian-keyboard</td></tr>
 <tr><td class="name"><a href="carbonian-launch.1.html">carbonian-launch(1)</a></td><td class="desc">the Carbonian launcher</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-launcher.1.html">carbonian-launcher(1)</a></td><td class="desc">the picker of the Carbonian launcher</td><td class="pkg">carbonian-launcher</td></tr>
@@ -43,12 +44,16 @@
 <tr><td class="name"><a href="carbonian-map.1.html">carbonian-map(1)</a></td><td class="desc">an offline map in the terminal</td><td class="pkg">carbonian-map</td></tr>
 <tr><td class="name"><a href="carbonian-mcp.1.html">carbonian-mcp(1)</a></td><td class="desc">Carbonian&#x27;s desktop and utilities as an MCP server, for a model to use</td><td class="pkg">carbonian-mcp</td></tr>
 <tr><td class="name"><a href="carbonian-monitor.1.html">carbonian-monitor(1)</a></td><td class="desc">the hardware monitor panel</td><td class="pkg">carbonian-shell</td></tr>
+<tr><td class="name"><a href="carbonian-nb.1.html">carbonian-nb(1)</a></td><td class="desc">run a Jupyter notebook (Python, R, Julia) in the terminal and show its outputs and sixel figures</td><td class="pkg">carbonian-notebook</td></tr>
 <tr><td class="name"><a href="carbonian-net.1.html">carbonian-net(1)</a></td><td class="desc">choose, join and edit network connections in the terminal</td><td class="pkg">carbonian-theme</td></tr>
 <tr><td class="name"><a href="carbonian-netwatch.1.html">carbonian-netwatch(1)</a></td><td class="desc">start, stop and read the network-egress monitor</td><td class="pkg">carbonian-netwatch</td></tr>
 <tr><td class="name"><a href="carbonian-notebook.1.html">carbonian-notebook(1)</a></td><td class="desc">IPython with plots drawn in the terminal, in the palette&#x27;s colours</td><td class="pkg">carbonian-notebook</td></tr>
 <tr><td class="name"><a href="carbonian-notify.1.html">carbonian-notify(1)</a></td><td class="desc">the Carbonian notification center</td><td class="pkg">carbonian-notify</td></tr>
+<tr><td class="name"><a href="carbonian-nvim.1.html">carbonian-nvim(1)</a></td><td class="desc">Neovim with Carbonian&#x27;s configuration, in its own NVIM_APPNAME apart from ~/.config/nvim</td><td class="pkg">carbonian-nvim</td></tr>
 <tr><td class="name"><a href="carbonian-palette.1.html">carbonian-palette(1)</a></td><td class="desc">the colours of the whole system, from one palette</td><td class="pkg">carbonian-theme</td></tr>
+<tr><td class="name"><a href="carbonian-pause-hidden.1.html">carbonian-pause-hidden(1)</a></td><td class="desc">run a command and stop it (SIGSTOP) while its Carbonian panel is not on screen</td><td class="pkg">carbonian-pause-hidden</td></tr>
 <tr><td class="name"><a href="carbonian-quick.1.html">carbonian-quick(1)</a></td><td class="desc">the quick settings panel</td><td class="pkg">carbonian-shell</td></tr>
+<tr><td class="name"><a href="carbonian-quick-settings.1.html">carbonian-quick-settings(1)</a></td><td class="desc">the quick settings panel&#x27;s program: tiles, volume and brightness sliders, power actions</td><td class="pkg">carbonian-widget</td></tr>
 <tr><td class="name"><a href="carbonian-rename.1.html">carbonian-rename(1)</a></td><td class="desc">rename the current tab</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-respawn.1.html">carbonian-respawn(1)</a></td><td class="desc">start again the program of a panel pane that ended</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-screen.1.html">carbonian-screen(1)</a></td><td class="desc">phones and tablets on a USB cable as more screens</td><td class="pkg">carbonian-screen</td></tr>
@@ -56,16 +61,28 @@
 <tr><td class="name"><a href="carbonian-session.1.html">carbonian-session(1)</a></td><td class="desc">start the Carbonian graphical session</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-shell.1.html">carbonian-shell(1)</a></td><td class="desc">the Carbonian Wayland compositor</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-shot.1.html">carbonian-shot(1)</a></td><td class="desc">take a screenshot</td><td class="pkg">carbonian-shell</td></tr>
+<tr><td class="name"><a href="carbonian-sixel.1.html">carbonian-sixel(1)</a></td><td class="desc">encode RGB pixels or PPM files as sixel pictures, keeping the palette&#x27;s flat colours exact</td><td class="pkg">notebook</td></tr>
 <tr><td class="name"><a href="carbonian-survey.1.html">carbonian-survey(1)</a></td><td class="desc">tell the Carbonian project what hardware it runs on, if you want to</td><td class="pkg">carbonian-survey</td></tr>
 <tr><td class="name"><a href="carbonian-suspend.1.html">carbonian-suspend(1)</a></td><td class="desc">lock the session, then suspend the machine</td><td class="pkg">carbonian-shell</td></tr>
 <tr><td class="name"><a href="carbonian-sysmon.1.html">carbonian-sysmon(1)</a></td><td class="desc">the system monitor of the widgets and of the monitor panel</td><td class="pkg">carbonian-theme</td></tr>
 <tr><td class="name"><a href="carbonian-tray.1.html">carbonian-tray(1)</a></td><td class="desc">the Carbonian system tray</td><td class="pkg">carbonian-tray</td></tr>
 <tr><td class="name"><a href="carbonian-tweaks.1.html">carbonian-tweaks(1)</a></td><td class="desc">the settings of the conf files, in one screen</td><td class="pkg">carbonian-theme</td></tr>
 <tr><td class="name"><a href="carbonian-view.1.html">carbonian-view(1)</a></td><td class="desc">images and Markdown in the terminal, drawn with sixel</td><td class="pkg">carbonian-notebook</td></tr>
+<tr><td class="name"><a href="carbonian-view3d.1.html">carbonian-view3d(1)</a></td><td class="desc">show a 3D file (OBJ, STL, PLY) in a desktop window with the VR home&#x27;s renderer</td><td class="pkg">carbonian-vr-home</td></tr>
 <tr><td class="name"><a href="carbonian-voice.1.html">carbonian-voice(1)</a></td><td class="desc">Carbonian&#x27;s local voice core, in a small box</td><td class="pkg">carbonian-voice</td></tr>
+<tr><td class="name"><a href="carbonian-voice-setup.1.html">carbonian-voice-setup(1)</a></td><td class="desc">build whisper.cpp, llama.cpp and Piper and download the models carbonian-voice needs</td><td class="pkg">carbonian-voice</td></tr>
 <tr><td class="name"><a href="carbonian-vr.1.html">carbonian-vr(1)</a></td><td class="desc">Carbonian&#x27;s VR: the headset and the XR runtime</td><td class="pkg">carbonian-vr</td></tr>
+<tr><td class="name"><a href="carbonian-vr-figure.1.html">carbonian-vr-figure(1)</a></td><td class="desc">send a picture or a live 3D matplotlib figure to the VR home as a see-through panel</td><td class="pkg">carbonian-notebook</td></tr>
+<tr><td class="name"><a href="carbonian-vr-home.1.html">carbonian-vr-home(1)</a></td><td class="desc">Carbonian&#x27;s VR home: the shell&#x27;s terminal, areas and windows as panels in an OpenXR headset</td><td class="pkg">carbonian-vr-home</td></tr>
 <tr><td class="name"><a href="carbonian-vr-phone.1.html">carbonian-vr-phone(1)</a></td><td class="desc">a phone in a cardboard holder as a VR headset</td><td class="pkg">carbonian-vr-phone</td></tr>
+<tr><td class="name"><a href="carbonian-vr-phone-encode.1.html">carbonian-vr-phone-encode(1)</a></td><td class="desc">the fallback H.264 encoder (ffmpeg) that Monado&#x27;s phone target sends frames to</td><td class="pkg">carbonian-vr-phone</td></tr>
 <tr><td class="name"><a href="carbonian-vscode.1.html">carbonian-vscode(1)</a></td><td class="desc">VS Code in the palette&#x27;s colours</td><td class="pkg">carbonian-vscode</td></tr>
+<tr><td class="name"><a href="carbonian-widget-about.1.html">carbonian-widget-about(1)</a></td><td class="desc">widget: a card about this computer, its versions, hardware, network and waiting updates</td><td class="pkg">carbonian-widget</td></tr>
+<tr><td class="name"><a href="carbonian-widget-calendar.1.html">carbonian-widget-calendar(1)</a></td><td class="desc">widget: the month and the next 14 days of calcurse appointments and events</td><td class="pkg">carbonian-widget</td></tr>
+<tr><td class="name"><a href="carbonian-widget-glance.1.html">carbonian-widget-glance(1)</a></td><td class="desc">widget: battery, temperature, memory, disk, uptime and load at a glance</td><td class="pkg">carbonian-widget</td></tr>
+<tr><td class="name"><a href="carbonian-widget-nowplaying.1.html">carbonian-widget-nowplaying(1)</a></td><td class="desc">widget: what an MPRIS media player plays now, its progress and play/pause keys</td><td class="pkg">carbonian-widget</td></tr>
+<tr><td class="name"><a href="carbonian-widget-todo.1.html">carbonian-widget-todo(1)</a></td><td class="desc">widget: the pending Taskwarrior tasks, to add, mark done and delete</td><td class="pkg">carbonian-widget</td></tr>
+<tr><td class="name"><a href="carbonian-widget-weather.1.html">carbonian-widget-weather(1)</a></td><td class="desc">widget: the weather from wttr.in for a set place, now, the next hours and days</td><td class="pkg">carbonian-widget</td></tr>
 <tr><td class="name"><a href="carbonian-widgets.1.html">carbonian-widgets(1)</a></td><td class="desc">the widgets screen</td><td class="pkg">carbonian-shell</td></tr>
 </table></section>
 <section data-sec="5"><h2 id="s5">5. Configuration files<span class="count">35</span></h2>
@@ -106,9 +123,10 @@
 <tr><td class="name"><a href="wallpaper.conf.5.html">wallpaper.conf(5)</a></td><td class="desc">the pattern behind the overview</td><td class="pkg">carbonian-wallpapers</td></tr>
 <tr><td class="name"><a href="widgets.conf.5.html">widgets.conf(5)</a></td><td class="desc">the widgets screen</td><td class="pkg">carbonian-theme</td></tr>
 </table></section>
-<section data-sec="7"><h2 id="s7">7. Overviews<span class="count">1</span></h2>
+<section data-sec="7"><h2 id="s7">7. Overviews<span class="count">2</span></h2>
 <table class="index">
 <tr><td class="name"><a href="carbonian.7.html">carbonian(7)</a></td><td class="desc">a Wayland and tmux centred Linux distribution</td><td class="pkg">carbonian-theme</td></tr>
+<tr><td class="name"><a href="carbonian-widget.7.html">carbonian-widget(7)</a></td><td class="desc">Carbonian&#x27;s widget programs and quick settings panel: an overview</td><td class="pkg">carbonian-widget</td></tr>
 </table></section>
 <section data-sec="8"><h2 id="s8">8. System commands<span class="count">8</span></h2>
 <table class="index">

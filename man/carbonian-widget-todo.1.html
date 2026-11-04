@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-WIDGET-TODO(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-WIDGET-TODO(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-WIDGET-TODO(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-widget-todo - widget: the pending Taskwarrior tasks, to
+    add, mark done and delete</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-widget-todo</b> [<b>--once</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The &quot;todo&quot; widget of the widgets screen
+    (<b>widgets.conf</b>(5)): the pending tasks of <b>task</b>(1), most urgent
+    first, and how many there are. Each line has a mark (<b>!</b> for priority
+    H, &#x2022; for a started task, &#x25CB; otherwise), the description, and on
+    the right the project, the tags and when it is due: overdue (red), today
+    (yellow), tomorrow, or the weekday and date. The selected task is in reverse
+    video in the accent colour.</p>
+<p class="Pp">The tasks are read again after a change, every 5 seconds without a
+    key, and when the widgets are shown; nothing is read while they are
+  hidden.</p>
+<p class="Pp">When the Taskwarrior configuration does not exist, it is created
+    quietly the first time, with a line that includes
+    <i>/usr/share/taskwarrior/dark-16.theme</i> so that the palette decides the
+    tasks' colours.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">With the pane in focus:</p>
+<dl class="Bl-tag">
+  <dt id="j"><a class="permalink" href="#j"><b>j</b>, <b>k</b>, Down,
+    Up</a></dt>
+  <dd>Move the selection.</dd>
+  <dt id="space"><a class="permalink" href="#space"><b>space</b>,
+    <b>x</b></a></dt>
+  <dd>Mark the selected task done.</dd>
+  <dt id="a"><a class="permalink" href="#a"><b>a</b></a></dt>
+  <dd>Add a task: a line typed at the bottom in Taskwarrior's syntax (for
+      example <b>call Ana due:tomorrow +work</b>); Enter adds it, Escape drops
+      it.</dd>
+  <dt id="D"><a class="permalink" href="#D"><b>D</b></a></dt>
+  <dd>Delete the selected task, after a <b>y</b> to confirm.</dd>
+  <dt id="v"><a class="permalink" href="#v"><b>v</b></a></dt>
+  <dd>Run <b>vit</b>, the full Taskwarrior interface, in the pane, when it is
+      installed; the widget comes back when it exits. Without a VIT_DIR and
+      without <i>~/.vit</i>, VIT_DIR is set to <i>/etc/carbonian/vit</i>.</dd>
+  <dt id="r"><a class="permalink" href="#r"><b>r</b></a></dt>
+  <dd>Read the tasks again.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Draw one frame for the terminal's size and exit; no key is read.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="TASKRC"><a class="permalink" href="#TASKRC"><b>TASKRC</b></a></dt>
+  <dd>The Taskwarrior configuration (default <i>~/.taskrc</i>).</dd>
+  <dt id="VIT_DIR"><a class="permalink" href="#VIT_DIR"><b>VIT_DIR</b></a></dt>
+  <dd>Passed to <b>vit</b> as it is; see <b>v</b> above.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.taskrc</i>
+  <br/>
+  <i>/etc/carbonian/vit</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-widget</b>(7), <b>widgets.conf</b>(5),
+  <b>task</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-WIDGET-CALENDAR(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-WIDGET-CALENDAR(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-WIDGET-CALENDAR(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-widget-calendar - widget: the month and the next 14 days
+    of calcurse appointments and events</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-widget-calendar</b> [<b>--once</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The &quot;calendar&quot; widget of the widgets screen
+    (<b>widgets.conf</b>(5)). The month in the locale's words, centred, weeks
+    from Monday with their ISO week number: today in reverse video in the accent
+    colour, the days with something planned in bold, the days of the months
+    around it in grey. Under it, what comes in the next 14 days: the day (today,
+    tomorrow, or the weekday and date), the time (or &quot;all day&quot;) and
+    the text, as many as fit the pane.</p>
+<p class="Pp">Appointments and events come from <b>calcurse -Q</b> when
+    <b>calcurse</b>(1) is installed; without it, or with nothing planned, the
+    widget says &quot;nothing planned&quot;. It is drawn again every 30 seconds
+    while the widgets are shown, and not at all while they are hidden.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Draw one frame for the terminal's size and exit.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-widget</b>(7), <b>widgets.conf</b>(5),
+    <b>calcurse</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

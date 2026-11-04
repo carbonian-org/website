@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-WIDGET-NOWPLAYING(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-WIDGET-NOWPLAYING(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-WIDGET-NOWPLAYING(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-widget-nowplaying - widget: what an MPRIS media player
+    plays now, its progress and play/pause keys</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-widget-nowplaying</b> [<b>--once</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The &quot;nowplaying&quot; widget of the widgets screen
+    (<b>widgets.conf</b>(5)). It shows the title, the artists and the album of
+    what plays, a bar of its progress with the position and the length, and
+    whether it plays or is paused.</p>
+<p class="Pp">The player is any MPRIS player on the user's session bus
+    (Spotatui, a browser, mpv), asked with <b>busctl</b>(1): the one playing,
+    else the first one there. With none, it says &quot;nothing playing&quot;. It
+    asks once a second while the widgets are shown, and nothing while they are
+    hidden.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<p class="Pp">With the pane in focus:</p>
+<dl class="Bl-tag">
+  <dt id="space"><a class="permalink" href="#space"><b>space</b></a></dt>
+  <dd>Play or pause.</dd>
+  <dt id="n"><a class="permalink" href="#n"><b>n</b></a></dt>
+  <dd>The next track.</dd>
+  <dt id="p"><a class="permalink" href="#p"><b>p</b></a></dt>
+  <dd>The previous track.</dd>
+</dl>
+<p class="Pp">Keys typed while the widgets are hidden are dropped.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Draw one frame for the terminal's size and exit; no key is read.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-widget</b>(7), <b>widgets.conf</b>(5),
+    <b>busctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VR-FIGURE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VR-FIGURE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VR-FIGURE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-vr-figure - send a picture or a live 3D matplotlib
+    figure to the VR home as a see-through panel</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-vr-figure</b> [<b>--key</b>
+    <b>auto</b>|<b>none</b>|<b><i>#rrggbb</i></b>] [<b>--title</b> <i>TEXT</i>]
+    <i>FILE</i>...
+  <br/>
+  <b>carbonian-vr-figure --fig3d</b> <i>FILE.fig3d</i>
+  <br/>
+  <b>carbonian-vr-figure --help</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">While the VR home runs (<b>carbonian-ctl vr home on</b>,
+    <b>carbonian-vr-home</b>(1)) it listens on
+    <i>$XDG_RUNTIME_DIR/carbonian-vr-figures.sock</i>; a figure sent there
+    becomes a panel beside the others that shows through where the picture is
+    clear, the plot floating.</p>
+<p class="Pp">Each <i>FILE</i> is a picture (from R, Julia, anything that
+    Python's PIL reads); an opaque picture has its background made clear (see
+    <b>--key</b>), and a picture wider than 3200 pixels is halved. The panel's
+    title is the file's name without its extension.</p>
+<p class="Pp">A 3D plot stays live: dragging it with the mouse turns it, the
+    wheel zooms, the right button closes it. <b>--fig3d</b> is the small process
+    that keeps such a figure and draws each new view; the notebook's Python
+    module carbonian_vrfig starts it (carbonian_mplsixel sends matplotlib
+    figures this way). The same module's model(fig) and view3d(fig) show a 3D
+    figure as an object in the home, or in a window on the desktop
+    (<b>carbonian-view3d</b>(1)).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="key"><a class="permalink" href="#key"><b>--key</b>
+    <b>auto</b>|<b>none</b>|<b><i>#rrggbb</i></b></a></dt>
+  <dd>The colour that becomes clear: <b>auto</b> (the default) the picture's
+      corners when they agree, as a plot's background does; <b>none</b> keeps
+      the picture opaque.</dd>
+  <dt id="title"><a class="permalink" href="#title"><b>--title</b><i>
+    TEXT</i></a></dt>
+  <dd>The panel's title.</dd>
+  <dt id="fig3d"><a class="permalink" href="#fig3d"><b>--fig3d</b><i>
+    FILE.fig3d</i></a></dt>
+  <dd>Keep a 3D matplotlib figure (pickled) live in the home.</dd>
+  <dt id="h"><a class="permalink" href="#h"><b>-h</b>, <b>--help</b></a></dt>
+  <dd>The usage, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">1 when the VR home is not on; 0 otherwise.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_VR_FIGURES"><a class="permalink" href="#CARBONIAN_VR_FIGURES"><b>CARBONIAN_VR_FIGURES</b></a></dt>
+  <dd><b>no</b> keeps figures out of the home.</dd>
+  <dt id="XDG_RUNTIME_DIR"><a class="permalink" href="#XDG_RUNTIME_DIR"><b>XDG_RUNTIME_DIR</b></a></dt>
+  <dd>Where the home's socket is (default <i>/tmp</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/usr/lib/carbonian/notebook/carbonian_vrfig.py</i></p>
+<div class="Bd-indent">The program (Python, with numpy, matplotlib and PIL);
+  this command runs it.</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-vr-home</b>(1), <b>carbonian-notebook</b>(1),
+    <b>carbonian-jnb</b>(1), <b>carbonian-view3d</b>(1),
+  <b>carbonian-ctl</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

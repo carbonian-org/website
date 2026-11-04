@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NVIM(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NVIM(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NVIM(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-nvim - Neovim with Carbonian's configuration, in its own
+    NVIM_APPNAME apart from ~/.config/nvim</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-nvim</b> [<i>NVIM-ARGS</i>...]
+  <br/>
+  <b>carbonian-nvim --make-default</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-nvim</b> runs <b>nvim</b>(1) with NVIM_APPNAME set to
+    <b>carbonian-nvim</b>, so its configuration, data and state are kept apart
+    from those of a plain <b>nvim</b>: trying it changes nothing in
+    <i>~/.config/nvim</i>. Its arguments go to nvim as they are.</p>
+<p class="Pp">On the first start it links <i>~/.config/carbonian-nvim</i> to the
+    configuration in <i>/usr/share/carbonian/nvim</i>, seeds the state directory
+    with the plugin versions Carbonian tested (lazy-lock.json, when the package
+    has one; <b>:Lazy update</b> moves them on from there), and lazy.nvim,
+    cloned from GitHub, installs the plugins. Nothing checks for updates on its
+    own.</p>
+<p class="Pp">The configuration: lazy.nvim, the built-in LSP client
+    (nvim-lspconfig, Mason on demand), treesitter, blink.cmp, snacks.nvim
+    (picker, explorer, terminal, dashboard), which-key, conform, gitsigns, mini,
+    GitHub Copilot when node is installed and Claude Code when the claude
+    command is. The leader is Space, and which-key shows the keys under it. The
+    colour scheme is carbonian-theme's <b>carbonian</b> (habamax without it),
+    which follows the palette.</p>
+<p class="Pp">Notebooks: a .ipynb file opens as text in <b># %%</b> cells
+    through jupytext (python3-jupytext) and saves back into the same file
+    keeping its outputs. In tmux, cells run in a REPL pane: carbonian-notebook's
+    IPython for Python, R for R, julia for Julia, the figures as sixel pictures.
+    The notebook keys are under Space n; ]] and [[ move between cells.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="make"><a class="permalink" href="#make"><b>--make-default</b></a></dt>
+  <dd>Make Carbonian's configuration the user's own: link <i>~/.config/nvim</i>
+      to <i>/usr/share/carbonian/nvim</i> (so a plain <b>nvim</b> uses it), seed
+      <i>~/.local/state/nvim</i> with lazy-lock.json, and exit. It refuses, with
+      exit status 1, when <i>~/.config/nvim</i> exists.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="COMMANDS"><a class="permalink" href="#COMMANDS">COMMANDS</a></h1>
+<p class="Pp">Inside Neovim:</p>
+<dl class="Bl-tag">
+  <dt><b>:CarbonianDoctor</b></dt>
+  <dd>What the setup finds on the machine and what is missing: git, rg and fd
+      (needed); a C compiler, node, unzip, claude and lazygit (optional);
+      whether Nerd Font icons are on.</dd>
+  <dt><b>:CarbonianLsp</b></dt>
+  <dd>Install the default language servers and formatters with Mason:
+      lua-language-server, bash-language-server, clangd, basedpyright, ruff,
+      marksman, json-lsp, yaml-language-server, stylua, shfmt.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_NERD_FONT"><a class="permalink" href="#CARBONIAN_NERD_FONT"><b>CARBONIAN_NERD_FONT</b></a></dt>
+  <dd><b>1</b> turns the Nerd Font icons on, once the terminal's font has the
+      glyphs.</dd>
+  <dt id="XDG_CONFIG_HOME"><a class="permalink" href="#XDG_CONFIG_HOME"><b>XDG_CONFIG_HOME</b>,
+    <b>XDG_STATE_HOME</b></a></dt>
+  <dd>Where the configuration link and the state are (default <i>~/.config</i>
+      and <i>~/.local/state</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/usr/share/carbonian/nvim</i></p>
+<div class="Bd-indent">The configuration (init.lua, lua/carbonian,
+  lua/plugins).</div>
+<i>~/.config/carbonian-nvim</i>
+<div class="Bd-indent">A link to it, made on the first start.</div>
+<i>~/.local/state/carbonian-nvim/lazy-lock.json</i>
+<div class="Bd-indent">The plugins' pinned versions.</div>
+<i>~/.local/share/carbonian-nvim</i>
+<div class="Bd-indent">The plugins and Mason's packages.</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>nvim</b>(1), <b>carbonian-notebook</b>(1),
+    <b>carbonian-palette</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-WIDGET(7)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-WIDGET(7)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-WIDGET(7)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-widget - Carbonian's widget programs and quick settings
+    panel: an overview</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-widget-about</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-widget-calendar</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-widget-glance</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-widget-nowplaying</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-widget-todo</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-widget-weather</b> [<b>--once</b>]
+  <br/>
+  <b>carbonian-quick-settings</b> [<b>--once</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The package <b>carbonian-widget</b> holds the programs that run in
+    the panes of the widgets screen (<b>carbonian-widgets</b>(1), laid out by
+    <b>widgets.conf</b>(5)) and the quick settings panel
+    (<b>carbonian-quick</b>(1)). Each is a small binary of its own, not one
+    multi-call binary: each is updated, named in <b>ps</b>(1) and
+    <b>pgrep</b>(1), and fails on its own. They share one library.</p>
+<p class="Pp">Each draws in its terminal pane with the terminal's 16 ANSI
+    colours, so the palette (<b>carbonian-palette</b>(1)) decides them. A frame
+    is written line by line, only the lines that changed, in one synchronized
+    update; a change of the pane's size (SIGWINCH) draws it whole again.</p>
+<p class="Pp">While their panel is hidden they sleep with no timer: they keep
+    the compositor's <b>watch</b> connection open (<b>carbonian-ctl</b>(1)) and
+    wake when the panel is shown again. With a shell older than <b>watch</b>
+    they ask its <b>state</b> once a second while hidden; with no answer at all
+    the panel counts as shown. The widgets watch the panel <b>widgets</b>, the
+    quick settings the panel <b>quick</b>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="THE_PROGRAMS"><a class="permalink" href="#THE_PROGRAMS">THE
+  PROGRAMS</a></h1>
+<dl class="Bl-tag">
+  <dt id="carbonian"><a class="permalink" href="#carbonian"><b>carbonian-widget-about</b></a></dt>
+  <dd>A card about this computer: the system's versions, the model, the chip,
+      the graphics, the kernel, the network, and the updates that wait.</dd>
+  <dt id="carbonian~2"><a class="permalink" href="#carbonian~2"><b>carbonian-widget-calendar</b></a></dt>
+  <dd>The month with today lit and the days with something planned in bold, then
+      what comes in the next 14 days, from <b>calcurse</b>(1).</dd>
+  <dt id="carbonian~3"><a class="permalink" href="#carbonian~3"><b>carbonian-widget-glance</b></a></dt>
+  <dd>The battery, the temperature, the memory, the disk, the uptime and the
+      load, in a few lines.</dd>
+  <dt id="carbonian~4"><a class="permalink" href="#carbonian~4"><b>carbonian-widget-nowplaying</b></a></dt>
+  <dd>What an MPRIS player plays now, its progress, and keys to play, pause and
+      skip.</dd>
+  <dt id="carbonian~5"><a class="permalink" href="#carbonian~5"><b>carbonian-widget-todo</b></a></dt>
+  <dd>The pending Taskwarrior tasks (<b>task</b>(1)), with keys to add, mark
+      done and delete them.</dd>
+  <dt id="carbonian~6"><a class="permalink" href="#carbonian~6"><b>carbonian-widget-weather</b></a></dt>
+  <dd>The weather from wttr.in for a place the user sets.</dd>
+  <dt id="carbonian~7"><a class="permalink" href="#carbonian~7"><b>carbonian-quick-settings</b></a></dt>
+  <dd>The quick settings panel: tiles, the volume and brightness sliders, and
+      the actions log out, sleep, restart and power off.</dd>
+</dl>
+<p class="Pp">The paths /usr/lib/carbonian/widget-about, widget-calendar,
+    widget-glance, widget-nowplaying, widget-todo, widget-weather and
+    /usr/lib/carbonian/quick-settings are shell scripts that start these
+    programs, kept for the widgets.conf files that name them.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="WIDGETS.CONF"><a class="permalink" href="#WIDGETS.CONF">WIDGETS.CONF</a></h1>
+<p class="Pp">A widget is a line of <b>widgets.conf</b>(5): its pane's name, its
+    share of the column, and the command, for example</p>
+<p class="Pp"></p>
+<pre>calendar   34%    /usr/bin/carbonian-widget-calendar</pre>
+<p class="Pp"><b>carbonian-widgets</b>(1) starts it in its pane and starts it
+    again if it exits. A widget exits when its pane is gone.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="PROCESS_NAMES"><a class="permalink" href="#PROCESS_NAMES">PROCESS
+  NAMES</a></h1>
+<p class="Pp">Each program sets its name (PR_SET_NAME, which the kernel cuts to
+    15 bytes) to its own name without <b>carbonian-</b>: <b>widget-about</b>,
+    <b>widget-calendar</b>, <b>widget-glance</b>, <b>widget-nowplaying</b>,
+    <b>widget-todo</b>, <b>widget-weather</b>, <b>quick-settings</b>. This is
+    the name <b>ps</b>(1), <b>top</b>(1) and <b>pgrep -x</b> show; the full name
+    would be cut to the same 15 bytes for every widget.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<p class="Pp">Each program takes the same options:</p>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Draw one frame for the terminal's size and exit (COLUMNS and LINES when
+      standard output is not a terminal). The panel's state is not asked and no
+      key is read.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the program's name and version, and exit.</dd>
+</dl>
+<p class="Pp">Any other argument is an error: the usage is printed and the exit
+    status is 2.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>The compositor's control socket (default
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>).</dd>
+  <dt id="COLUMNS"><a class="permalink" href="#COLUMNS"><b>COLUMNS</b>,
+    <b>LINES</b></a></dt>
+  <dd>The size drawn for when standard output is not a terminal.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-widget-about</b>(1),
+    <b>carbonian-widget-calendar</b>(1), <b>carbonian-widget-glance</b>(1),
+    <b>carbonian-widget-nowplaying</b>(1), <b>carbonian-widget-todo</b>(1),
+    <b>carbonian-widget-weather</b>(1), <b>carbonian-quick-settings</b>(1),
+    <b>widgets.conf</b>(5), <b>carbonian-widgets</b>(1),
+    <b>carbonian-quick</b>(1), <b>carbonian-clock</b>(1),
+    <b>carbonian-ctl</b>(1), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

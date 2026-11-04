@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-PAUSE-HIDDEN(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-PAUSE-HIDDEN(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-PAUSE-HIDDEN(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-pause-hidden - run a command and stop it (SIGSTOP) while
+    its Carbonian panel is not on screen</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-pause-hidden</b> <i>PANEL COMMAND</i>
+    [<i>ARGS</i>...]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-pause-hidden</b> runs <i>COMMAND</i> in its pane,
+    with its own standard input, output and exit status, and stops it with
+    SIGSTOP while the panel <i>PANEL</i> (<b>widgets</b>, <b>hotspot</b>,
+    <b>launcher</b>, ... as the compositor names them) is not on screen; SIGCONT
+    lets it go on when the panel comes back. A panel the VR home shows counts as
+    on screen. It is for programs that animate or tick by themselves while
+    nobody sees them: cbonsai writes about 75 times a second, fzf wakes 50 times
+    a second; stopped, they cost nothing, and neither does the tmux server that
+    would have taken their output.</p>
+<p class="Pp">The compositor says what is on screen on its control socket
+    (<b>carbonian-ctl</b>(1)). With a shell that has <b>watch</b> one connection
+    stays open and a line comes only when a panel changes, so this sleeps until
+    then; an older shell is asked <b>state</b> once a second. No answer counts
+    as shown.</p>
+<p class="Pp">The first three seconds run free, so that the panel has a picture
+    the first time it opens. SIGTERM, SIGHUP and SIGINT are passed on to the
+    command (with a SIGCONT first when it is stopped). If this process dies,
+    even by SIGKILL, the command is killed with it (PR_SET_PDEATHSIG): a stopped
+    command left behind would stay stopped for good.</p>
+<p class="Pp"><i>/usr/lib/carbonian/pause-hidden</i> (carbonian-theme), the name
+    <b>widgets.conf</b>(5) and <b>hotspot.conf</b>(5) use, points to this
+    program.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">The command's exit status, or 128 plus the signal that ended it;
+    127 when the command cannot be started; 2 for a missing argument.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>The compositor's control socket (default
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>bonsai 62% /usr/lib/carbonian/pause-hidden widgets cbonsai -l -i -w 2 -L 36</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>widgets.conf</b>(5), <b>hotspot.conf</b>(5),
+    <b>carbonian-ctl</b>(1), <b>carbonian-widget</b>(7), <b>carbonian</b>(7)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VR-HOME(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VR-HOME(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VR-HOME(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-vr-home - Carbonian's VR home: the shell's terminal,
+    areas and windows as panels in an OpenXR headset</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-vr-home</b>
+  <br/>
+  <b>carbonian-vr-home --view</b> <i>FILE</i>
+  <br/>
+  <b>carbonian-vr-home --version</b></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-vr-home</b> is not started by hand:
+    <b>carbonian-shell</b>(1) starts it on <b>carbonian-ctl vr home on</b>
+    (<b>carbonian-ctl</b>(1)) and hands it a socket as CARBONIAN_VR_FD, over
+    which it sends the terminal's picture, the other panels' pictures, and the
+    commands of <b>carbonian-ctl vr home</b>. Without that socket it says so and
+    goes on without the shell's pictures.</p>
+<p class="Pp">It opens an OpenXR session on the runtime that
+    <b>carbonian-vr</b>(1) runs (the system's OpenXR loader, which honours
+    XR_RUNTIME_JSON) and draws with Vulkan into layers the runtime composites: a
+    floor in the palette's colours with a ruler, the terminal as a panel curved
+    around the head (a cylinder layer where the runtime has one), the shell's
+    areas (widgets, hot spot, monitor, quick settings) as panels on an arc, the
+    controllers, the keyboard, figures, 3D models and videos. The shell keeps
+    its seat: what is typed goes to the same tmux, seen on the monitor and in
+    the headset. When another VR application takes the focus the home steps
+    aside; when the shell goes, the home ends.</p>
+<p class="Pp">It is a process of its own so that a failure ends the home, never
+    the desktop.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="CONTROLLERS"><a class="permalink" href="#CONTROLLERS">CONTROLLERS</a></h1>
+<p class="Pp">For the Touch controllers (the oculus/touch_controller interaction
+    profile; on the khr/simple_controller profile only select, which holds, and
+    menu, which recenters):</p>
+<dl class="Bl-tag">
+  <dt id="grip"><a class="permalink" href="#grip"><b>grip</b></a></dt>
+  <dd>Holds the panel: it follows the hand, upright. While held, the stick
+      pushes it away or brings it near (forward and back) and sizes it
+      (sideways).</dd>
+  <dt id="trigger"><a class="permalink" href="#trigger"><b>trigger</b></a></dt>
+  <dd>Clicks where the ray meets a panel, and gives that panel the keyboard; on
+      the keyboard it types the key pointed at.</dd>
+  <dt id="stick"><a class="permalink" href="#stick"><b>stick</b></a></dt>
+  <dd>Scrolls.</dd>
+  <dt id="left"><a class="permalink" href="#left"><b>left menu</b></a></dt>
+  <dd>Recenters the panels in front of the head.</dd>
+  <dt id="right"><a class="permalink" href="#right"><b>right B</b></a></dt>
+  <dd>Pointing at no panel: opens a VR terminal there, a panel of its own; a
+      window started from it gets its own panel beside it.</dd>
+  <dt id="right~2"><a class="permalink" href="#right~2"><b>right A</b></a></dt>
+  <dd>Puts the panel pointed at away.</dd>
+  <dt id="left~2"><a class="permalink" href="#left~2"><b>left X</b></a></dt>
+  <dd>Brings every panel back.</dd>
+  <dt id="a"><a class="permalink" href="#a"><b>a stick's click</b></a></dt>
+  <dd>Brings the panel pointed at close (zoom); again, puts it back.</dd>
+  <dt id="left~3"><a class="permalink" href="#left~3"><b>left Y</b></a></dt>
+  <dd>Shows the keyboard (the shell draws it and types its keys).</dd>
+</dl>
+<p class="Pp">The mouse can be taken into the space with Super+Esc or
+    <b>carbonian-ctl vr home mouse</b> (see <b>vr.conf</b>(5),
+    <b>mouse_start</b>).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="view"><a class="permalink" href="#view"><b>--view</b><i>
+    FILE</i></a></dt>
+  <dd>Show a 3D file in a window on the desktop instead, as
+      <b>carbonian-view3d</b>(1) does.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_VR_FD"><a class="permalink" href="#CARBONIAN_VR_FD"><b>CARBONIAN_VR_FD</b></a></dt>
+  <dd>The socket inherited from <b>carbonian-shell</b>(1).</dd>
+  <dt id="XR_RUNTIME_JSON"><a class="permalink" href="#XR_RUNTIME_JSON"><b>XR_RUNTIME_JSON</b></a></dt>
+  <dd>The OpenXR runtime, for the loader (else its active_runtime.json).</dd>
+  <dt id="XDG_CONFIG_HOME"><a class="permalink" href="#XDG_CONFIG_HOME"><b>XDG_CONFIG_HOME</b>,
+    <b>XDG_STATE_HOME</b>, <b>XDG_RUNTIME_DIR</b></a></dt>
+  <dd>Where the files below are.</dd>
+  <dt id="CARBONIAN_VR_HWDEC"><a class="permalink" href="#CARBONIAN_VR_HWDEC"><b>CARBONIAN_VR_HWDEC</b></a></dt>
+  <dd>The video decoder, in mpv's names (for tests); by default the GPU's.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/etc/carbonian/vr-home.conf</i>,
+    <i>~/.config/carbonian/vr-home.conf</i></p>
+<div class="Bd-indent">The settings (<b>vr-home.conf</b>(5)), read again within
+  a second of a change.</div>
+<i>/etc/carbonian/vr.conf</i>, <i>~/.config/carbonian/vr.conf</i>
+<div class="Bd-indent">Only <b>eye_height</b> is read there; the home writes it
+  in the user's file when the floor is measured (<b>carbonian-ctl vr home
+  floor</b>).</div>
+<i>~/.config/carbonian/vr-scene.conf</i>
+<div class="Bd-indent">The 3D models placed in the home, written as they
+  move.</div>
+<i>~/.local/state/carbonian/vr-home-layout</i>
+<div class="Bd-indent">Where the panels were, kept between sessions.</div>
+<i>$XDG_RUNTIME_DIR/carbonian-vr-figures.sock</i>
+<div class="Bd-indent">Where the notebook's figures come in
+  (<b>carbonian-vr-figure</b>(1)).</div>
+<i>/var/lib/carbonian/palette/palette</i>
+<div class="Bd-indent">The palette's colours.</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>vr-home.conf</b>(5), <b>vr.conf</b>(5), <b>carbonian-vr</b>(1),
+    <b>carbonian-ctl</b>(1), <b>carbonian-shell</b>(1),
+    <b>carbonian-view3d</b>(1), <b>carbonian-vr-figure</b>(1),
+    <b>carbonian-vr-phone</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

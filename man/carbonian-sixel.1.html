@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-SIXEL(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-SIXEL(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-SIXEL(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-sixel - encode RGB pixels or PPM files as sixel
+    pictures, keeping the palette's flat colours exact</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-sixel --rgb</b> <i>WIDTH<b>x</b><i>HEIGHT</i></i>
+    [<b>--colors</b> <i>N</i>] [<b>--pin-share</b> <i>F</i>] <b>&lt;</b>
+    <i>pixels</i>
+  <br/>
+  <b>carbonian-sixel</b> [<b>--colors</b> <i>N</i>] [<b>--pin-share</b>
+    <i>F</i>] <i>FILE.ppm</i>...</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-sixel</b> turns a picture into a sixel picture for
+    the terminal (foot, tmux) on standard output. The colours that cover a share
+    of the picture of at least <i>F</i> are kept exactly, at most half the
+    palette's entries, the most used first, so that a plot's background and the
+    palette's colours stay the terminal's own; all others are reduced by median
+    cut into the remaining entries, and every pixel takes its nearest entry.</p>
+<p class="Pp">It is the sixel core of the notebook's carbonian_sixel.py in Rust,
+    with the same output byte for byte. carbonian_sixel.to_sixel() uses it when
+    it is on PATH (or is <i>/usr/lib/carbonian/carbonian-sixel</i>) and falls
+    back to its Python otherwise; the callers are the notebooks' figures
+    (nbreport.py), the matplotlib backend and <b>carbonian-view</b>(1) for still
+    pictures.</p>
+<p class="Pp">With <b>--rgb</b> it reads <i>WIDTH</i> &#x00D7; <i>HEIGHT</i>
+    &#x00D7; 3 bytes of RGB from standard input (the picture already decoded and
+    fitted to the pane) and writes its sixel as it is. Otherwise it reads each
+    binary PPM file (P6, maxval 255) and prints its sixel and a newline.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="rgb"><a class="permalink" href="#rgb"><b>--rgb</b><i>
+    WIDTH</i><b>x</b><i>HEIGHT</i></a></dt>
+  <dd>Read raw RGB pixels of this size from standard input.</dd>
+  <dt id="colors"><a class="permalink" href="#colors"><b>--colors</b><i>
+    N</i></a></dt>
+  <dd>The number of colours, 2 to 256 (default CARBONIAN_MPLSIXEL_COLORS, else
+      256).</dd>
+  <dt id="pin"><a class="permalink" href="#pin"><b>--pin-share</b><i>
+    F</i></a></dt>
+  <dd>The share of the pixels a colour must cover to be kept exactly (default
+      0.002).</dd>
+  <dt id="h"><a class="permalink" href="#h"><b>-h</b>, <b>--help</b></a></dt>
+  <dd>The usage, and exit.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">0 on success; 2 on an error (an unknown option, a bad size, short
+    input, a file that is not a binary PPM).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_MPLSIXEL_COLORS"><a class="permalink" href="#CARBONIAN_MPLSIXEL_COLORS"><b>CARBONIAN_MPLSIXEL_COLORS</b></a></dt>
+  <dd>The default number of colours.</dd>
+  <dt id="CARBONIAN_SIXEL"><a class="permalink" href="#CARBONIAN_SIXEL"><b>CARBONIAN_SIXEL</b></a></dt>
+  <dd><b>python</b> makes carbonian_sixel.py keep its Python encoder instead of
+      this one.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<pre>carbonian-sixel --colors 16 plot.ppm</pre>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-notebook</b>(1), <b>carbonian-view</b>(1),
+    <b>carbonian-nb</b>(1), <b>carbonian-palette</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

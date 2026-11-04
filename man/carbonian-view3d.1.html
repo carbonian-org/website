@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VIEW3D(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VIEW3D(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VIEW3D(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-view3d - show a 3D file (OBJ, STL, PLY) in a desktop
+    window with the VR home's renderer</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-view3d</b> <i>FILE</i>
+  <br/>
+  <b>carbonian-vr-home --view</b> <i>FILE</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-view3d</b> opens a Wayland window (app id
+    <b>carbonian-view3d</b>, titled with the file's name) and draws <i>FILE</i>
+    in it with the VR home's own solids, shaders, lights and textures, on the
+    palette's background, through a Vulkan swapchain of its own. No headset and
+    no XR runtime are needed.</p>
+<p class="Pp">It is the same binary as <b>carbonian-vr-home</b>(1), another
+    entry: called by the name carbonian-view3d (a link to carbonian-vr-home), or
+    given <b>--view</b>, it shows the file instead of starting the home.</p>
+<p class="Pp"><i>FILE</i> is an OBJ (with its MTL's colours, and its textures:
+    the <b>vt</b> coordinates and <b>map_Kd</b> images, PNG or JPEG), an STL or
+    a PLY, told apart by the extension. A model of more than 4 million triangles
+    is cut to the first 4 million. Python's carbonian_vrfig.view3d(fig) opens a
+    matplotlib 3D figure this way (<b>carbonian-notebook</b>(1)).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="MOUSE_AND_KEYS"><a class="permalink" href="#MOUSE_AND_KEYS">MOUSE
+  AND KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt id="left"><a class="permalink" href="#left"><b>left button
+    drag</b></a></dt>
+  <dd>Turns the model round.</dd>
+  <dt id="right"><a class="permalink" href="#right"><b>right button drag</b>,
+    <b>Shift + left button drag</b></a></dt>
+  <dd>Moves it.</dd>
+  <dt id="wheel"><a class="permalink" href="#wheel"><b>wheel</b></a></dt>
+  <dd>Brings it nearer or farther.</dd>
+  <dt id="a"><a class="permalink" href="#a"><b>a</b></a></dt>
+  <dd>Spins it, or stops it.</dd>
+  <dt id="r"><a class="permalink" href="#r"><b>r</b></a></dt>
+  <dd>Puts the view back.</dd>
+  <dt id="p"><a class="permalink" href="#p"><b>p</b></a></dt>
+  <dd>Writes a picture of the window to
+      <i>$XDG_RUNTIME_DIR/carbonian-view3d.png</i>.</dd>
+  <dt id="q"><a class="permalink" href="#q"><b>q</b>, Escape</a></dt>
+  <dd>Closes the window.</dd>
+</dl>
+<p class="Pp">The keys are read by their place on the keyboard (evdev codes, no
+    keymap): a, r, p and q of a QWERTY layout.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">0 when the window is closed; 1 when the file cannot be read or has
+    no triangles, or there is no Wayland display, no xdg-shell, or Vulkan would
+    not start; 2 without a <i>FILE</i>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_VIEW3D_SHOT"><a class="permalink" href="#CARBONIAN_VIEW3D_SHOT"><b>CARBONIAN_VIEW3D_SHOT</b></a></dt>
+  <dd>A file: the first frame is written there as PNG.</dd>
+  <dt id="XDG_RUNTIME_DIR"><a class="permalink" href="#XDG_RUNTIME_DIR"><b>XDG_RUNTIME_DIR</b></a></dt>
+  <dd>Where <b>p</b> writes its picture (else the temporary directory).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-vr-home</b>(1), <b>carbonian-vr</b>(1),
+    <b>carbonian-ctl</b>(1), <b>vr-home.conf</b>(5),
+    <b>carbonian-notebook</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

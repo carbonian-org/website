@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-QUICK-SETTINGS(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-QUICK-SETTINGS(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-QUICK-SETTINGS(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-quick-settings - the quick settings panel's program:
+    tiles, volume and brightness sliders, power actions</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-quick-settings</b> [<b>--once</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">The program in the quick settings panel, which
+    <b>carbonian-quick</b>(1) runs in its tmux session <b>quick</b> (through
+    <i>/usr/lib/carbonian/quick-settings</i>) and the compositor shows over the
+    right end of the status line (Super+A, Ctrl+Alt+A, a click on the system
+    figures in the status line). It draws a grid of tiles, three to a row, the
+    volume and brightness sliders, the battery, and the actions <b>more</b>,
+    <b>log out</b>, <b>sleep</b>, <b>restart</b> and <b>power off</b>.</p>
+<p class="Pp">Each tile asks the system through the usual tool and is drawn
+    unavailable when that tool is missing or does not answer:</p>
+<dl class="Bl-tag">
+  <dt id="Wi"><a class="permalink" href="#Wi"><b>Wi-Fi</b></a></dt>
+  <dd>The radio and the connection (<b>nmcli</b>, /sys/class/rfkill). Enter or a
+      click opens the Wi-Fi program (below); the right button or <b>w</b> turns
+      the radio on or off.</dd>
+  <dt id="Bluetooth"><a class="permalink" href="#Bluetooth"><b>Bluetooth</b></a></dt>
+  <dd><b>bluetoothctl power</b> on or off.</dd>
+  <dt id="Airplane"><a class="permalink" href="#Airplane"><b>Airplane</b></a></dt>
+  <dd><b>rfkill block all</b> or <b>unblock all</b>.</dd>
+  <dt id="Power"><a class="permalink" href="#Power"><b>Power mode</b></a></dt>
+  <dd>The next of balanced, performance and power-saver that
+      <b>powerprofilesctl</b> offers.</dd>
+  <dt id="GPU"><a class="permalink" href="#GPU"><b>GPU</b></a></dt>
+  <dd>Only on a machine with a second GPU (/dev/dri/other-gpu): the next of
+      auto, always and never, written to <i>~/.config/carbonian/dgpu</i> (see
+      <b>power.conf</b>(5)).</dd>
+  <dt id="Status"><a class="permalink" href="#Status"><b>Status bar</b></a></dt>
+  <dd>tmux's status line at the top or the bottom; the choice is the file
+      <i>~/.config/carbonian/bar-top</i>.</dd>
+  <dt id="Palette"><a class="permalink" href="#Palette"><b>Palette</b></a></dt>
+  <dd>The next palette of <i>/usr/share/carbonian/palettes</i> and
+      <i>/etc/carbonian/palettes</i>, set with <b>carbonian-palette
+    set</b>.</dd>
+  <dt id="Screens"><a class="permalink" href="#Screens"><b>Screens</b>, <b>Key
+    hints</b>, <b>Touchpad</b>, <b>Animations</b>, <b>Toasts</b>, <b>Silent</b>,
+    <b>Stay awake</b>, <b>Scale</b>, <b>Night light</b>, <b>Filter</b>,
+    <b>Style</b></a></dt>
+  <dd>The compositor's settings, read on its control socket and changed with
+      <b>carbonian-ctl</b>(1) (<b>display</b>, <b>hints</b>, <b>touchpad</b>,
+      <b>animations</b>, <b>toasts</b>, <b>dnd</b>, <b>idle</b>, <b>scale</b>,
+      <b>night</b>, <b>filter</b>, <b>style</b>).</dd>
+  <dt id="VR"><a class="permalink" href="#VR"><b>VR controllers</b></a></dt>
+  <dd>Only while the VR home runs: the <b>controllers</b> line of
+      <i>~/.config/carbonian/vr-home.conf</i> (<b>vr-home.conf</b>(5)) turned on
+      or off.</dd>
+</dl>
+<p class="Pp">The volume slider is <b>wpctl</b> on the default sink (Enter mutes
+    or unmutes it), the brightness slider <b>brightnessctl</b> on the first
+    backlight.</p>
+<p class="Pp">Some tiles have a terminal program of their own, run in this pane
+    when it is installed, the panel back when it exits: Wi-Fi
+    (<b>carbonian-net</b>(1), else nmtui-connect or nmtui), Bluetooth
+    (bluetuith, else bluetoothctl), Screens (<b>carbonian-arrange</b>(1)) and
+    the volume (wiremix, pulsemixer or alsamixer). They run with
+    CARBONIAN_PANEL=quick. <b>more</b> runs <b>carbonian-tweaks</b>(1) in the
+    pane, then <b>carbonian-ctl style reload</b>.</p>
+<p class="Pp"><b>log out</b>, <b>sleep</b>, <b>restart</b> and <b>power off</b>
+    act on the second press: the first arms them (&quot;sure?&quot;). Log out
+    runs /usr/lib/carbonian/carbonian-logout and sleep carbonian-suspend, apart
+    from the panel (setsid); restart and power off are <b>systemctl reboot</b>
+    and <b>systemctl poweroff</b>.</p>
+<p class="Pp">The settings are read every 2 seconds while the panel is shown,
+    and at once when it opens. While it is hidden the program sleeps until the
+    compositor says the panel changed, and keys sent to it are dropped.
+    /usr/sbin and /sbin are added to PATH, for rfkill.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="KEYS"><a class="permalink" href="#KEYS">KEYS</a></h1>
+<dl class="Bl-tag">
+  <dt>arrows, <b>h</b>, <b>j</b>, <b>k</b>, <b>l</b></dt>
+  <dd>Move between the tiles, the sliders and the actions.</dd>
+  <dt>Enter, <b>space</b></dt>
+  <dd>Act on the selection: toggle a tile or take its next value.</dd>
+  <dt>Left<b>, </b>Right<b> on a slider</b></dt>
+  <dd>Change it by 5%.</dd>
+  <dt id="o"><a class="permalink" href="#o"><b>o</b></a></dt>
+  <dd>Open the selected tile's own program.</dd>
+  <dt id="w"><a class="permalink" href="#w"><b>w</b></a></dt>
+  <dd>On the Wi-Fi tile: turn the radio on or off.</dd>
+  <dt>q<b>, Escape</b></dt>
+  <dd>Close the panel (<b>carbonian-quick toggle</b>).</dd>
+</dl>
+<p class="Pp">The mouse works too: a click acts, the right button opens a tile's
+    own program (on Wi-Fi it turns the radio on or off), a click on a slider
+    sets it, the wheel moves the selected slider.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="once"><a class="permalink" href="#once"><b>--once</b></a></dt>
+  <dd>Read the settings, draw one frame for the terminal's size and exit; no key
+      is read.</dd>
+  <dt id="version"><a class="permalink" href="#version"><b>--version</b></a></dt>
+  <dd>Print the name and version, and exit.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_SHELL_SOCK"><a class="permalink" href="#CARBONIAN_SHELL_SOCK"><b>CARBONIAN_SHELL_SOCK</b></a></dt>
+  <dd>The compositor's control socket (default
+      <i>$XDG_RUNTIME_DIR/carbonian-shell.sock</i>).</dd>
+  <dt id="XDG_CONFIG_HOME"><a class="permalink" href="#XDG_CONFIG_HOME"><b>XDG_CONFIG_HOME</b></a></dt>
+  <dd>Where <i>carbonian/dgpu</i>, <i>carbonian/bar-top</i> and
+      <i>carbonian/vr-home.conf</i> are (default <i>~/.config</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.config/carbonian/dgpu</i>
+  <br/>
+  <i>~/.config/carbonian/bar-top</i>
+  <br/>
+  <i>~/.config/carbonian/vr-home.conf</i>
+  <br/>
+  <i>/etc/carbonian/power.conf</i>, <i>~/.config/carbonian/power.conf</i>
+  <br/>
+  <i>/etc/carbonian/palette</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-widget</b>(7), <b>carbonian-quick</b>(1),
+    <b>carbonian-ctl</b>(1), <b>carbonian-palette</b>(1),
+    <b>carbonian-tweaks</b>(1), <b>power.conf</b>(5), <b>vr-home.conf</b>(5)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

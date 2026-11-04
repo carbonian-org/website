@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-NB(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-NB(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-NB(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-nb - run a Jupyter notebook (Python, R, Julia) in the
+    terminal and show its outputs and sixel figures</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-nb</b> [<b>--last</b>|<b>--preview</b>]
+    [<b>--nav</b>] [<b>--code</b>] [<b>--figs</b>] [<b>--save</b>]
+    <i>NOTEBOOK.ipynb</i></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-nb</b> runs a notebook's code cells in order, cell by
+    cell, and shows in the terminal what each printed and drew: the Markdown
+    cells, a line <b>In [n]</b> with the first line of the cell, its text output
+    and its figures (as sixel pictures). An error in a cell is shown and the run
+    goes on, as in Jupyter.</p>
+<p class="Pp">The runner is chosen by the language the notebook names (its
+    kernelspec's language, else its language_info's name, else the kernelspec's
+    name, else Python): R (r, ir) is run by <b>rnb</b>, Julia by <b>jnb</b>
+    (<b>carbonian-jnb</b>(1)), Python by <b>pnb</b>, the helpers in
+    <i>/usr/lib/carbonian/notebook</i>. Any other language is refused.</p>
+<p class="Pp"><b>carbonian-notebook</b> <i>FILE.ipynb</i> does the same; see
+    <b>carbonian-notebook</b>(1) for what a run does and for the R and Julia
+    set-up.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="last"><a class="permalink" href="#last"><b>--last</b>,
+    <b>--preview</b></a></dt>
+  <dd>Run nothing: show the output saved in the notebook file, its last
+    run.</dd>
+  <dt id="nav"><a class="permalink" href="#nav"><b>--nav</b></a></dt>
+  <dd>Open the result in <b>carbonian-view</b>(1), a page at a time with the
+      arrows, instead of printing it.</dd>
+  <dt id="code"><a class="permalink" href="#code"><b>--code</b></a></dt>
+  <dd>Also show each cell's code.</dd>
+  <dt id="figs"><a class="permalink" href="#figs"><b>--figs</b></a></dt>
+  <dd>Only the figures: no text output, no cell titles, no Markdown cells. With
+      <b>--nav</b> the viewer gets just the pictures, a page each.</dd>
+  <dt id="save"><a class="permalink" href="#save"><b>--save</b></a></dt>
+  <dd>Run the notebook and write the outputs back into the .ipynb file, as
+      Jupyter's save does (the text, errors, the figures as image/png, the
+      execution counts), atomically. A notebook that cannot be written, or whose
+      folder cannot, is refused before the run; copy a packaged gallery first
+      (<b>carbonian-gallery --copy</b> <b><i>DIR</i>).</b> Not with
+      <b>--last</b>.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">1 when the notebook does not exist, cannot be saved into, or names
+    a language with no runner; 2 for an unknown argument, no notebook, or
+    <b>--save</b> with <b>--last</b>; otherwise the runner's or the viewer's
+    status.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_KEEP_RUN"><a class="permalink" href="#CARBONIAN_KEEP_RUN"><b>CARBONIAN_KEEP_RUN</b></a></dt>
+  <dd>With <b>--last</b>, set: the temporary folder of the run is kept, and its
+      name printed.</dd>
+  <dt id="TMPDIR"><a class="permalink" href="#TMPDIR"><b>TMPDIR</b></a></dt>
+  <dd>Where that folder is made (default <i>/tmp</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-notebook</b>(1), <b>carbonian-jnb</b>(1),
+    <b>carbonian-view</b>(1), <b>carbonian-gallery</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

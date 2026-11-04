@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VOICE-SETUP(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VOICE-SETUP(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VOICE-SETUP(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-voice-setup - build whisper.cpp, llama.cpp and Piper and
+    download the models carbonian-voice needs</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-voice-setup</b> [<b>--check</b>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><b>carbonian-voice-setup</b> makes what <b>carbonian-voice</b>(1)
+    needs and its package does not carry yet, in <i>~/.cache/carbonian-voice</i>
+    (or <b>$CARBONIAN_VOICE_HOME</b>):</p>
+<ul class="Bl-bullet">
+  <li>the build packages (git, cmake, g++, glslc, libvulkan-dev, spirv-headers,
+      python3-venv, curl), installed with <b>sudo apt-get install</b> when they
+      are missing;</li>
+  <li>whisper.cpp's whisper-server and llama.cpp's llama-server, cloned from
+      GitHub at pinned commits and built with Vulkan (GGML_VULKAN);</li>
+  <li>Piper 1.8.0 (piper-tts, the pt-BR speech) in a Python venv of its
+    own;</li>
+  <li>the models from Hugging Face, each checked against its sha256: Whisper
+      large-v3-turbo (q5_0), Qwen3-8B (Q4_K_M) and the pt_BR faber medium voice
+      of Piper.</li>
+</ul>
+<p class="Pp">Run again, it does only what is missing: a server already built at
+    its commit, the venv, and a model whose sha256 matches are left as they are.
+    A download whose sha256 does not match is removed and the run stops. It
+    needs the network, about 7 GB of disk, and sudo for the build packages.</p>
+<p class="Pp">When it is done, <b>carbonian-voice open</b> (or <b>systemctl
+    --user enable --now carbonian-voice</b>) starts the voice core.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="check"><a class="permalink" href="#check"><b>--check</b></a></dt>
+  <dd>Say what is there and what is missing; install, build and download nothing
+      (the empty directories src and models are still made).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp">With <b>--check</b>: 0 when everything is there, 1 when something
+    is missing. Otherwise 0 when everything is ready, and not 0 when a step
+    fails (a model's sha256 included).</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<dl class="Bl-tag">
+  <dt id="CARBONIAN_VOICE_HOME"><a class="permalink" href="#CARBONIAN_VOICE_HOME"><b>CARBONIAN_VOICE_HOME</b></a></dt>
+  <dd>Where everything is made (default <i>~/.cache/carbonian-voice</i>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>~/.cache/carbonian-voice/src/whisper.cpp/build/bin/whisper-server</i>
+  <br/>
+  <i>~/.cache/carbonian-voice/src/llama.cpp/build/bin/llama-server</i>
+  <br/>
+  <i>~/.cache/carbonian-voice/venv/bin/piper</i>
+  <br/>
+  <i>~/.cache/carbonian-voice/models/</i>
+  <br/>
+  <i>~/.cache/carbonian-voice/</i>*<i>-cmake.log</i>, <i>*</i>-build.log</p>
+<div class="Bd-indent">The build logs.</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-voice</b>(1), <b>carbonian-mcp</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>

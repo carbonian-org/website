@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="man.css" type="text/css" media="all"/>
+  <title>CARBONIAN-VR-PHONE-ENCODE(1)</title>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("palette");var p=u||localStorage.getItem("carbonian-palette");if(u)localStorage.setItem("carbonian-palette",u);if(p)document.documentElement.dataset.palette=p;}catch(e){}})();</script>
+</head>
+<body>
+<div class="carbonian-nav"><a href="../index.html">carbonian.org</a> / <a href="index.html">manual pages</a><label class="pick">palette <select id="palette" data-default="forest"><option value="amber">Amber</option><option value="forest">Forest</option><option value="grey">Grey</option><option value="lilac">Lilac</option><option value="ocean">Ocean</option><option value="oliva">Oliva</option><option value="solarized">Solarized</option><option value="wine">Wine</option></select></label></div>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">CARBONIAN-VR-PHONE-ENCODE(1)</td>
+    <td class="head-vol">Carbonian Manual</td>
+    <td class="head-rtitle">CARBONIAN-VR-PHONE-ENCODE(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp">carbonian-vr-phone-encode - the fallback H.264 encoder (ffmpeg)
+    that Monado's phone target sends frames to</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><b>carbonian-vr-phone-encode</b> <b>--size</b>
+    <i>W<b>x</b><i>H</i></i> [<b>--fps</b> <i>N</i>] [<b>--host</b> <i>ADDR</i>]
+    [<b>--port</b> <i>PORT</i>] [<b>--bitrate</b> <i>RATE</i>] [<b>--codec</b>
+    <i>CODEC</i>]</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">When a phone is the headset (<b>carbonian-vr-phone</b>(1)),
+    Monado's phone target (XRT_COMPOSITOR_FORCE_PHONE=1, Carbonian's Monado)
+    renders the eyes without a window and encodes each frame with NVENC itself
+    when it can. When it cannot (no NVIDIA GPU, or a Monado built without
+    NVENC), it starts this program instead and hands it every frame; it is not
+    meant to be run by hand.</p>
+<p class="Pp">Monado starts it with <b>--size</b> and <b>--fps</b>, then the
+    words of XRT_PHONE_ARGS, and two pipes: on descriptor 3 a header for each
+    frame (<b>PHF1</b>, the frame's id, its time, the head's pose at the display
+    time, the width and the height), on the standard input the frame's RGBA
+    pixels, which go straight to <b>ffmpeg</b>(1) untouched. ffmpeg encodes
+    H.264 with no B-frames, at a constant bitrate (with NVENC) and a key frame
+    every 2 seconds. Each encoded unit goes over TCP to the app on the phone
+    with its frame's id, time and pose, so the phone can correct the picture for
+    the head's movement since.</p>
+<p class="Pp">The phone is <i>ADDR</i>, or else the neighbour on the USB
+    tethering interface (a network device driven by rndis_host, cdc_ncm or
+    cdc_ether). While no phone is connected the frames are dropped; the
+    connection is tried again every half second. Every 2 seconds it writes to
+    standard error the frames per second in and out, the bitrate, and the time
+    from the compositor to the socket. It ends when descriptor 3 closes or a
+    header is wrong.</p>
+<p class="Pp"><b>carbonian-vr-phone encode</b> runs the same program.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<dl class="Bl-tag">
+  <dt id="size"><a class="permalink" href="#size"><b>--size</b><i>
+    W</i><b>x</b><i>H</i></a></dt>
+  <dd>The frame's size in pixels (required).</dd>
+  <dt id="fps"><a class="permalink" href="#fps"><b>--fps</b><i> N</i></a></dt>
+  <dd>Frames per second (default 60).</dd>
+  <dt id="host"><a class="permalink" href="#host"><b>--host</b><i>
+    ADDR</i></a></dt>
+  <dd>The phone's address (default: found on the USB tethering interface).</dd>
+  <dt id="port"><a class="permalink" href="#port"><b>--port</b><i>
+    PORT</i></a></dt>
+  <dd>The app's port on the phone (default 7702).</dd>
+  <dt id="bitrate"><a class="permalink" href="#bitrate"><b>--bitrate</b><i>
+    RATE</i></a></dt>
+  <dd>The bitrate, in ffmpeg's words (default 25M).</dd>
+  <dt id="codec"><a class="permalink" href="#codec"><b>--codec</b><i>
+    CODEC</i></a></dt>
+  <dd>The ffmpeg encoder (default h264_nvenc; any other is run with the
+      ultrafast preset and zerolatency tuning).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<p class="Pp">Read by Monado, not by this program:</p>
+<dl class="Bl-tag">
+  <dt id="XRT_PHONE_ENCODER"><a class="permalink" href="#XRT_PHONE_ENCODER"><b>XRT_PHONE_ENCODER</b></a></dt>
+  <dd>The encoder program Monado starts (default carbonian-vr-phone-encode, from
+      PATH).</dd>
+  <dt id="XRT_PHONE_ARGS"><a class="permalink" href="#XRT_PHONE_ARGS"><b>XRT_PHONE_ARGS</b></a></dt>
+  <dd>Arguments added after <b>--size</b> and <b>--fps</b>, split on blanks (for
+      example <b>--host 192.168.87.220 --bitrate 40M</b>).</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><i>/usr/lib/carbonian/vr-phone/phone-encode</i></p>
+<div class="Bd-indent">The program (Python); this command runs it.</div>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><b>carbonian-vr-phone</b>(1), <b>vr-phone.conf</b>(5),
+    <b>carbonian-vr</b>(1), <b>ffmpeg</b>(1)</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">2026-11-03</td>
+    <td class="foot-os">Carbonian</td>
+  </tr>
+</table>
+<script src="palette.js"></script>
+</body>
+</html>
