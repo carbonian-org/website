@@ -86,7 +86,6 @@ PICK_JS = """// the palette picker of the manual pages (tools/man-pages.py): the
 """
 
 CSS = """/* Carbonian's manual pages on the site: mandoc's HTML in the site's palette (tools/man-pages.py) */
-@import url("../palette.css");
 html { background: var(--bg); color: var(--fg); }
 body { max-width: 52rem; margin: 2rem auto; padding: 0 1.2rem; font: 15px/1.55 ui-monospace, "JetBrains Mono", monospace; }
 a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
@@ -128,8 +127,16 @@ def main():
     if os.path.isdir(a.out):
         shutil.rmtree(a.out)
     os.makedirs(a.out)
+    # the palettes are copied into man.css, not @imported: an edge or browser cache kept the old palette.css (without
+    # the palettes' roles) and the picker changed nothing (03/11). Every link carries its content's hash (?v=): a change
+    # is a new address, so no cache serves an old one
+    site = os.path.dirname(os.path.abspath(a.out))
+    man_css = open(os.path.join(site, 'palette.css')).read() + '\n' + CSS
+    import hashlib
+    v_css = hashlib.sha256(man_css.encode()).hexdigest()[:10]
+    v_js = hashlib.sha256(PICK_JS.encode()).hexdigest()[:10]
     with open(os.path.join(a.out, 'man.css'), 'w') as f:
-        f.write(CSS)
+        f.write(man_css)
     with open(os.path.join(a.out, 'palette.js'), 'w') as f:
         f.write(PICK_JS)
     pals = palettes(os.path.dirname(os.path.abspath(a.out)))
@@ -139,13 +146,13 @@ def main():
            + pick + '</div>')
     rows = {}
     for path, name, sec, pkg in pages:
-        r = subprocess.run(['mandoc', '-T', 'html', '-O', 'style=man.css,man=%N.%S.html', path],
+        r = subprocess.run(['mandoc', '-T', 'html', '-O', f'style=man.css?v={v_css},man=%N.%S.html', path],
                            capture_output=True, text=True)
         if r.returncode > 2 or not r.stdout:   # mandoc: 1-2 are warnings and errors it rendered through
             print(f'man-pages.py: {path}: mandoc failed: {r.stderr.strip()[:200]}', file=sys.stderr)
             continue
         page = r.stdout.replace('</head>', EARLY + '\n</head>', 1).replace('<body>', '<body>\n' + nav, 1)
-        page = page.replace('</body>', '<script src="palette.js"></script>\n</body>', 1)
+        page = page.replace('</body>', f'<script src="palette.js?v={v_js}"></script>\n</body>', 1)
         with open(os.path.join(a.out, f'{name}.{sec}.html'), 'w') as f:
             f.write(page)
         rows.setdefault(sec, []).append((name, describe(path), pkg))
@@ -153,7 +160,7 @@ def main():
     pkgs = len({p for v in rows.values() for _, _, p in v})
     body = [f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>Carbonian manual pages</title>\n<link rel="stylesheet" href="man.css">\n{EARLY}\n</head>\n<body>\n'
+            f'<title>Carbonian manual pages</title>\n<link rel="stylesheet" href="man.css?v={v_css}">\n{EARLY}\n</head>\n<body>\n'
             f'<div class="carbonian-nav"><a href="../index.html">carbonian.org</a>{pick}</div>\n'
             f'<header class="man"><img src="../carbonian-crystal.svg" alt=""><h1>Carbonian manual pages</h1></header>\n'
             f'<p class="lead">Every command and configuration file Carbonian installs, as <code>man</code> shows it on the '
@@ -197,10 +204,10 @@ function run() {
 q.addEventListener('input', run);
 if (location.hash.startsWith('#q=')) { q.value = decodeURIComponent(location.hash.slice(3)); run(); }
 </script>
-<script src="palette.js"></script>
+<script src="palette.js?v=V_JS"></script>
 </body>
 </html>
-""")
+""".replace('V_JS', v_js))
     with open(os.path.join(a.out, 'index.html'), 'w') as f:
         f.write(''.join(body))
     print(f'man-pages.py: {sum(len(v) for v in rows.values())} pages in {a.out}')
