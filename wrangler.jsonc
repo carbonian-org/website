@@ -1,0 +1,8 @@
+// The site on Cloudflare (a Worker with static assets, carbonian.org); deploy.sh stages the files into .deploy/
+{
+  "name": "carbonian-site",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./.deploy", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "workers_dev": false,
+  "routes": [ { "pattern": "carbonian.org", "custom_domain": true } ]
+}
