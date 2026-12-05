@@ -64,7 +64,9 @@
   <h2>Test it on yours</h2>
   <p class="sub">It takes a USB stick and a few minutes, and changes nothing on your disk.</p>
   <ul class="clean">
-    <li><b>Write the live image to a USB stick</b> and start the machine from it (UEFI, Secure Boot on or off).</li>
+    <li><b>Write the <a href="https://cdimage.carbonian.org/13/carbonian-live-amd64-2026-12-04.iso">live image</a> to a USB stick</b>
+      (<code>sudo dd if=carbonian-live-amd64-2026-12-04.iso of=/dev/sdX bs=4M oflag=sync</code>, or Etcher; check it against
+      <a href="https://cdimage.carbonian.org/13/SHA256SUMS">SHA256SUMS</a>) and start the machine from it (UEFI, Secure Boot on or off).</li>
     <li><b>Look around.</b> The boot, the login (user <code>carbonian</code>, password <code>live</code>), two screens if you
       have them, the quick settings, a browser.</li>
     <li><b>Run the test battery,</b> <code>carbonian-hwcheck</code>, if you want to know more: it tries the screens, the
